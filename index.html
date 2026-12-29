@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Dzięki tej linijce strona dopasowuje się do szerokości telefonu -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiszpański: fiszki</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p id="licznik-opis">Słowa na dziś: <strong id="licznik">0</strong></p>
+
+    <!-- Ekran nauki -->
+    <section id="nauka">
+      <button id="fiszka">
+        <span id="kategoria"></span>
+        <span id="polskie"></span>
+        <span id="podpowiedz">Kliknij, aby zobaczyć odpowiedź</span>
+        <span id="odpowiedz" lang="es" hidden>
+          <span id="hiszpanskie"></span>
+          <span id="zdanie"></span>
+        </span>
+      </button>
+
+      <!-- Przyciski widoczne dopiero po odsłonięciu odpowiedzi -->
+      <div id="przyciski" hidden>
+        <button id="wymowa">🔊 Posłuchaj</button>
+        <button id="jeszcze-nie">Jeszcze nie</button>
+        <button id="umiem">Umiem</button>
+      </div>
+    </section>
+
+    <!-- Ekran końcowy -->
+    <p id="koniec" hidden>¡Muy bien! To wszystko na dziś.</p>
+  </main>
+
+  <!-- Kolejność jest ważna: app.js korzysta z listy ze slowka.js -->
+  <script src="slowka.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
