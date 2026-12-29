@@ -102,7 +102,7 @@ function pokazFiszke() {
 
 // Czyta hiszpańskie słowo na głos
 function przeczytaj() {
-  const wypowiedz = new SpeechSynthesisUtterance(kolejka[0].es + "," +kolejka[0].zdanie);
+  const wypowiedz = new SpeechSynthesisUtterance(kolejka[0].es + " ," +kolejka[0].zdanie);
   wypowiedz.lang = "es-ES";
   wypowiedz.rate = 0.8;	
   speechSynthesis.cancel(); // przerwij poprzednie czytanie
