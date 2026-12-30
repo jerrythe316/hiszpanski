@@ -8,7 +8,9 @@ Autor jest początkujący i uczy się programowania.
 - style.css: wygląd
 - slowka.js: słówka, każde ze stałym, unikalnym id
 - zadania.js: zadania z luką i z wyborem, każde ze stałym, unikalnym id
-- app.js: tryby Fiszki, Pisanie i Zadania, powtórki, wymowa, zapis postępu
+- czasowniki.js: czasowniki z odmianą i karty do Odmiany, id z czasownika
+  i osoby, np. cerrar-nosotros
+- app.js: tryby Fiszki, Pisanie, Zadania i Odmiana, powtórki, wymowa, zapis postępu
 - kopia.js: eksport i import postępu, cofanie importu
 
 ## Zasady kodu
@@ -20,8 +22,8 @@ Autor jest początkujący i uczy się programowania.
 ## Dane, których nie wolno zepsuć
 - Klucze w localStorage zaczynają się od "hiszpanski-".
 - Fiszki: hiszpanski-postep, Pisanie: hiszpanski-postep-pisanie,
-  Zadania: hiszpanski-postep-zadania.
-- Nie zmieniaj kluczy, formatu postępu ani id słówek i zadań bez mojej zgody.
+  Zadania: hiszpanski-postep-zadania, Odmiana: hiszpanski-postep-odmiana.
+- Nie zmieniaj kluczy, formatu postępu ani id słówek, zadań i kart odmiany bez mojej zgody.
 - Każda funkcja zapisująca postęp musi trafić do eksportu i importu.
 
 ## Sposób pracy
@@ -32,6 +34,7 @@ Autor jest początkujący i uczy się programowania.
 - Nie dodawaj funkcji, o które nie proszę. Pomysł opisz jednym zdaniem.
 - Jeśli czegoś nie wiesz, zapytaj, zamiast zgadywać.
 - Sprawdź zmianę, ale nie testuj ponownie całej aplikacji.
+- Skrypty pomocnicze pisz w Node, Pythona nie ma.
 - Commit i publikacja dopiero po moim teście i wyraźnej zgodzie.
 
 ## Odpowiedzi

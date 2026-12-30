@@ -102,7 +102,9 @@ button {
 #sprawdz,
 #dalej,
 #z-sprawdz,
-#z-dalej {
+#z-dalej,
+#o-sprawdz,
+#o-dalej {
   background: #24693d;
   color: white;
 }
@@ -118,13 +120,14 @@ button {
 
 #zakladki {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 
 #zakladki button {
   min-height: 48px;
-  font-size: 18px;
+  padding: 0 2px;
+  font-size: 15px; /* cztery nazwy mieszczą się na wąskim telefonie */
   background: #ece3d4;
 }
 
@@ -137,18 +140,21 @@ button {
 /* ===== Pisanie ===== */
 
 #pisanie .karta,
-#zadania .karta {
+#zadania .karta,
+#odmiana .karta {
   border-radius: 14px;
   text-align: center;
 }
 
 #formularz,
-#z-formularz {
+#z-formularz,
+#o-formularz {
   width: 100%;
 }
 
 #pole,
-#z-pole {
+#z-pole,
+#o-pole {
   width: 100%;
   min-height: 60px;
   padding: 0 16px;
@@ -162,7 +168,8 @@ button {
 }
 
 #puste,
-#z-puste {
+#z-puste,
+#o-puste {
   min-height: 20px;
   margin: 8px 0 0;
   font-size: 15px;
@@ -170,7 +177,8 @@ button {
 }
 
 #komunikat,
-#z-komunikat {
+#z-komunikat,
+#o-komunikat {
   width: 100%;
   margin: 0;
   padding: 12px;
@@ -180,18 +188,21 @@ button {
 }
 
 #komunikat:empty,
-#z-komunikat:empty {
+#z-komunikat:empty,
+#o-komunikat:empty {
   display: none;
 }
 
 #komunikat.dobrze,
-#z-komunikat.dobrze {
+#z-komunikat.dobrze,
+#o-komunikat.dobrze {
   background: #dcefe1;
   color: #1c5531;
 }
 
 #komunikat.zle,
-#z-komunikat.zle {
+#z-komunikat.zle,
+#o-komunikat.zle {
   background: #fbe3e0;
   color: #8c1d18;
 }
@@ -245,7 +256,8 @@ button {
 
 /* ===== Zadania ===== */
 
-#z-tresc {
+#z-tresc,
+#o-pytanie {
   font-size: 24px;
   font-weight: bold;
 }
@@ -278,8 +290,31 @@ button {
 }
 
 #z-sprawdz,
-#z-dalej {
+#z-dalej,
+#o-sprawdz,
+#o-dalej {
   grid-column: 1 / -1;
+}
+
+
+/* ===== Odmiana ===== */
+
+#o-formy {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: left;
+}
+
+#o-formy td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #e5dccd;
+}
+
+/* Forma, o którą było pytanie */
+#o-formy .pytana {
+  background: #ffd54a;
+  font-weight: bold;
 }
 
 

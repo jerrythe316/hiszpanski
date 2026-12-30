@@ -21,15 +21,18 @@ const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta
 //   pokazSlowo - funkcja, która pokazuje pierwsze słowo z kolejki
 //   wynik      - sprawdzona odpowiedź, która czeka na "Dalej":
 //                true - umiem, false - jeszcze nie, null - nic nie czeka
+//   ulozNowe   - funkcja, która ustala kolejność nowych słów
+//                (bez niej idą po kolei z listy)
 const TRYBY = {
   fiszki: nowyTryb("hiszpanski-postep", SLOWKA, pokazFiszke),
   pisanie: nowyTryb("hiszpanski-postep-pisanie", SLOWKA, pokazPisanie),
   zadania: nowyTryb("hiszpanski-postep-zadania", ZADANIA, pokazZadanie),
+  odmiana: nowyTryb("hiszpanski-postep-odmiana", KARTY_ODMIANY, pokazOdmiane, losujZRoznych),
 };
 
-function nowyTryb(klucz, lista, pokazSlowo) {
+function nowyTryb(klucz, lista, pokazSlowo, ulozNowe = nowe => nowe) {
   const postep = JSON.parse(localStorage.getItem(klucz)) || {};
-  return { klucz, lista, postep, kolejka: [], dzien: "", pokazSlowo, wynik: null };
+  return { klucz, lista, postep, kolejka: [], dzien: "", pokazSlowo, wynik: null, ulozNowe };
 }
 
 const zapamietany = localStorage.getItem(KLUCZ_TRYBU);
@@ -64,7 +67,7 @@ function ulozKolejke(t) {
   const zaczeteDzis = Object.values(t.postep).filter(p => p.start === dzis).length;
   const ileNowych = Math.max(0, NOWE_DZIENNIE - zaczeteDzis);
 
-  t.kolejka = powtorki.concat(nowe.slice(0, ileNowych));
+  t.kolejka = powtorki.concat(t.ulozNowe(nowe).slice(0, ileNowych));
   t.dzien = dzis;
   t.pokazSlowo();
   pokazEkran();
@@ -170,20 +173,24 @@ function pokazOdpowiedz(widoczna) {
 function pokazEkran() {
   const ile = TRYBY[wybrany].kolejka.length;
   el("licznik").textContent = ile;
-  el("licznik-nazwa").textContent = wybrany === "zadania" ? "Zadania" : "Słowa";
+  const nazwy = { zadania: "Zadania", odmiana: "Formy" };
+  el("licznik-nazwa").textContent = nazwy[wybrany] || "Słowa";
   el("nauka").hidden = wybrany !== "fiszki" || ile === 0;
   el("pisanie").hidden = wybrany !== "pisanie" || ile === 0;
   el("zadania").hidden = wybrany !== "zadania" || ile === 0;
+  el("odmiana").hidden = wybrany !== "odmiana" || ile === 0;
   el("koniec").hidden = ile > 0;
   el("zakladka-fiszki").setAttribute("aria-pressed", wybrany === "fiszki");
   el("zakladka-pisanie").setAttribute("aria-pressed", wybrany === "pisanie");
   el("zakladka-zadania").setAttribute("aria-pressed", wybrany === "zadania");
+  el("zakladka-odmiana").setAttribute("aria-pressed", wybrany === "odmiana");
 }
 
 // Ustawia kursor w polu do pisania. Gdy pole jest ukryte, nic się nie dzieje.
 function ustawKursor() {
   if (wybrany === "pisanie") el("pole").focus();
   if (wybrany === "zadania") el("z-pole").focus();
+  if (wybrany === "odmiana") el("o-pole").focus();
 }
 
 // Przełącza zakładkę i zapamiętuje wybór
@@ -438,11 +445,99 @@ function pelneZdanie(z) {
 }
 
 
+// ===== Odmiana =====
+
+// Losuje kolejność nowych kart tak, żeby czasowniki się nie powtarzały,
+// dopóki są inne. Liczą się też karty zaczęte już dzisiaj.
+function losujZRoznych(nowe) {
+  const { lista, postep } = TRYBY.odmiana;
+  const ile = {}; // ile kart danego czasownika już wybrano
+  for (const k of lista) {
+    const zaczetaDzis = postep[k.id] && postep[k.id].start === dataZa(0);
+    ile[k.czasownik.es] = (ile[k.czasownik.es] || 0) + (zaczetaDzis ? 1 : 0);
+  }
+  // Runda 0 to pierwsza karta czasownika, runda 1 to druga itd.
+  return potasuj(nowe)
+    .map(karta => ({ karta, runda: ile[karta.czasownik.es]++ }))
+    .sort((a, b) => a.runda - b.runda)
+    .map(x => x.karta);
+}
+
+// Pokazuje pierwszą kartę z kolejki i puste pole
+function pokazOdmiane() {
+  TRYBY.odmiana.wynik = null;
+  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniej formy
+  speechSynthesis.cancel();
+  const k = TRYBY.odmiana.kolejka[0];
+  if (!k) return;
+
+  el("o-pytanie").textContent = k.czasownik.es + " (" + k.czasownik.pl + "), " + k.osoba.opis;
+  el("o-pole").value = "";
+  el("o-puste").textContent = "";
+  el("o-komunikat").textContent = "";
+  el("o-formularz").hidden = false;
+  el("o-formy").hidden = true;
+  el("o-przyciski").hidden = true;
+}
+
+// Zwraca komunikat o błędzie albo pusty tekst, gdy forma jest dobra
+function bladOdmiany(wpisane, forma) {
+  const { wynik } = porownaj(wpisane, forma);
+  if (wynik === "dobrze") return "";
+  if (wynik === "akcent") return "Prawie! Chodzi tylko o akcent.";
+
+  // Przy zwrotnych sprawdź, czy bez zaimka forma by się zgadzała
+  const bezZaimka = forma.replace(/^(me|te|se|nos|os) /, "");
+  if (bezZaimka !== forma) {
+    const samaForma = porownaj(wpisane, bezZaimka).wynik;
+    if (samaForma === "dobrze") return "Prawie! Brakuje zaimka (me, te, se, nos, os).";
+    if (samaForma === "akcent") return "Prawie! Brakuje zaimka (me, te, se, nos, os) i chodzi też o akcent.";
+  }
+  return "Jeszcze nie.";
+}
+
+// Sprawdza formę i pokazuje całą odmianę. Wynik zapisze dopiero "Dalej".
+function sprawdzOdmiane() {
+  const wpisane = el("o-pole").value;
+  if (oczysc(wpisane) === "") {
+    el("o-puste").textContent = "Najpierw wpisz formę.";
+    el("o-pole").focus();
+    return;
+  }
+
+  const k = TRYBY.odmiana.kolejka[0];
+  const blad = bladOdmiany(wpisane, k.forma);
+  const umiem = blad === "";
+  TRYBY.odmiana.wynik = umiem;
+  el("o-komunikat").textContent = umiem ? "Dobrze!" : blad + " Twoja odpowiedź: " + wpisane.trim();
+  el("o-komunikat").className = umiem ? "dobrze" : "zle";
+  pokazFormy(k);
+  el("o-formularz").hidden = true;
+  el("o-przyciski").hidden = false;
+  el("o-dalej").focus();
+  zagraj(umiem);
+  czekaNaCzytanie = setTimeout(() => powiedz(k.forma), 600); // po dźwięku
+}
+
+// Wypełnia tabelę sześcioma formami i wyróżnia tę, o którą było pytanie
+function pokazFormy(k) {
+  el("o-formy").replaceChildren();
+  OSOBY.forEach((osoba, i) => {
+    const wiersz = el("o-formy").insertRow();
+    wiersz.insertCell().textContent = osoba.opis;
+    wiersz.insertCell().textContent = k.czasownik.formy[i];
+    if (osoba === k.osoba) wiersz.className = "pytana";
+  });
+  el("o-formy").hidden = false;
+}
+
+
 // ===== Start =====
 
 el("zakladka-fiszki").addEventListener("click", () => wybierzTryb("fiszki"));
 el("zakladka-pisanie").addEventListener("click", () => wybierzTryb("pisanie"));
 el("zakladka-zadania").addEventListener("click", () => wybierzTryb("zadania"));
+el("zakladka-odmiana").addEventListener("click", () => wybierzTryb("odmiana"));
 
 el("fiszka").addEventListener("click", () => pokazOdpowiedz(true));
 el("wymowa").addEventListener("click", () => przeczytaj(TRYBY.fiszki.kolejka[0]));
@@ -465,8 +560,15 @@ el("z-formularz").addEventListener("submit", zdarzenie => {
 el("z-wymowa").addEventListener("click", () => powiedz(pelneZdanie(TRYBY.zadania.kolejka[0])));
 el("z-dalej").addEventListener("click", () => dalej(TRYBY.zadania));
 
+el("o-formularz").addEventListener("submit", zdarzenie => {
+  zdarzenie.preventDefault();
+  sprawdzOdmiane();
+});
+el("o-wymowa").addEventListener("click", () => powiedz(TRYBY.odmiana.kolejka[0].forma));
+el("o-dalej").addEventListener("click", () => dalej(TRYBY.odmiana));
+
 // Przytrzymany Enter nie może od razu przeskoczyć odpowiedzi
-for (const id of ["dalej", "z-dalej"]) {
+for (const id of ["dalej", "z-dalej", "o-dalej"]) {
   el(id).addEventListener("keydown", zdarzenie => {
     if (zdarzenie.repeat) zdarzenie.preventDefault();
   });

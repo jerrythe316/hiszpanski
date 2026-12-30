@@ -14,6 +14,7 @@
       <button id="zakladka-fiszki">Fiszki</button>
       <button id="zakladka-pisanie">Pisanie</button>
       <button id="zakladka-zadania">Zadania</button>
+      <button id="zakladka-odmiana">Odmiana</button>
     </nav>
 
     <p id="licznik-opis"><span id="licznik-nazwa">Słowa</span> na dziś: <strong id="licznik">0</strong></p>
@@ -109,6 +110,31 @@
       </div>
     </section>
 
+    <!-- Zakładka "Odmiana" -->
+    <section id="odmiana" hidden>
+      <div class="karta">
+        <label id="o-pytanie" for="o-pole"></label>
+
+        <form id="o-formularz">
+          <input id="o-pole" type="text" lang="es" placeholder="Wpisz formę"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <p id="o-puste" role="status"></p>
+          <div class="przyciski">
+            <button id="o-sprawdz" type="submit">Sprawdź</button>
+          </div>
+        </form>
+
+        <!-- Widoczne po odpowiedzi, wiersze tabeli dodaje app.js -->
+        <p id="o-komunikat" role="status"></p>
+        <table id="o-formy" lang="es" hidden></table>
+      </div>
+
+      <div id="o-przyciski" class="przyciski" hidden>
+        <button id="o-wymowa" class="wymowa">🔊 Posłuchaj</button>
+        <button id="o-dalej">Dalej</button>
+      </div>
+    </section>
+
     <!-- Ekran końcowy -->
     <p id="koniec" hidden>¡Muy bien! To wszystko na dziś.</p>
 
@@ -138,9 +164,10 @@
     </dialog>
   </main>
 
-  <!-- Kolejność jest ważna: app.js korzysta z list ze slowka.js i zadania.js, a kopia.js z app.js -->
+  <!-- Kolejność jest ważna: app.js korzysta z list ze slowka.js, zadania.js i czasowniki.js, a kopia.js z app.js -->
   <script src="slowka.js"></script>
   <script src="zadania.js"></script>
+  <script src="czasowniki.js"></script>
   <script src="app.js"></script>
   <script src="kopia.js"></script>
 </body>
