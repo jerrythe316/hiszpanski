@@ -7,7 +7,8 @@ Autor jest początkujący i uczy się programowania.
 - index.html: struktura strony
 - style.css: wygląd
 - slowka.js: słówka, każde ze stałym, unikalnym id
-- app.js: tryby Fiszki i Pisanie, powtórki, wymowa, zapis postępu
+- zadania.js: zadania z luką i z wyborem, każde ze stałym, unikalnym id
+- app.js: tryby Fiszki, Pisanie i Zadania, powtórki, wymowa, zapis postępu
 - kopia.js: eksport i import postępu, cofanie importu
 
 ## Zasady kodu
@@ -18,8 +19,9 @@ Autor jest początkujący i uczy się programowania.
 
 ## Dane, których nie wolno zepsuć
 - Klucze w localStorage zaczynają się od "hiszpanski-".
-- Fiszki: hiszpanski-postep, Pisanie: hiszpanski-postep-pisanie.
-- Nie zmieniaj kluczy, formatu postępu ani id słówek bez mojej zgody.
+- Fiszki: hiszpanski-postep, Pisanie: hiszpanski-postep-pisanie,
+  Zadania: hiszpanski-postep-zadania.
+- Nie zmieniaj kluczy, formatu postępu ani id słówek i zadań bez mojej zgody.
 - Każda funkcja zapisująca postęp musi trafić do eksportu i importu.
 
 ## Sposób pracy
