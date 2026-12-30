@@ -230,3 +230,73 @@ button {
 #zalicz[hidden] + #dalej {
   grid-column: 1 / -1;
 }
+
+
+/* ===== Kopia postępu ===== */
+
+#kopia {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dccd;
+}
+
+#kopia h2,
+#import-okno h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#kopia button {
+  min-height: 48px;
+  font-size: 16px;
+  background: #ece3d4;
+}
+
+#cofnij-import {
+  grid-column: 1 / -1;
+}
+
+#import-okno {
+  width: calc(100% - 32px);
+  max-width: 448px;
+  padding: 20px;
+  color: inherit;
+  border: none;
+  border-radius: 14px;
+}
+
+#import-okno::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+#import-okno h3 {
+  margin: 16px 0 4px;
+  font-size: 16px;
+}
+
+/* Tryb i liczby w jednym wierszu, a gdy brakuje miejsca, liczby niżej */
+#import-tryby p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5dccd;
+}
+
+#import-zmiany {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.6;
+}
+
+#import-anuluj {
+  background: #ece3d4;
+}
+
+#import-zastap {
+  background: #b3261e;
+  color: white;
+}

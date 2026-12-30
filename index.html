@@ -75,10 +75,36 @@
 
     <!-- Ekran końcowy -->
     <p id="koniec" hidden>¡Muy bien! To wszystko na dziś.</p>
+
+    <!-- Kopia postępu: działa w kopia.js -->
+    <section id="kopia">
+      <h2>Kopia postępu</h2>
+      <div class="przyciski">
+        <button id="eksportuj">Eksportuj postęp</button>
+        <button id="importuj">Importuj postęp</button>
+        <button id="cofnij-import" hidden>Cofnij import</button>
+      </div>
+      <input id="plik" type="file" hidden>
+      <p id="kopia-komunikat" role="status"></p>
+    </section>
+
+    <!-- Okno z pytaniem przed importem -->
+    <dialog id="import-okno" aria-labelledby="import-tytul">
+      <h2 id="import-tytul"></h2>
+      <h3>Słowa, których się uczysz</h3>
+      <div id="import-tryby"></div>
+      <ul id="import-zmiany"></ul>
+      <p>Import można cofnąć przyciskiem „Cofnij import”.</p>
+      <div class="przyciski">
+        <button id="import-anuluj">Anuluj</button>
+        <button id="import-zastap">Wczytaj kopię</button>
+      </div>
+    </dialog>
   </main>
 
-  <!-- Kolejność jest ważna: app.js korzysta z listy ze slowka.js -->
+  <!-- Kolejność jest ważna: app.js korzysta z listy ze slowka.js, a kopia.js z app.js -->
   <script src="slowka.js"></script>
   <script src="app.js"></script>
+  <script src="kopia.js"></script>
 </body>
 </html>
