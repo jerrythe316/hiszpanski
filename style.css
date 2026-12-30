@@ -34,8 +34,8 @@ button {
   cursor: pointer;
 }
 
-/* Fiszka: elementy jeden pod drugim */
-#fiszka {
+/* Karta ze słowem: elementy jeden pod drugim */
+.karta {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,13 +48,13 @@ button {
   border: 1px solid #e5dccd;
 }
 
-#kategoria,
+.kategoria,
 #podpowiedz {
   font-size: 15px;
   color: #6b6459;
 }
 
-#polskie {
+.polskie {
   font-size: 30px;
   font-weight: bold;
 }
@@ -65,39 +65,42 @@ button {
   gap: 12px;
 }
 
-#hiszpanskie {
+.hiszpanskie {
   font-size: 32px;
   font-weight: bold;
   color: #b3261e;
 }
 
-#zdanie {
+.zdanie {
   font-size: 19px;
 }
 
 /* Dwie kolumny, a przycisk wymowy na całą szerokość */
-#przyciski {
+.przyciski {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 16px;
 }
 
-#przyciski button {
+.przyciski button {
   min-height: 60px;
   font-size: 18px;
 }
 
-#wymowa {
+.wymowa {
   grid-column: 1 / -1;
   background: #ece3d4;
 }
 
-#jeszcze-nie {
+#jeszcze-nie,
+#nie-wiem {
   background: #f6cf8b;
 }
 
-#umiem {
+#umiem,
+#sprawdz,
+#dalej {
   background: #24693d;
   color: white;
 }
@@ -106,4 +109,124 @@ button {
   margin-top: 80px;
   text-align: center;
   font-size: 24px;
+}
+
+
+/* ===== Zakładki ===== */
+
+#zakladki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#zakladki button {
+  min-height: 48px;
+  font-size: 18px;
+  background: #ece3d4;
+}
+
+#zakladki button[aria-pressed="true"] {
+  background: #2b2b2b;
+  color: white;
+}
+
+
+/* ===== Pisanie ===== */
+
+#pisanie .karta {
+  border-radius: 14px;
+  text-align: center;
+}
+
+#formularz {
+  width: 100%;
+}
+
+#pole {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 22px;
+  color: inherit;
+  text-align: center;
+  background: white;
+  border: 2px solid #8a8173;
+  border-radius: 14px;
+}
+
+#puste {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6b6459;
+}
+
+#komunikat {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 18px;
+  background: #ece3d4;
+}
+
+#komunikat:empty {
+  display: none;
+}
+
+#komunikat.dobrze {
+  background: #dcefe1;
+  color: #1c5531;
+}
+
+#komunikat.zle {
+  background: #fbe3e0;
+  color: #8c1d18;
+}
+
+/* Litera, której dotyczy uwaga o akcencie */
+#komunikat mark {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #ffd54a;
+  color: #2b2b2b;
+  font-weight: bold;
+}
+
+#wynik {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Moja odpowiedź obok poprawnej */
+#porownanie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#porownanie p {
+  margin: 0;
+  font-size: 15px;
+  color: #6b6459;
+}
+
+#porownanie strong {
+  display: block;
+  font-size: 20px;
+  color: #2b2b2b;
+  overflow-wrap: anywhere;
+}
+
+#zalicz {
+  background: #ece3d4;
+}
+
+/* Gdy nie ma "Zalicz mimo to", "Dalej" zajmuje całą szerokość */
+#zalicz[hidden] + #dalej {
+  grid-column: 1 / -1;
 }

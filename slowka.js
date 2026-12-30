@@ -39,6 +39,7 @@ const SLOWKA = [
   { id: "pasaporte", kategoria: "Podróże", pl: "paszport", es: "el pasaporte", zdanie: "Aquí está mi pasaporte." },
   { id: "estacion", kategoria: "Podróże", pl: "dworzec", es: "la estación", zdanie: "¿Dónde está la estación?" },
   { id: "mapa", kategoria: "Podróże", pl: "mapa", es: "el mapa", zdanie: "Busco la plaza en el mapa." },
+  { id: "bano", kategoria: "Podróże", pl: "łazienka", es: "el baño", zdanie: "¿Dónde está el baño?" },
 
   // Codzienne czynności
   { id: "comer", kategoria: "Codzienne czynności", pl: "jeść", es: "comer", zdanie: "Quiero comer algo." },

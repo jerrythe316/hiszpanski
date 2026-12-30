@@ -9,25 +9,67 @@
 </head>
 <body>
   <main>
+    <!-- Zakładki: każda ma osobny postęp -->
+    <nav id="zakladki">
+      <button id="zakladka-fiszki">Fiszki</button>
+      <button id="zakladka-pisanie">Pisanie</button>
+    </nav>
+
     <p id="licznik-opis">Słowa na dziś: <strong id="licznik">0</strong></p>
 
-    <!-- Ekran nauki -->
-    <section id="nauka">
-      <button id="fiszka">
-        <span id="kategoria"></span>
-        <span id="polskie"></span>
+    <!-- Zakładka "Fiszki" -->
+    <section id="nauka" hidden>
+      <button id="fiszka" class="karta">
+        <span id="kategoria" class="kategoria"></span>
+        <span id="polskie" class="polskie"></span>
         <span id="podpowiedz">Kliknij, aby zobaczyć odpowiedź</span>
         <span id="odpowiedz" lang="es" hidden>
-          <span id="hiszpanskie"></span>
-          <span id="zdanie"></span>
+          <span id="hiszpanskie" class="hiszpanskie"></span>
+          <span id="zdanie" class="zdanie"></span>
         </span>
       </button>
 
       <!-- Przyciski widoczne dopiero po odsłonięciu odpowiedzi -->
-      <div id="przyciski" hidden>
-        <button id="wymowa">🔊 Posłuchaj</button>
+      <div id="przyciski" class="przyciski" hidden>
+        <button id="wymowa" class="wymowa">🔊 Posłuchaj</button>
         <button id="jeszcze-nie">Jeszcze nie</button>
         <button id="umiem">Umiem</button>
+      </div>
+    </section>
+
+    <!-- Zakładka "Pisanie" -->
+    <section id="pisanie" hidden>
+      <div class="karta">
+        <span id="p-kategoria" class="kategoria"></span>
+        <label id="p-polskie" class="polskie" for="pole"></label>
+
+        <!-- Widoczne przed sprawdzeniem. W formularzu Enter działa jak "Sprawdź" -->
+        <form id="formularz">
+          <input id="pole" type="text" lang="es" placeholder="Napisz po hiszpańsku"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <p id="puste" role="status"></p>
+          <div class="przyciski">
+            <button id="nie-wiem" type="button">Nie wiem</button>
+            <button id="sprawdz" type="submit">Sprawdź</button>
+          </div>
+        </form>
+
+        <!-- Widoczne po sprawdzeniu -->
+        <p id="komunikat" role="status"></p>
+        <div id="wynik" hidden>
+          <div id="porownanie">
+            <p>Twoja odpowiedź<strong id="moja"></strong></p>
+            <p>Poprawnie<strong id="poprawna" lang="es"></strong></p>
+          </div>
+          <span id="p-hiszpanskie" class="hiszpanskie" lang="es"></span>
+          <span id="p-zdanie" class="zdanie" lang="es"></span>
+        </div>
+      </div>
+
+      <div id="p-przyciski" class="przyciski" hidden>
+        <button id="p-wymowa" class="wymowa">🔊 Posłuchaj</button>
+        <button id="zalicz">Zalicz mimo to</button>
+        <button id="dalej">Dalej</button>
       </div>
     </section>
 
