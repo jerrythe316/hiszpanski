@@ -6,6 +6,7 @@
 const DANE_KOPII = [
   { nazwa: "fiszki", opis: "Fiszki" },
   { nazwa: "pisanie", opis: "Pisanie" },
+  { nazwa: "zadania", opis: "Zadania" },
 ];
 
 const NAZWA_APLIKACJI = "hiszpanski-fiszki"; // po tym poznajemy własny plik

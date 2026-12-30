@@ -13,9 +13,10 @@
     <nav id="zakladki">
       <button id="zakladka-fiszki">Fiszki</button>
       <button id="zakladka-pisanie">Pisanie</button>
+      <button id="zakladka-zadania">Zadania</button>
     </nav>
 
-    <p id="licznik-opis">Słowa na dziś: <strong id="licznik">0</strong></p>
+    <p id="licznik-opis"><span id="licznik-nazwa">Słowa</span> na dziś: <strong id="licznik">0</strong></p>
 
     <!-- Zakładka "Fiszki" -->
     <section id="nauka" hidden>
@@ -73,6 +74,41 @@
       </div>
     </section>
 
+    <!-- Zakładka "Zadania" -->
+    <section id="zadania" hidden>
+      <div class="karta">
+        <span id="z-dzial" class="kategoria"></span>
+        <span id="z-tresc" lang="es"></span>
+        <span id="z-tlumaczenie"></span>
+
+        <!-- Rodzaj "luka" -->
+        <form id="z-formularz">
+          <input id="z-pole" type="text" lang="es" placeholder="Wpisz słowo"
+                 aria-label="Brakujące słowo"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <p id="z-puste" role="status"></p>
+          <div class="przyciski">
+            <button id="z-sprawdz" type="submit">Sprawdź</button>
+          </div>
+        </form>
+
+        <!-- Rodzaj "wybor": przyciski dodaje app.js -->
+        <div id="z-wybor" class="przyciski" lang="es"></div>
+
+        <!-- Widoczne po odpowiedzi -->
+        <p id="z-komunikat" role="status"></p>
+        <div id="z-wynik">
+          <strong id="z-zdanie" class="zdanie" lang="es"></strong>
+          <span id="z-wyjasnienie"></span>
+        </div>
+      </div>
+
+      <div id="z-przyciski" class="przyciski" hidden>
+        <button id="z-wymowa" class="wymowa">🔊 Posłuchaj</button>
+        <button id="z-dalej">Dalej</button>
+      </div>
+    </section>
+
     <!-- Ekran końcowy -->
     <p id="koniec" hidden>¡Muy bien! To wszystko na dziś.</p>
 
@@ -102,8 +138,9 @@
     </dialog>
   </main>
 
-  <!-- Kolejność jest ważna: app.js korzysta z listy ze slowka.js, a kopia.js z app.js -->
+  <!-- Kolejność jest ważna: app.js korzysta z list ze slowka.js i zadania.js, a kopia.js z app.js -->
   <script src="slowka.js"></script>
+  <script src="zadania.js"></script>
   <script src="app.js"></script>
   <script src="kopia.js"></script>
 </body>

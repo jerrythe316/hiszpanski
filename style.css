@@ -100,7 +100,9 @@ button {
 
 #umiem,
 #sprawdz,
-#dalej {
+#dalej,
+#z-sprawdz,
+#z-dalej {
   background: #24693d;
   color: white;
 }
@@ -116,7 +118,7 @@ button {
 
 #zakladki {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
 }
 
@@ -134,16 +136,19 @@ button {
 
 /* ===== Pisanie ===== */
 
-#pisanie .karta {
+#pisanie .karta,
+#zadania .karta {
   border-radius: 14px;
   text-align: center;
 }
 
-#formularz {
+#formularz,
+#z-formularz {
   width: 100%;
 }
 
-#pole {
+#pole,
+#z-pole {
   width: 100%;
   min-height: 60px;
   padding: 0 16px;
@@ -156,14 +161,16 @@ button {
   border-radius: 14px;
 }
 
-#puste {
+#puste,
+#z-puste {
   min-height: 20px;
   margin: 8px 0 0;
   font-size: 15px;
   color: #6b6459;
 }
 
-#komunikat {
+#komunikat,
+#z-komunikat {
   width: 100%;
   margin: 0;
   padding: 12px;
@@ -172,16 +179,19 @@ button {
   background: #ece3d4;
 }
 
-#komunikat:empty {
+#komunikat:empty,
+#z-komunikat:empty {
   display: none;
 }
 
-#komunikat.dobrze {
+#komunikat.dobrze,
+#z-komunikat.dobrze {
   background: #dcefe1;
   color: #1c5531;
 }
 
-#komunikat.zle {
+#komunikat.zle,
+#z-komunikat.zle {
   background: #fbe3e0;
   color: #8c1d18;
 }
@@ -195,7 +205,8 @@ button {
   font-weight: bold;
 }
 
-#wynik {
+#wynik,
+#z-wynik {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -228,6 +239,46 @@ button {
 
 /* Gdy nie ma "Zalicz mimo to", "Dalej" zajmuje całą szerokość */
 #zalicz[hidden] + #dalej {
+  grid-column: 1 / -1;
+}
+
+
+/* ===== Zadania ===== */
+
+#z-tresc {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#z-tlumaczenie {
+  color: #6b6459;
+}
+
+#z-wybor {
+  width: 100%;
+  margin-top: 0;
+}
+
+#z-wybor button {
+  background: #ece3d4;
+}
+
+#z-wybor button:disabled {
+  cursor: default;
+}
+
+#z-wybor .dobrze {
+  background: #24693d;
+  color: white;
+}
+
+#z-wybor .zle {
+  background: #b3261e;
+  color: white;
+}
+
+#z-sprawdz,
+#z-dalej {
   grid-column: 1 / -1;
 }
 

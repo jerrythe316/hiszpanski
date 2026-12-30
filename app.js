@@ -15,24 +15,25 @@ const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta
 //
 // Każdy tryb (zakładka) ma swój postęp i swoją kolejkę:
 //   klucz      - nazwa, pod którą przeglądarka trzyma postęp
+//   lista      - słowa albo zadania, których uczy ten tryb
 //   kolejka    - słowa do przerobienia dziś, pierwsze jest na ekranie
 //   dzien      - dzień, dla którego ułożono kolejkę
 //   pokazSlowo - funkcja, która pokazuje pierwsze słowo z kolejki
+//   wynik      - sprawdzona odpowiedź, która czeka na "Dalej":
+//                true - umiem, false - jeszcze nie, null - nic nie czeka
 const TRYBY = {
-  fiszki: nowyTryb("hiszpanski-postep", pokazFiszke),
-  pisanie: nowyTryb("hiszpanski-postep-pisanie", pokazPisanie),
+  fiszki: nowyTryb("hiszpanski-postep", SLOWKA, pokazFiszke),
+  pisanie: nowyTryb("hiszpanski-postep-pisanie", SLOWKA, pokazPisanie),
+  zadania: nowyTryb("hiszpanski-postep-zadania", ZADANIA, pokazZadanie),
 };
 
-function nowyTryb(klucz, pokazSlowo) {
+function nowyTryb(klucz, lista, pokazSlowo) {
   const postep = JSON.parse(localStorage.getItem(klucz)) || {};
-  return { klucz, postep, kolejka: [], dzien: "", pokazSlowo };
+  return { klucz, lista, postep, kolejka: [], dzien: "", pokazSlowo, wynik: null };
 }
 
-let wybrany = localStorage.getItem(KLUCZ_TRYBU) === "pisanie" ? "pisanie" : "fiszki";
-
-// Wynik sprawdzonego słowa w "Pisaniu", który czeka na "Dalej":
-// true - umiem, false - jeszcze nie, null - nic nie czeka
-let wynikPisania = null;
+const zapamietany = localStorage.getItem(KLUCZ_TRYBU);
+let wybrany = Object.hasOwn(TRYBY, zapamietany) ? zapamietany : "fiszki";
 
 
 // ===== Daty =====
@@ -50,14 +51,14 @@ function dataZa(dni) {
 
 // ===== Powtórki =====
 
-// Te funkcje są wspólne dla obu trybów. Tryb dostają jako "t".
+// Te funkcje są wspólne dla wszystkich trybów. Tryb dostają jako "t".
 
 // Układa kolejkę na dziś: najpierw powtórki, potem nowe słowa
 function ulozKolejke(t) {
   const dzis = dataZa(0);
 
-  const powtorki = SLOWKA.filter(s => t.postep[s.id] && t.postep[s.id].termin <= dzis);
-  const nowe = SLOWKA.filter(s => !t.postep[s.id]);
+  const powtorki = t.lista.filter(s => t.postep[s.id] && t.postep[s.id].termin <= dzis);
+  const nowe = t.lista.filter(s => !t.postep[s.id]);
 
   // Nowe słowa zaczęte już dzisiaj zmniejszają dzisiejszy limit
   const zaczeteDzis = Object.values(t.postep).filter(p => p.start === dzis).length;
@@ -89,6 +90,14 @@ function ocen(t, umiem) {
   localStorage.setItem(t.klucz, JSON.stringify(t.postep));
   t.pokazSlowo();
   pokazEkran();
+}
+
+// Zapisuje czekający wynik i przechodzi do następnego słowa albo zadania
+function dalej(t) {
+  if (t.wynik === null) return;
+  ocen(t, t.wynik);
+  if (t.dzien !== dataZa(0)) ulozKolejke(t); // w międzyczasie zaczął się nowy dzień
+  ustawKursor();
 }
 
 
@@ -161,11 +170,20 @@ function pokazOdpowiedz(widoczna) {
 function pokazEkran() {
   const ile = TRYBY[wybrany].kolejka.length;
   el("licznik").textContent = ile;
+  el("licznik-nazwa").textContent = wybrany === "zadania" ? "Zadania" : "Słowa";
   el("nauka").hidden = wybrany !== "fiszki" || ile === 0;
   el("pisanie").hidden = wybrany !== "pisanie" || ile === 0;
+  el("zadania").hidden = wybrany !== "zadania" || ile === 0;
   el("koniec").hidden = ile > 0;
   el("zakladka-fiszki").setAttribute("aria-pressed", wybrany === "fiszki");
   el("zakladka-pisanie").setAttribute("aria-pressed", wybrany === "pisanie");
+  el("zakladka-zadania").setAttribute("aria-pressed", wybrany === "zadania");
+}
+
+// Ustawia kursor w polu do pisania. Gdy pole jest ukryte, nic się nie dzieje.
+function ustawKursor() {
+  if (wybrany === "pisanie") el("pole").focus();
+  if (wybrany === "zadania") el("z-pole").focus();
 }
 
 // Przełącza zakładkę i zapamiętuje wybór
@@ -173,7 +191,7 @@ function wybierzTryb(nazwa) {
   wybrany = nazwa;
   localStorage.setItem(KLUCZ_TRYBU, nazwa);
   pokazEkran();
-  if (nazwa === "pisanie") el("pole").focus();
+  ustawKursor();
 }
 
 // Pokazuje pierwsze słowo z kolejki w "Fiszkach"
@@ -188,13 +206,42 @@ function pokazFiszke() {
   pokazOdpowiedz(false);
 }
 
-// Czyta hiszpańskie słowo na głos
+// Czyta na głos hiszpańskie słowo i jego zdanie
 function przeczytaj(slowo) {
-  const wypowiedz = new SpeechSynthesisUtterance(slowo.es + ". " + slowo.zdanie);
+  powiedz(slowo.es + ". " + slowo.zdanie);
+}
+
+// Czyta na głos dowolny hiszpański tekst
+function powiedz(tekst) {
+  clearTimeout(czekaNaCzytanie); // żeby zdanie nie zabrzmiało dwa razy
+  const wypowiedz = new SpeechSynthesisUtterance(tekst);
   wypowiedz.lang = "es-ES";
   wypowiedz.rate = 0.8;	
   speechSynthesis.cancel(); // przerwij poprzednie czytanie
   speechSynthesis.speak(wypowiedz);
+}
+
+// Tworzy dźwięki w przeglądarce, bez plików. Powstaje przy pierwszej odpowiedzi,
+// bo przeglądarka pozwala na dźwięk dopiero po kliknięciu.
+let glosnik;
+
+// Dobra odpowiedź: dwa tony w górę. Zła: dwa niskie tony w dół.
+function zagraj(umiem) {
+  glosnik = glosnik || new AudioContext();
+  glosnik.resume(); // telefon mógł uśpić dźwięk
+  const tony = umiem ? [659, 988] : [262, 196]; // wysokość w hercach
+  tony.forEach((ton, i) => {
+    const start = glosnik.currentTime + i * 0.13;
+    const dzwiek = glosnik.createOscillator();
+    const glosnosc = glosnik.createGain();
+    dzwiek.type = umiem ? "sine" : "triangle";
+    dzwiek.frequency.value = ton;
+    glosnosc.gain.setValueAtTime(0.25, start);
+    glosnosc.gain.exponentialRampToValueAtTime(0.001, start + 0.3); // ściszaj
+    dzwiek.connect(glosnosc).connect(glosnik.destination);
+    dzwiek.start(start);
+    dzwiek.stop(start + 0.3);
+  });
 }
 
 
@@ -202,7 +249,7 @@ function przeczytaj(slowo) {
 
 // Pokazuje pierwsze słowo z kolejki i puste pole
 function pokazPisanie() {
-  wynikPisania = null;
+  TRYBY.pisanie.wynik = null;
   const slowo = TRYBY.pisanie.kolejka[0];
   if (!slowo) return;
 
@@ -246,11 +293,12 @@ function sprawdz() {
     el("porownanie").hidden = false;
     el("zalicz").hidden = false;
   }
+  zagraj(TRYBY.pisanie.wynik);
 }
 
 // Odsłania odpowiedź. Wynik czeka w pamięci, zapisze go dopiero "Dalej".
 function pokazWynik(umiem, tekst) {
-  wynikPisania = umiem;
+  TRYBY.pisanie.wynik = umiem;
   el("komunikat").textContent = tekst;
   el("komunikat").className = umiem ? "dobrze" : "zle";
   el("formularz").hidden = true;
@@ -284,20 +332,109 @@ function pokazUwage(p, poprawne) {
 
 // "Zalicz mimo to": zmienia wynik, ale jeszcze go nie zapisuje
 function zaliczMimoTo() {
-  wynikPisania = true;
+  TRYBY.pisanie.wynik = true;
   el("komunikat").textContent = "Zaliczone!";
   el("komunikat").className = "dobrze";
   el("zalicz").hidden = true;
   el("dalej").focus();
 }
 
-// Zapisuje wynik i przechodzi do następnego słowa
-function dalej() {
-  if (wynikPisania === null) return;
-  const t = TRYBY.pisanie;
-  ocen(t, wynikPisania);
-  if (t.dzien !== dataZa(0)) ulozKolejke(t); // w międzyczasie zaczął się nowy dzień
-  el("pole").focus();
+
+// ===== Zadania =====
+
+// Odliczanie do automatycznego przeczytania zdania
+let czekaNaCzytanie;
+
+// Pokazuje pierwsze zadanie z kolejki: pole do pisania albo cztery przyciski
+function pokazZadanie() {
+  TRYBY.zadania.wynik = null;
+  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniego zdania
+  speechSynthesis.cancel();
+  const z = TRYBY.zadania.kolejka[0];
+  if (!z) return;
+
+  el("z-dzial").textContent = z.dzial;
+  el("z-tresc").textContent = z.tresc;
+  el("z-tlumaczenie").textContent = z.pl;
+  el("z-pole").value = "";
+  el("z-puste").textContent = "";
+  el("z-komunikat").textContent = "";
+
+  const luka = z.rodzaj === "luka";
+  el("z-formularz").hidden = !luka;
+  el("z-wybor").hidden = luka;
+  el("z-wybor").replaceChildren(...(luka ? [] : potasuj(z.odpowiedzi).map(przyciskWyboru)));
+  el("z-wynik").hidden = true;
+  el("z-przyciski").hidden = true;
+}
+
+// Zwraca nową listę w losowej kolejności
+function potasuj(lista) {
+  const wynik = [...lista];
+  for (let i = wynik.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [wynik[i], wynik[j]] = [wynik[j], wynik[i]]; // zamień miejscami
+  }
+  return wynik;
+}
+
+function przyciskWyboru(odpowiedz) {
+  const przycisk = document.createElement("button");
+  przycisk.textContent = odpowiedz;
+  przycisk.addEventListener("click", () => sprawdzWybor(odpowiedz));
+  return przycisk;
+}
+
+// Zaznacza poprawną odpowiedź na zielono, a błędnie klikniętą na czerwono
+function sprawdzWybor(kliknieta) {
+  const poprawna = TRYBY.zadania.kolejka[0].odpowiedzi[0];
+  for (const przycisk of el("z-wybor").children) {
+    przycisk.disabled = true;
+    if (przycisk.textContent === poprawna) przycisk.className = "dobrze";
+    else if (przycisk.textContent === kliknieta) przycisk.className = "zle";
+  }
+  const umiem = kliknieta === poprawna;
+  pokazWynikZadania(umiem, umiem ? "Dobrze!" : "Jeszcze nie.");
+}
+
+function sprawdzLuke() {
+  const wpisane = el("z-pole").value;
+  if (oczysc(wpisane) === "") {
+    el("z-puste").textContent = "Najpierw wpisz odpowiedź.";
+    el("z-pole").focus();
+    return;
+  }
+
+  const z = TRYBY.zadania.kolejka[0];
+  const { wynik } = porownaj(wpisane, z.odpowiedzi[0]);
+  const umiem = wynik === "dobrze" || (wynik === "akcent" && !z.akcentWazny);
+  let tekst = umiem ? "Dobrze!" : "Jeszcze nie.";
+  if (wynik === "akcent") tekst += " Uważaj na akcent.";
+  if (!umiem) tekst += " Twoja odpowiedź: " + wpisane.trim();
+  el("z-formularz").hidden = true;
+  pokazWynikZadania(umiem, tekst);
+}
+
+// Wynik czeka w pamięci, zapisze go dopiero "Dalej"
+function pokazWynikZadania(umiem, tekst) {
+  const z = TRYBY.zadania.kolejka[0];
+  TRYBY.zadania.wynik = umiem;
+  el("z-komunikat").textContent = tekst;
+  el("z-komunikat").className = umiem ? "dobrze" : "zle";
+  el("z-zdanie").textContent = pelneZdanie(z);
+  el("z-wyjasnienie").textContent = z.wyjasnienie;
+  el("z-wynik").hidden = false;
+  el("z-przyciski").hidden = false;
+  el("z-dalej").focus();
+
+  zagraj(umiem);
+  czekaNaCzytanie = setTimeout(() => powiedz(pelneZdanie(z)), 600); // po dźwięku
+}
+
+// Wstawia odpowiedź w lukę i usuwa podpowiedź w nawiasie, np. "(comer)"
+function pelneZdanie(z) {
+  const zdanie = z.tresc.replace(/ \(.*\)$/, "").replace("___", z.odpowiedzi[0]);
+  return zdanie[0].toUpperCase() + zdanie.slice(1);
 }
 
 
@@ -305,6 +442,7 @@ function dalej() {
 
 el("zakladka-fiszki").addEventListener("click", () => wybierzTryb("fiszki"));
 el("zakladka-pisanie").addEventListener("click", () => wybierzTryb("pisanie"));
+el("zakladka-zadania").addEventListener("click", () => wybierzTryb("zadania"));
 
 el("fiszka").addEventListener("click", () => pokazOdpowiedz(true));
 el("wymowa").addEventListener("click", () => przeczytaj(TRYBY.fiszki.kolejka[0]));
@@ -318,12 +456,21 @@ el("formularz").addEventListener("submit", zdarzenie => {
 el("nie-wiem").addEventListener("click", () => pokazWynik(false, "Nic nie szkodzi, to słowo jeszcze dziś wróci."));
 el("p-wymowa").addEventListener("click", () => przeczytaj(TRYBY.pisanie.kolejka[0]));
 el("zalicz").addEventListener("click", zaliczMimoTo);
-el("dalej").addEventListener("click", dalej);
+el("dalej").addEventListener("click", () => dalej(TRYBY.pisanie));
+
+el("z-formularz").addEventListener("submit", zdarzenie => {
+  zdarzenie.preventDefault();
+  sprawdzLuke();
+});
+el("z-wymowa").addEventListener("click", () => powiedz(pelneZdanie(TRYBY.zadania.kolejka[0])));
+el("z-dalej").addEventListener("click", () => dalej(TRYBY.zadania));
 
 // Przytrzymany Enter nie może od razu przeskoczyć odpowiedzi
-el("dalej").addEventListener("keydown", zdarzenie => {
-  if (zdarzenie.repeat) zdarzenie.preventDefault();
-});
+for (const id of ["dalej", "z-dalej"]) {
+  el(id).addEventListener("keydown", zdarzenie => {
+    if (zdarzenie.repeat) zdarzenie.preventDefault();
+  });
+}
 
 // Karta w telefonie bywa otwarta przez wiele dni.
 // Gdy wrócisz do niej innego dnia, ułóż kolejki od nowa.
@@ -331,10 +478,8 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   for (const t of Object.values(TRYBY)) {
     // Sprawdzona, ale niezapisana odpowiedź czeka na "Dalej"
-    const czeka = t === TRYBY.pisanie && wynikPisania !== null;
-    if (t.dzien !== dataZa(0) && !czeka) ulozKolejke(t);
+    if (t.dzien !== dataZa(0) && t.wynik === null) ulozKolejke(t);
   }
 });
 
-ulozKolejke(TRYBY.fiszki);
-ulozKolejke(TRYBY.pisanie);
+for (const t of Object.values(TRYBY)) ulozKolejke(t);
