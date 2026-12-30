@@ -2,6 +2,7 @@
 
 const NOWE_DZIENNIE = 10;           // ile nowych słów dziennie (powtórki się nie wliczają)
 const PRZERWY = [1, 3, 7, 14];      // po ilu dniach słowo wraca po kolejnych "Umiem"
+const PROG_BLEDOW = 3;              // od tylu błędów słowo zaczyna naukę od początku
 const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta wybraną zakładkę
 
 
@@ -9,9 +10,12 @@ const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta
 
 // Postęp to obiekt, w którym kluczem jest id słowa, np.:
 // { "hola": { poziom: 1, start: "2026-01-10", termin: "2026-01-11" } }
-//   poziom - ile razy z rzędu kliknięto "Umiem"
+//   poziom - która przerwa z listy PRZERWY będzie następna (0 to pierwsza),
+//            rośnie po dobrej odpowiedzi, a po błędach spada
 //   start  - dzień pierwszej oceny słowa
 //   termin - dzień, w którym słowo ma wrócić
+//   bledy  - ile było złych odpowiedzi od ostatniej dobrej.
+//            Pole opcjonalne: jego brak oznacza 0, dobra odpowiedź je usuwa
 //
 // Każdy tryb (zakładka) ma swój postęp i swoją kolejkę:
 //   klucz      - nazwa, pod którą przeglądarka trzyma postęp
@@ -73,19 +77,34 @@ function ulozKolejke(t) {
   pokazEkran();
 }
 
+// Ustala przerwę (w dniach) i nowy poziom po dobrej odpowiedzi
+function poDobrej(poziom, bledy, pierwszyRaz) {
+  if (bledy >= PROG_BLEDOW) return { przerwa: 1, poziom: 0 };
+  if (bledy > 0) {
+    // Cofnij słowo o jedną przerwę względem poprzedniej
+    const numer = Math.max(0, Math.min(poziom, PRZERWY.length) - 2);
+    return { przerwa: PRZERWY[numer], poziom: numer + 1 };
+  }
+  if (pierwszyRaz) return { przerwa: 3, poziom: 2 }; // słowo znane od razu
+  // Po ostatniej przerwie z listy słowo wraca już zawsze co 14 dni
+  return { przerwa: PRZERWY[Math.min(poziom, PRZERWY.length - 1)], poziom: poziom + 1 };
+}
+
 // Zapisuje ocenę słowa z ekranu i przechodzi do następnego
 function ocen(t, umiem) {
   const slowo = t.kolejka.shift(); // zdejmij pierwsze słowo z kolejki
+  const pierwszyRaz = !t.postep[slowo.id];
   const p = t.postep[slowo.id] || { poziom: 0, start: dataZa(0) };
+  const bledy = p.bledy || 0;
 
   if (umiem) {
-    // Po ostatniej przerwie z listy słowo wraca już zawsze co 14 dni
-    const numer = Math.min(p.poziom, PRZERWY.length - 1);
-    p.termin = dataZa(PRZERWY[numer]);
-    p.poziom = p.poziom + 1;
+    const { przerwa, poziom } = poDobrej(p.poziom, bledy, pierwszyRaz);
+    p.termin = dataZa(przerwa);
+    p.poziom = poziom;
+    delete p.bledy;
   } else {
     p.termin = dataZa(0);
-    p.poziom = 0;
+    p.bledy = bledy + 1; // poziom obniży dopiero dobra odpowiedź
     t.kolejka.push(slowo); // wróci na końcu tej samej sesji
   }
 
@@ -210,6 +229,7 @@ function pokazFiszke() {
   el("polskie").textContent = slowo.pl;
   el("hiszpanskie").textContent = slowo.es;
   el("zdanie").textContent = slowo.zdanie;
+  el("zdanie-pl").textContent = slowo.zdaniePl;
   pokazOdpowiedz(false);
 }
 
@@ -256,6 +276,8 @@ function zagraj(umiem) {
 
 // Pokazuje pierwsze słowo z kolejki i puste pole
 function pokazPisanie() {
+  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniego słowa
+  speechSynthesis.cancel();
   TRYBY.pisanie.wynik = null;
   const slowo = TRYBY.pisanie.kolejka[0];
   if (!slowo) return;
@@ -314,6 +336,9 @@ function pokazWynik(umiem, tekst) {
   el("zalicz").hidden = true;
   el("p-przyciski").hidden = false;
   el("dalej").focus(); // dzięki temu Enter działa teraz jak "Dalej"
+
+  const slowo = TRYBY.pisanie.kolejka[0];
+  czekaNaCzytanie = setTimeout(() => powiedz(slowo.es), 300); // samo słowo, tuż po dźwięku
 }
 
 // Dopisuje do komunikatu uwagę o akcencie i wyróżnia litery, których dotyczy
@@ -539,7 +564,10 @@ el("zakladka-pisanie").addEventListener("click", () => wybierzTryb("pisanie"));
 el("zakladka-zadania").addEventListener("click", () => wybierzTryb("zadania"));
 el("zakladka-odmiana").addEventListener("click", () => wybierzTryb("odmiana"));
 
-el("fiszka").addEventListener("click", () => pokazOdpowiedz(true));
+el("fiszka").addEventListener("click", () => {
+  pokazOdpowiedz(true);
+  powiedz(TRYBY.fiszki.kolejka[0].es); // samo słowo, bez zdania
+});
 el("wymowa").addEventListener("click", () => przeczytaj(TRYBY.fiszki.kolejka[0]));
 el("umiem").addEventListener("click", () => ocen(TRYBY.fiszki, true));
 el("jeszcze-nie").addEventListener("click", () => ocen(TRYBY.fiszki, false));

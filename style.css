@@ -75,6 +75,12 @@ button {
   font-size: 19px;
 }
 
+/* Tłumaczenie zdania w Fiszkach */
+.zdanie-pl {
+  font-size: 16px;
+  opacity: 0.75;
+}
+
 /* Dwie kolumny, a przycisk wymowy na całą szerokość */
 .przyciski {
   display: grid;

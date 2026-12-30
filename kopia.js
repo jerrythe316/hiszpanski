@@ -60,7 +60,9 @@ function toDzien(x) {
 function toPostep(x) {
   return toObiekt(x) && Object.values(x).every(p =>
     toObiekt(p) && Number.isInteger(p.poziom) && p.poziom >= 0 &&
-    toDzien(p.start) && toDzien(p.termin));
+    toDzien(p.start) && toDzien(p.termin) &&
+    // Pole opcjonalne, starsze kopie go nie mają
+    (p.bledy === undefined || (Number.isInteger(p.bledy) && p.bledy >= 0)));
 }
 
 // Zamienia tekst pliku na kopię. Gdy coś się nie zgadza, zgłasza błąd z komunikatem.
@@ -142,7 +144,7 @@ function element(znacznik, ...zawartosc) {
 
 // Porównuje kopię z obecnym postępem, razem we wszystkich trybach z kopii
 function opiszZmiany(kopia) {
-  let straci = 0, dojdzie = 0, poziom = 0, terminy = 0;
+  let straci = 0, dojdzie = 0, poziom = 0, terminy = 0, bledy = 0;
   for (const { nazwa } of trybyWKopii(kopia)) {
     const teraz = TRYBY[nazwa].postep;
     const potem = kopia.postep[nazwa];
@@ -151,6 +153,7 @@ function opiszZmiany(kopia) {
       if (!Object.hasOwn(teraz, id)) dojdzie++;
       else if (p.poziom !== teraz[id].poziom) poziom++;
       else if (p.termin !== teraz[id].termin || p.start !== teraz[id].start) terminy++;
+      else if ((p.bledy || 0) !== (teraz[id].bledy || 0)) bledy++;
     }
   }
 
@@ -160,7 +163,8 @@ function opiszZmiany(kopia) {
   if (poziom) opis.push("Słowa, w których zmieni się poziom: " + poziom);
   if (opis.length) return opis;
   // Ten sam poziom może mieć inną datę powtórki, a wtedy kopia nie jest taka sama
-  return [terminy ? "Zmienią się tylko daty powtórek" : "Kopia jest taka sama jak obecny postęp"];
+  if (terminy) return ["Zmienią się tylko daty powtórek"];
+  return [bledy ? "Zmieni się tylko liczba błędów" : "Kopia jest taka sama jak obecny postęp"];
 }
 
 function ileSlow(postep) {
