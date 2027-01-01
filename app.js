@@ -1,7 +1,7 @@
 // ===== Ustawienia =====
 
 const NOWE_DZIENNIE = 10;           // ile nowych słów dziennie (powtórki się nie wliczają)
-const PRZERWY = [1, 3, 7, 14];      // po ilu dniach słowo wraca po kolejnych "Umiem"
+const PRZERWY = [1, 3, 7, 14, 30, 60]; // po ilu dniach słowo wraca po kolejnych "Umiem"
 const PROG_BLEDOW = 3;              // od tylu błędów słowo zaczyna naukę od początku
 const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta wybraną zakładkę
 
@@ -86,7 +86,7 @@ function poDobrej(poziom, bledy, pierwszyRaz) {
     return { przerwa: PRZERWY[numer], poziom: numer + 1 };
   }
   if (pierwszyRaz) return { przerwa: 3, poziom: 2 }; // słowo znane od razu
-  // Po ostatniej przerwie z listy słowo wraca już zawsze co 14 dni
+  // Po ostatniej przerwie z listy słowo wraca już zawsze co 60 dni
   return { przerwa: PRZERWY[Math.min(poziom, PRZERWY.length - 1)], poziom: poziom + 1 };
 }
 
@@ -188,12 +188,19 @@ function pokazOdpowiedz(widoczna) {
   el("podpowiedz").hidden = widoczna;
 }
 
+// Nowe jest słowo bez postępu albo zaczęte dziś, np. po złej odpowiedzi
+function czyNowe(t, slowo) {
+  const p = t.postep[slowo.id];
+  return !p || p.start === dataZa(0);
+}
+
 // Pokazuje wybraną zakładkę, jej licznik i ewentualnie ekran końcowy
 function pokazEkran() {
-  const ile = TRYBY[wybrany].kolejka.length;
-  el("licznik").textContent = ile;
-  const nazwy = { zadania: "Zadania", odmiana: "Formy" };
-  el("licznik-nazwa").textContent = nazwy[wybrany] || "Słowa";
+  const t = TRYBY[wybrany];
+  const ile = t.kolejka.length;
+  const noweDzis = t.kolejka.filter(s => czyNowe(t, s)).length;
+  el("licznik-powtorki").textContent = ile - noweDzis;
+  el("licznik-nowe").textContent = noweDzis;
   el("nauka").hidden = wybrany !== "fiszki" || ile === 0;
   el("pisanie").hidden = wybrany !== "pisanie" || ile === 0;
   el("zadania").hidden = wybrany !== "zadania" || ile === 0;
