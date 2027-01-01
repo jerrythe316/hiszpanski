@@ -35,8 +35,35 @@ const TRYBY = {
 };
 
 function nowyTryb(klucz, lista, pokazSlowo, ulozNowe = nowe => nowe) {
-  const postep = JSON.parse(localStorage.getItem(klucz)) || {};
+  const postep = wczytajPostep(klucz);
   return { klucz, lista, postep, kolejka: [], dzien: "", pokazSlowo, wynik: null, ulozNowe };
+}
+
+// Czyta postęp z pamięci przeglądarki. Uszkodzony zapis odkłada pod inną nazwą,
+// żeby aplikacja mogła ruszyć, a dane nie zginęły.
+function wczytajPostep(klucz) {
+  const tekst = localStorage.getItem(klucz);
+  if (tekst === null) return {};
+  try {
+    const postep = JSON.parse(tekst);
+    if (postep === null) return {};
+    if (typeof postep === "object" && !Array.isArray(postep)) return postep;
+  } catch {
+    // To nie jest poprawny JSON, więc obsłuż go tak samo jak inne uszkodzenia
+  }
+  localStorage.setItem(klucz + "-uszkodzony", tekst);
+  localStorage.removeItem(klucz);
+  alert("Zapis postępu jest uszkodzony (" + klucz + "). Możesz wczytać kopię przyciskiem „Importuj postęp”.");
+  return {};
+}
+
+// Aplikacja może być otwarta w dwóch kartach. Jeśli druga coś zapisała,
+// weź jej postęp, żeby go nie nadpisać. Pusty dzien każe ułożyć kolejkę od nowa.
+function odswiezPostep(t) {
+  const zapisany = localStorage.getItem(t.klucz) || "{}";
+  if (zapisany === JSON.stringify(t.postep)) return;
+  t.postep = wczytajPostep(t.klucz);
+  t.dzien = "";
 }
 
 const zapamietany = localStorage.getItem(KLUCZ_TRYBU);
@@ -92,6 +119,7 @@ function poDobrej(poziom, bledy, pierwszyRaz) {
 
 // Zapisuje ocenę słowa z ekranu i przechodzi do następnego
 function ocen(t, umiem) {
+  odswiezPostep(t);
   const slowo = t.kolejka.shift(); // zdejmij pierwsze słowo z kolejki
   const pierwszyRaz = !t.postep[slowo.id];
   const p = t.postep[slowo.id] || { poziom: 0, start: dataZa(0) };
@@ -112,13 +140,14 @@ function ocen(t, umiem) {
   localStorage.setItem(t.klucz, JSON.stringify(t.postep));
   t.pokazSlowo();
   pokazEkran();
+  // Zaczął się nowy dzień albo druga karta zmieniła postęp
+  if (t.dzien !== dataZa(0)) ulozKolejke(t);
 }
 
 // Zapisuje czekający wynik i przechodzi do następnego słowa albo zadania
 function dalej(t) {
   if (t.wynik === null) return;
   ocen(t, t.wynik);
-  if (t.dzien !== dataZa(0)) ulozKolejke(t); // w międzyczasie zaczął się nowy dzień
   ustawKursor();
 }
 
@@ -201,15 +230,12 @@ function pokazEkran() {
   const noweDzis = t.kolejka.filter(s => czyNowe(t, s)).length;
   el("licznik-powtorki").textContent = ile - noweDzis;
   el("licznik-nowe").textContent = noweDzis;
-  el("nauka").hidden = wybrany !== "fiszki" || ile === 0;
-  el("pisanie").hidden = wybrany !== "pisanie" || ile === 0;
-  el("zadania").hidden = wybrany !== "zadania" || ile === 0;
-  el("odmiana").hidden = wybrany !== "odmiana" || ile === 0;
+  for (const nazwa of Object.keys(TRYBY)) {
+    const sekcja = nazwa === "fiszki" ? "nauka" : nazwa; // Fiszki mają w HTML inne id
+    el(sekcja).hidden = nazwa !== wybrany || ile === 0;
+    el("zakladka-" + nazwa).setAttribute("aria-pressed", nazwa === wybrany);
+  }
   el("koniec").hidden = ile > 0;
-  el("zakladka-fiszki").setAttribute("aria-pressed", wybrany === "fiszki");
-  el("zakladka-pisanie").setAttribute("aria-pressed", wybrany === "pisanie");
-  el("zakladka-zadania").setAttribute("aria-pressed", wybrany === "zadania");
-  el("zakladka-odmiana").setAttribute("aria-pressed", wybrany === "odmiana");
 }
 
 // Ustawia kursor w polu do pisania. Gdy pole jest ukryte, nic się nie dzieje.
@@ -221,6 +247,7 @@ function ustawKursor() {
 
 // Przełącza zakładkę i zapamiętuje wybór
 function wybierzTryb(nazwa) {
+  przerwijCzytanie();
   wybrany = nazwa;
   localStorage.setItem(KLUCZ_TRYBU, nazwa);
   pokazEkran();
@@ -229,6 +256,7 @@ function wybierzTryb(nazwa) {
 
 // Pokazuje pierwsze słowo z kolejki w "Fiszkach"
 function pokazFiszke() {
+  przerwijCzytanie();
   const slowo = TRYBY.fiszki.kolejka[0];
   if (!slowo) return;
 
@@ -245,13 +273,21 @@ function przeczytaj(slowo) {
   powiedz(slowo.es + ". " + slowo.zdanie);
 }
 
+// Odliczanie do automatycznego przeczytania słowa albo zdania
+let czekaNaCzytanie;
+
+// Ucisza czytanie i odwołuje to, które dopiero miało się zacząć
+function przerwijCzytanie() {
+  clearTimeout(czekaNaCzytanie);
+  speechSynthesis.cancel();
+}
+
 // Czyta na głos dowolny hiszpański tekst
 function powiedz(tekst) {
-  clearTimeout(czekaNaCzytanie); // żeby zdanie nie zabrzmiało dwa razy
+  przerwijCzytanie(); // żeby nic nie zabrzmiało dwa razy
   const wypowiedz = new SpeechSynthesisUtterance(tekst);
   wypowiedz.lang = "es-ES";
-  wypowiedz.rate = 0.8;	
-  speechSynthesis.cancel(); // przerwij poprzednie czytanie
+  wypowiedz.rate = 0.8;
   speechSynthesis.speak(wypowiedz);
 }
 
@@ -283,8 +319,7 @@ function zagraj(umiem) {
 
 // Pokazuje pierwsze słowo z kolejki i puste pole
 function pokazPisanie() {
-  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniego słowa
-  speechSynthesis.cancel();
+  przerwijCzytanie();
   TRYBY.pisanie.wynik = null;
   const slowo = TRYBY.pisanie.kolejka[0];
   if (!slowo) return;
@@ -381,14 +416,10 @@ function zaliczMimoTo() {
 
 // ===== Zadania =====
 
-// Odliczanie do automatycznego przeczytania zdania
-let czekaNaCzytanie;
-
 // Pokazuje pierwsze zadanie z kolejki: pole do pisania albo cztery przyciski
 function pokazZadanie() {
   TRYBY.zadania.wynik = null;
-  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniego zdania
-  speechSynthesis.cancel();
+  przerwijCzytanie();
   const z = TRYBY.zadania.kolejka[0];
   if (!z) return;
 
@@ -498,8 +529,7 @@ function losujZRoznych(nowe) {
 // Pokazuje pierwszą kartę z kolejki i puste pole
 function pokazOdmiane() {
   TRYBY.odmiana.wynik = null;
-  clearTimeout(czekaNaCzytanie); // nie czytaj już poprzedniej formy
-  speechSynthesis.cancel();
+  przerwijCzytanie();
   const k = TRYBY.odmiana.kolejka[0];
   if (!k) return;
 
@@ -566,10 +596,9 @@ function pokazFormy(k) {
 
 // ===== Start =====
 
-el("zakladka-fiszki").addEventListener("click", () => wybierzTryb("fiszki"));
-el("zakladka-pisanie").addEventListener("click", () => wybierzTryb("pisanie"));
-el("zakladka-zadania").addEventListener("click", () => wybierzTryb("zadania"));
-el("zakladka-odmiana").addEventListener("click", () => wybierzTryb("odmiana"));
+for (const nazwa of Object.keys(TRYBY)) {
+  el("zakladka-" + nazwa).addEventListener("click", () => wybierzTryb(nazwa));
+}
 
 el("fiszka").addEventListener("click", () => {
   pokazOdpowiedz(true);
@@ -610,10 +639,11 @@ for (const id of ["dalej", "z-dalej", "o-dalej"]) {
 }
 
 // Karta w telefonie bywa otwarta przez wiele dni.
-// Gdy wrócisz do niej innego dnia, ułóż kolejki od nowa.
+// Gdy wrócisz do niej innego dnia albo po nauce w drugiej karcie, ułóż kolejki od nowa.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   for (const t of Object.values(TRYBY)) {
+    odswiezPostep(t);
     // Sprawdzona, ale niezapisana odpowiedź czeka na "Dalej"
     if (t.dzien !== dataZa(0) && t.wynik === null) ulozKolejke(t);
   }

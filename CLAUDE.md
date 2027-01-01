@@ -12,6 +12,7 @@ Autor jest początkujący i uczy się programowania.
   i osoby, np. cerrar-nosotros
 - app.js: tryby Fiszki, Pisanie, Zadania i Odmiana, powtórki, wymowa, zapis postępu
 - kopia.js: eksport i import postępu, cofanie importu
+- testy.js: testy, uruchom `node testy.js` przed zmianą i po niej
 
 ## Zasady kodu
 - Czysty HTML, CSS i JavaScript, bez frameworków i bibliotek.
