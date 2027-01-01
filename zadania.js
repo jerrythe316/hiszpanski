@@ -64,4 +64,44 @@ const ZADANIA = [
   { id: "wybor-perfecto-vivir", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "Mis abuelos siempre han ___ aquí.", pl: "Moi dziadkowie zawsze tu mieszkali.", odpowiedzi: ["vivido", "vivir", "viviendo", "vividos"], wyjasnienie: "Po haber imiesłów się nie odmienia.", akcentWazny: true },
   { id: "luka-perfecto-haber", rodzaj: "luka", dzial: "Czas przeszły", tresc: "¿Vosotros ya ___ comido hoy? (haber)", pl: "Czy już dziś jedliście?", odpowiedzi: ["habéis"], wyjasnienie: "Haber w formie vosotros ma akcent: habéis.", akcentWazny: true },
   { id: "wybor-perfecto-ana", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "Hoy Ana ___ comido en casa.", pl: "Ana jadła dziś w domu.", odpowiedzi: ["ha", "he", "has", "está"], wyjasnienie: "Haber w formie ella: ha.", akcentWazny: true },
+
+  // Ser czy estar
+  { id: "wybor-ser-rico", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "Juan ___ rico, tiene mucho dinero.", pl: "Juan jest bogaty, ma dużo pieniędzy.", odpowiedzi: ["es", "está", "hay", "tiene"], wyjasnienie: "Ser rico = być bogatym, a estar rico = być smacznym.", akcentWazny: true },
+  { id: "wybor-estar-rica", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "La paella ___ muy rica.", pl: "Paella jest bardzo smaczna.", odpowiedzi: ["está", "es", "hay", "están"], wyjasnienie: "Estar rico = być smacznym.", akcentWazny: true },
+  { id: "wybor-ser-seguro", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "Este lugar ___ seguro para los niños.", pl: "To miejsce jest bezpieczne dla dzieci.", odpowiedzi: ["es", "está", "hay", "son"], wyjasnienie: "Ser seguro = być bezpiecznym, a estar seguro = być pewnym.", akcentWazny: true },
+  { id: "luka-estar-segura", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Yo no ___ segura de la respuesta. (ser / estar)", pl: "Nie jestem pewna odpowiedzi.", odpowiedzi: ["estoy"], wyjasnienie: "Estar seguro = być pewnym.", akcentWazny: true },
+  { id: "luka-ser-capital", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Varsovia ___ la capital de Polonia. (ser / estar)", pl: "Warszawa jest stolicą Polski.", odpowiedzi: ["es"], wyjasnienie: "Definicja, czym coś jest: ser.", akcentWazny: true },
+  { id: "luka-estar-polonia", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Varsovia ___ en Polonia. (ser / estar)", pl: "Warszawa jest w Polsce.", odpowiedzi: ["está"], wyjasnienie: "Położenie: estar.", akcentWazny: true },
+
+  // Hay czy está
+  { id: "wybor-hay-banco", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "¿Dónde ___ un banco?", pl: "Gdzie jest jakiś bank?", odpowiedzi: ["hay", "está", "es", "están"], wyjasnienie: "Nieznany bank z rodzajnikiem un: hay.", akcentWazny: true },
+  { id: "wybor-esta-banco", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "¿Dónde ___ el banco Santander?", pl: "Gdzie jest bank Santander?", odpowiedzi: ["está", "hay", "es", "son"], wyjasnienie: "Konkretny bank z rodzajnikiem el: está.", akcentWazny: true },
+  { id: "luka-hay-supermercado", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Al lado de mi casa ___ un supermercado. (haber / estar)", pl: "Obok mojego domu jest supermarket.", odpowiedzi: ["hay"], wyjasnienie: "Mówimy, że coś istnieje, i jest un: hay.", akcentWazny: true },
+  { id: "luka-esta-supermercado", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "El supermercado ___ al lado de mi casa. (haber / estar)", pl: "Supermarket jest obok mojego domu.", odpowiedzi: ["está"], wyjasnienie: "Mówimy, gdzie jest konkretna rzecz: está.", akcentWazny: true },
+
+  // Algún, ningún i przeczenia
+  { id: "wybor-algun-libro", rodzaj: "wybor", dzial: "Przeczenia", tresc: "¿Quieres ___ libro?", pl: "Chcesz jakąś książkę?", odpowiedzi: ["algún", "alguno", "alguna", "ninguno"], wyjasnienie: "Przed rzeczownikiem męskim alguno skraca się do algún.", akcentWazny: true },
+  { id: "wybor-ningun-libro", rodzaj: "wybor", dzial: "Przeczenia", tresc: "No quiero ___ libro.", pl: "Nie chcę żadnej książki.", odpowiedzi: ["ningún", "ninguno", "ninguna", "alguno"], wyjasnienie: "Przed rzeczownikiem męskim ninguno skraca się do ningún.", akcentWazny: true },
+  { id: "wybor-ninguno", rodzaj: "wybor", dzial: "Przeczenia", tresc: "¿Quieres algún libro? No, no quiero ___.", pl: "Chcesz jakąś książkę? Nie, nie chcę żadnej.", odpowiedzi: ["ninguno", "ningún", "alguno", "nadie"], wyjasnienie: "Bez rzeczownika forma jest pełna: ninguno.", akcentWazny: true },
+  { id: "luka-no-nadie", rodzaj: "luka", dzial: "Przeczenia", tresc: "___ ha llamado nadie. (przeczenie)", pl: "Nikt nie dzwonił.", odpowiedzi: ["No"], wyjasnienie: "Gdy nadie stoi po czasowniku, przed nim musi być no.", akcentWazny: true },
+  { id: "wybor-tampoco", rodzaj: "wybor", dzial: "Przeczenia", tresc: "Yo ___ quiero ir al cine.", pl: "Ja też nie chcę iść do kina.", odpowiedzi: ["tampoco", "también", "nada", "nadie"], wyjasnienie: "Też nie = tampoco, bez dodatkowego no.", akcentWazny: true },
+  { id: "wybor-nada", rodzaj: "wybor", dzial: "Przeczenia", tresc: "No quiero ___.", pl: "Nic nie chcę.", odpowiedzi: ["nada", "algo", "nadie", "alguien"], wyjasnienie: "Po przeczeniu no: nada = nic.", akcentWazny: true },
+
+  // Nieregularne imiesłowy
+  { id: "luka-perfecto-hacer", rodzaj: "luka", dzial: "Czas przeszły", tresc: "¿Qué has ___ hoy? (hacer)", pl: "Co dziś robiłeś?", odpowiedzi: ["hecho"], wyjasnienie: "Nieregularny imiesłów: hacer > hecho.", akcentWazny: true },
+  { id: "luka-perfecto-ver", rodzaj: "luka", dzial: "Czas przeszły", tresc: "Hoy he ___ una película. (ver)", pl: "Oglądałem dziś film.", odpowiedzi: ["visto"], wyjasnienie: "Nieregularny imiesłów: ver > visto.", akcentWazny: true },
+  { id: "luka-perfecto-escribir", rodzaj: "luka", dzial: "Czas przeszły", tresc: "Ana ha ___ una carta. (escribir)", pl: "Ana napisała list.", odpowiedzi: ["escrito"], wyjasnienie: "Nieregularny imiesłów: escribir > escrito.", akcentWazny: true },
+  { id: "luka-perfecto-volver", rodzaj: "luka", dzial: "Czas przeszły", tresc: "Mis padres ya han ___ a casa. (volver)", pl: "Moi rodzice już wrócili do domu.", odpowiedzi: ["vuelto"], wyjasnienie: "Nieregularny imiesłów: volver > vuelto.", akcentWazny: true },
+  { id: "luka-perfecto-poner", rodzaj: "luka", dzial: "Czas przeszły", tresc: "¿Dónde has ___ las llaves? (poner)", pl: "Gdzie położyłeś klucze?", odpowiedzi: ["puesto"], wyjasnienie: "Nieregularny imiesłów: poner > puesto.", akcentWazny: true },
+  { id: "wybor-perfecto-decir", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "¿Qué has ___?", pl: "Co powiedziałeś?", odpowiedzi: ["dicho", "decido", "decir", "diciendo"], wyjasnienie: "Nieregularny imiesłów: decir > dicho.", akcentWazny: true },
+  { id: "wybor-perfecto-abrir", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "Juan ha ___ la ventana.", pl: "Juan otworzył okno.", odpowiedzi: ["abierto", "abrido", "abriendo", "abrir"], wyjasnienie: "Nieregularny imiesłów: abrir > abierto.", akcentWazny: true },
+  { id: "wybor-perfecto-romper", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "El niño ha ___ el vaso.", pl: "Chłopiec stłukł szklankę.", odpowiedzi: ["roto", "rompido", "rompiendo", "romper"], wyjasnienie: "Nieregularny imiesłów: romper > roto.", akcentWazny: true },
+  { id: "wybor-perfecto-ducharse", rodzaj: "wybor", dzial: "Czas przeszły", tresc: "Yo ya ___ he duchado.", pl: "Już wziąłem prysznic.", odpowiedzi: ["me", "se", "te", "nos"], wyjasnienie: "Zaimek zwrotny stoi przed haber: me he duchado.", akcentWazny: true },
+
+  // Gerundio, przyszłość i godziny
+  { id: "luka-gerundio-dormir", rodzaj: "luka", dzial: "Gerundio", tresc: "El gato está ___. (dormir)", pl: "Kot właśnie śpi.", odpowiedzi: ["durmiendo"], wyjasnienie: "Nieregularne gerundio: dormir > durmiendo.", akcentWazny: true },
+  { id: "luka-gerundio-pedir", rodzaj: "luka", dzial: "Gerundio", tresc: "Juan está ___ la cuenta. (pedir)", pl: "Juan właśnie prosi o rachunek.", odpowiedzi: ["pidiendo"], wyjasnienie: "Nieregularne gerundio: pedir > pidiendo.", akcentWazny: true },
+  { id: "wybor-futuro-ducharse", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "Nosotros ___ vamos a duchar.", pl: "Weźmiemy prysznic.", odpowiedzi: ["nos", "os", "se", "me"], wyjasnienie: "Zaimek dla nosotros: nos.", akcentWazny: true },
+  { id: "wybor-hora-una", rodzaj: "wybor", dzial: "Godzina", tresc: "___ la una y cuarto.", pl: "Jest kwadrans po pierwszej.", odpowiedzi: ["es", "son", "está", "hay"], wyjasnienie: "Przy pierwszej mówimy es la una, przy pozostałych son las.", akcentWazny: true },
+  { id: "wybor-hora-menos", rodzaj: "wybor", dzial: "Godzina", tresc: "Son las ocho ___ cinco. (19.55)", pl: "Jest za pięć ósma.", odpowiedzi: ["menos", "y", "media", "en"], wyjasnienie: "Menos odejmuje minuty od pełnej godziny.", akcentWazny: true },
 ];

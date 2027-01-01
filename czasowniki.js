@@ -61,6 +61,12 @@ const CZASOWNIKI = [
   { es: "acostarse", pl: "kłaść się spać", formy: ["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "os acostáis", "se acuestan"] },
   { es: "despertarse", pl: "budzić się", formy: ["me despierto", "te despiertas", "se despierta", "nos despertamos", "os despertáis", "se despiertan"] },
   { es: "bañarse", pl: "kąpać się", formy: ["me baño", "te bañas", "se baña", "nos bañamos", "os bañáis", "se bañan"] },
+  { es: "leer", pl: "czytać", formy: ["leo", "lees", "lee", "leemos", "leéis", "leen"] },
+  { es: "dormir", pl: "spać", formy: ["duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"] },
+  { es: "vestirse", pl: "ubierać się", formy: ["me visto", "te vistes", "se viste", "nos vestimos", "os vestís", "se visten"] },
+  { es: "sentarse", pl: "siadać", formy: ["me siento", "te sientas", "se sienta", "nos sentamos", "os sentáis", "se sientan"] },
+  { es: "sentirse", pl: "czuć się", formy: ["me siento", "te sientes", "se siente", "nos sentimos", "os sentís", "se sienten"] },
+  { es: "divertirse", pl: "dobrze się bawić", formy: ["me divierto", "te diviertes", "se divierte", "nos divertimos", "os divertís", "se divierten"] },
 ];
 
 // Karty powstają z tabeli: jedna na każdy czasownik i osobę
