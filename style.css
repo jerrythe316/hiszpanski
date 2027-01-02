@@ -468,3 +468,58 @@ button {
   background: #b3261e;
   color: white;
 }
+
+
+/* ===== Ćwiczenie działu z gramatyki ===== */
+
+#cw-tytul {
+  margin: 4px 0 8px;
+  text-align: center;
+  font-size: 22px;
+}
+
+/* Licznik z lewej, "Zakończ" z prawej */
+#cw-opis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+#cw-opis p {
+  margin: 0;
+}
+
+#cw-opis a,
+#cw-koniec a,
+#cw-koniec button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 18px;
+  color: #2b2b2b;
+  text-decoration: none;
+  background: #ece3d4;
+  border-radius: 14px;
+}
+
+#cw-koniec {
+  display: grid;
+  gap: 12px;
+  margin-top: 48px;
+  text-align: center;
+  font-size: 24px;
+}
+
+#cw-koniec a,
+#cw-koniec button {
+  min-height: 60px;
+}
+
+#cw-koniec button {
+  color: white;
+  background: #24693d;
+}

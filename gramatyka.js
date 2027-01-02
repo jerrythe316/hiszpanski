@@ -1,4 +1,4 @@
-// Nawigacja po stronie gramatyka.html: szukanie i podświetlanie działu.
+// Strona gramatyka.html: szukanie, podświetlanie działu i przyciski "Ćwicz ten dział".
 // Nic nie zapisuje w pamięci przeglądarki.
 
 const pole = document.getElementById("szukaj");
@@ -16,6 +16,19 @@ const dzialy = [...lista.querySelectorAll("a")].map(link => {
   const sekcja = document.querySelector(link.getAttribute("href"));
   return { link, sekcja, tytul: uprosc(link.textContent), tekst: uprosc(sekcja.textContent) };
 });
+
+
+// ===== Przyciski "Ćwicz ten dział" =====
+
+// Każdy otwiera aplikację z id działu w adresie. Powstają po zebraniu tekstów
+// do szukania, żeby słowo "ćwicz" nie pasowało do każdego działu.
+for (const { sekcja } of dzialy) {
+  const przycisk = document.createElement("a");
+  przycisk.className = "cwicz";
+  przycisk.href = "index.html?cwicz=" + sekcja.id;
+  przycisk.textContent = "✏️ Ćwicz ten dział";
+  sekcja.querySelector("h2").after(przycisk);
+}
 
 
 // ===== Szukanie =====

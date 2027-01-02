@@ -30,7 +30,8 @@ function nowyElement() {
 
 // Otwiera aplikację w nowej karcie. "pamiec" to localStorage,
 // dwie karty z tą samą pamięcią działają jak dwie karty przeglądarki.
-function otworz(pamiec = {}) {
+// "parametry" to koniec adresu strony, np. "?cwicz=gustar".
+function otworz(pamiec = {}, parametry = "") {
   const elementy = {}, naStronie = {}, powiedziane = [], komunikaty = [];
   const karta = { przesunDni: 0, powiedziane, komunikaty };
   let odliczanie = null;
@@ -46,6 +47,8 @@ function otworz(pamiec = {}) {
 
   const swiat = vm.createContext({
     Date: Data,
+    location: { search: parametry },
+    URLSearchParams,
     document: {
       hidden: false,
       getElementById: id => elementy[id] = elementy[id] || nowyElement(),
@@ -395,6 +398,112 @@ test("zadania: wśród 10 nowych jest każdy z sześciu rodzajów", () =>
   rowne(otworz().kod("new Set(TRYBY.zadania.kolejka.map(z => z.rodzaj)).size"), 6));
 
 
+// ===== Ćwiczenie działu z gramatyki =====
+
+// Przykładowy zapisany postęp, korzystają z niego też testy kopii
+const WPIS = { poziom: 2, start: "2026-01-01", termin: "2026-01-02", bledy: 2 };
+const WSZYSTKIE = {
+  "hiszpanski-postep": JSON.stringify({ hola: WPIS }),
+  "hiszpanski-postep-pisanie": JSON.stringify({ adios: WPIS }),
+  "hiszpanski-postep-zadania": JSON.stringify({ "luka-leer": WPIS }),
+  "hiszpanski-postep-odmiana": JSON.stringify({ "ser-yo": WPIS }),
+};
+
+const DZIALY = otworz().kod("DZIALY_GRAMATYKI");
+
+test("ćwiczenie: lista działów zgadza się z gramatyka.html", () => {
+  const html = fs.readFileSync(path.join(__dirname, "gramatyka.html"), "utf8");
+  const naStronie = [...html.matchAll(/<section id="([^"]+)">\s*<h2>\d+\. (.*?)<\/h2>/g)];
+  rowne(naStronie.map(m => [m[1], m[2]]), Object.entries(DZIALY));
+});
+
+test("ćwiczenie: każde zadanie ma znany dział, a każdy dział co najmniej 5 zadań", () => {
+  const zadania = otworz().kod("ZADANIA");
+  for (const z of zadania) {
+    rowne(z.gramatyka.length > 0 && z.gramatyka.every(d => Object.hasOwn(DZIALY, d)), true, z.id);
+    rowne(new Set(z.gramatyka).size, z.gramatyka.length, z.id + " powtórzony dział");
+    rowne(Object.keys(z.nacisk || {}).filter(d => !z.gramatyka.includes(d)), [], z.id + " nacisk");
+  }
+  for (const d of Object.keys(DZIALY)) {
+    rowne(zadania.filter(z => z.gramatyka.includes(d)).length >= 5, true, d);
+  }
+});
+
+// Kończy zadanie z ekranu z podanym wynikiem
+function zakoncz(k, umiem) {
+  k.kod("u => pokazWynikZadania(u, '', 'x')")(umiem);
+  k.el("z-dalej").click();
+}
+
+test("ćwiczenie: nie zmienia postępu, limitu ani zakładki w żadnym z działów", () => {
+  const dzis = otworz().kod("dataZa(0)");
+  const pamiec = { ...WSZYSTKIE, "hiszpanski-tryb": "pisanie" };
+  // Trzy nowe zadania zrobione dziś, więc z limitu zostało 7
+  const postep = { "luka-leer": WPIS };
+  for (const id of ["luka-ir", "wybor-gato", "popraw-gustan"]) {
+    postep[id] = { poziom: 2, start: dzis, termin: "2099-01-01" };
+  }
+  pamiec["hiszpanski-postep-zadania"] = JSON.stringify(postep);
+  const przed = JSON.stringify(pamiec);
+  const noweDzis = () => otworz(pamiec).kod("TRYBY.zadania.kolejka.filter(z => czyNowe(TRYBY.zadania, z)).length");
+  rowne(noweDzis(), 7);
+
+  for (const d of Object.keys(DZIALY)) {
+    const k = otworz(pamiec, "?cwicz=" + d);
+    rowne(k.kod("TRYBY.zadania.kolejka.every(z => z.gramatyka.includes(cwiczonyDzial))"), true, d);
+    zakoncz(k, false);
+    let ile = 0;
+    while (k.kod("TRYBY.zadania.kolejka.length") && ile++ < 50) zakoncz(k, true);
+    rowne([k.el("cw-koniec").hidden, k.el("zadania").hidden], [false, true], d + " koniec rundy");
+    k.el("cw-jeszcze").click();
+    zakoncz(k, true);
+    k.wrocDoKarty();
+  }
+  rowne(JSON.stringify(pamiec), przed, "pamięć");
+  rowne(noweDzis(), 7, "limit");
+});
+
+test("ćwiczenie: runda ma do 10 zadań, a złe wraca na jej koniec", () => {
+  const k = otworz({}, "?cwicz=perfecto");
+  const kolejka = () => k.kod("TRYBY.zadania.kolejka.map(z => z.id)");
+  const start = kolejka();
+  rowne([start.length, new Set(start).size], [10, 10]);
+  zakoncz(k, false);
+  rowne(kolejka(), [...start.slice(1), start[0]]);
+  zakoncz(k, true);
+  rowne([kolejka().length, k.el("cw-zostalo").textContent], [9, 9]);
+  k.przesunDni = 1;
+  k.wrocDoKarty();
+  rowne(kolejka().length, 9, "po północy");
+});
+
+test("ćwiczenie: pokazuje nazwę działu i link powrotny, a chowa zakładki i kopię", () => {
+  const k = otworz({}, "?cwicz=gustar");
+  rowne(k.el("cw-tytul").textContent, DZIALY.gustar);
+  rowne([k.el("cw-zakoncz").href, k.el("cw-wroc").href], ["gramatyka.html#gustar", "gramatyka.html#gustar"]);
+  rowne(["zakladki", "link-gramatyka", "licznik-opis", "kopia"].map(id => k.el(id).hidden), [true, true, true, true]);
+});
+
+test("ćwiczenie: nacisk widać tylko w jego dziale", () => {
+  const wyjasnienie = parametry => {
+    const k = otworz({}, parametry);
+    zrob(k, "popraw-mucho-frio", "Tengo mucho frío.");
+    return k.el("z-wyjasnienie").textContent;
+  };
+  const zwykle = "Frío jest tu rzeczownikiem, więc mucho, nie muy.";
+  rowne(wyjasnienie("?cwicz=tener"), "Zimno się „ma”: tener frío. " + zwykle);
+  rowne(wyjasnienie("?cwicz=muy-mucho"), zwykle);
+  rowne(wyjasnienie(""), zwykle);
+});
+
+test("ćwiczenie: nieznany dział w adresie otwiera zwykłą aplikację", () => {
+  for (const parametry of ["?cwicz=xyz", "?cwicz=toString", "?cwicz=", "?a=1"]) {
+    const k = otworz({}, parametry);
+    rowne([k.kod("cwiczonyDzial"), k.kod("TRYBY.fiszki.kolejka.length")], [null, 10], parametry);
+  }
+});
+
+
 // ===== Wymowa =====
 
 test("Fiszki i Pisanie same czytają słowo, a Posłuchaj także zdanie", () => {
@@ -412,14 +521,6 @@ test("Fiszki i Pisanie same czytają słowo, a Posłuchaj także zdanie", () => 
 
 
 // ===== Kopia postępu =====
-
-const WPIS = { poziom: 2, start: "2026-01-01", termin: "2026-01-02", bledy: 2 };
-const WSZYSTKIE = {
-  "hiszpanski-postep": JSON.stringify({ hola: WPIS }),
-  "hiszpanski-postep-pisanie": JSON.stringify({ adios: WPIS }),
-  "hiszpanski-postep-zadania": JSON.stringify({ "luka-leer": WPIS }),
-  "hiszpanski-postep-odmiana": JSON.stringify({ "ser-yo": WPIS }),
-};
 
 test("kopia: eksport i import przenoszą postęp wszystkich trybów", () => {
   const tekst = otworz({ ...WSZYSTKIE }).kod("JSON.stringify(zbudujKopie())");

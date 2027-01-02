@@ -3,6 +3,7 @@
 const NOWE_DZIENNIE = 10;           // ile nowych słów dziennie (powtórki się nie wliczają)
 const PRZERWY = [1, 3, 7, 14, 30, 60]; // po ilu dniach słowo wraca po kolejnych "Umiem"
 const PROG_BLEDOW = 3;              // od tylu błędów słowo zaczyna naukę od początku
+const ILE_W_CWICZENIU = 10;         // ile zadań ma jedna runda ćwiczenia działu
 const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta wybraną zakładkę
 
 
@@ -71,6 +72,11 @@ function odswiezPostep(t) {
 const zapamietany = localStorage.getItem(KLUCZ_TRYBU);
 let wybrany = Object.hasOwn(TRYBY, zapamietany) ? zapamietany : "fiszki";
 
+// Przycisk w gramatyce otwiera np. index.html?cwicz=gustar.
+// Bez takiego adresu jest tu null i aplikacja działa zwyczajnie.
+const zAdresu = new URLSearchParams(location.search).get("cwicz");
+const cwiczonyDzial = Object.hasOwn(DZIALY_GRAMATYKI, zAdresu) ? zAdresu : null;
+
 
 // ===== Daty =====
 
@@ -121,6 +127,7 @@ function poDobrej(poziom, bledy, pierwszyRaz) {
 
 // Zapisuje ocenę słowa z ekranu i przechodzi do następnego
 function ocen(t, umiem) {
+  if (cwiczonyDzial) return ocenCwiczenie(t, umiem);
   odswiezPostep(t);
   const slowo = t.kolejka.shift(); // zdejmij pierwsze słowo z kolejki
   const pierwszyRaz = !t.postep[slowo.id];
@@ -266,6 +273,7 @@ function czyNowe(t, slowo) {
 
 // Pokazuje wybraną zakładkę, jej licznik i ewentualnie ekran końcowy
 function pokazEkran() {
+  if (cwiczonyDzial) return pokazEkranCwiczenia();
   const t = TRYBY[wybrany];
   const ile = t.kolejka.length;
   const noweDzis = t.kolejka.filter(s => czyNowe(t, s)).length;
@@ -486,6 +494,7 @@ function pokazZadanie() {
   if (!z) return;
 
   el("z-dzial").textContent = z.dzial;
+  el("z-dzial").hidden = Boolean(cwiczonyDzial); // ćwiczony dział jest u góry ekranu
   el("z-polecenie").textContent = POLECENIA[z.rodzaj] || "";
   el("z-tresc").textContent = z.tresc || "";
   el("z-tlumaczenie").textContent = z.pl;
@@ -632,7 +641,9 @@ function pokazWynikZadania(umiem, tekst, zdanie) {
   el("z-komunikat").className = umiem ? "dobrze" : "zle";
   pokazaneZdanie = zdanie;
   el("z-zdanie").textContent = zdanie;
-  el("z-wyjasnienie").textContent = z.wyjasnienie;
+  // Przy ćwiczeniu działu najpierw zdanie o tym, czego on dotyczy
+  const nacisk = z.nacisk && z.nacisk[cwiczonyDzial];
+  el("z-wyjasnienie").textContent = (nacisk ? nacisk + " " : "") + z.wyjasnienie;
   el("z-wynik").hidden = false;
   el("z-przyciski").hidden = false;
   el("z-zalicz").hidden = true; // odsłania go sprawdzZadanie()
@@ -651,6 +662,44 @@ function pelneZdanie(z, odpowiedzi) {
     ? z.tresc.replace(/ \(.*\)$/, "").replace(/___/g, () => odpowiedzi[i++])
     : odpowiedzi[0];
   return zdanie[0].toUpperCase() + zdanie.slice(1);
+}
+
+
+// ===== Ćwiczenie działu z gramatyki =====
+
+// Ćwiczenie używa ekranu zakładki "Zadania", ale niczego nie zapisuje:
+// ani postępu, ani limitu nowych zadań, ani wybranej zakładki.
+
+// Losuje zadania z ćwiczonego działu i pokazuje pierwsze
+function zacznijCwiczenie() {
+  wybrany = "zadania";
+  const zDzialu = ZADANIA.filter(z => z.gramatyka.includes(cwiczonyDzial));
+  TRYBY.zadania.kolejka = potasuj(zDzialu).slice(0, ILE_W_CWICZENIU);
+  pokazZadanie();
+  pokazEkran();
+  ustawKursor();
+}
+
+// Działa jak ocen(), tylko bez zapisu: złe zadanie wraca na koniec rundy
+function ocenCwiczenie(t, umiem) {
+  const zadanie = t.kolejka.shift();
+  if (!umiem) t.kolejka.push(zadanie);
+  t.pokazSlowo();
+  pokazEkran();
+}
+
+// Zamiast zakładek pokazuje nazwę działu i liczbę zadań
+function pokazEkranCwiczenia() {
+  for (const id of ["zakladki", "link-gramatyka", "licznik-opis", "kopia"]) el(id).hidden = true;
+  const ile = TRYBY.zadania.kolejka.length;
+  el("cwiczenie").hidden = false;
+  el("cw-tytul").textContent = DZIALY_GRAMATYKI[cwiczonyDzial];
+  el("cw-zostalo").textContent = ile;
+  el("cw-zakoncz").href = "gramatyka.html#" + cwiczonyDzial;
+  el("cw-wroc").href = "gramatyka.html#" + cwiczonyDzial;
+  el("zadania").hidden = ile === 0;
+  el("cw-opis").hidden = ile === 0;
+  el("cw-koniec").hidden = ile > 0;
 }
 
 
@@ -776,6 +825,7 @@ el("z-dlugie").addEventListener("keydown", zdarzenie => {
 el("z-wymowa").addEventListener("click", () => powiedz(pokazaneZdanie));
 el("z-zalicz").addEventListener("click", () => zaliczMimoTo(TRYBY.zadania, "z-"));
 el("z-dalej").addEventListener("click", () => dalej(TRYBY.zadania));
+el("cw-jeszcze").addEventListener("click", zacznijCwiczenie);
 
 el("o-formularz").addEventListener("submit", zdarzenie => {
   zdarzenie.preventDefault();
@@ -794,7 +844,7 @@ for (const id of ["dalej", "z-dalej", "o-dalej"]) {
 // Karta w telefonie bywa otwarta przez wiele dni.
 // Gdy wrócisz do niej innego dnia albo po nauce w drugiej karcie, ułóż kolejki od nowa.
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) return;
+  if (document.hidden || cwiczonyDzial) return;
   for (const t of Object.values(TRYBY)) {
     odswiezPostep(t);
     // Sprawdzona, ale niezapisana odpowiedź czeka na "Dalej"
@@ -802,4 +852,5 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-for (const t of Object.values(TRYBY)) ulozKolejke(t);
+if (cwiczonyDzial) zacznijCwiczenie();
+else for (const t of Object.values(TRYBY)) ulozKolejke(t);

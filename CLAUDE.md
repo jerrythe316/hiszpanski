@@ -8,14 +8,16 @@ Autor jest początkujący i uczy się programowania.
 - style.css: wygląd
 - slowka.js: słówka, każde ze stałym, unikalnym id
 - zadania.js: sześć rodzajów zadań (luka, wybór, tłumaczenie, układanie zdania,
-  poprawianie błędu, kilka luk), każde ze stałym, unikalnym id
+  poprawianie błędu, kilka luk), każde ze stałym, unikalnym id i listą
+  działów gramatyki, oraz lista DZIALY_GRAMATYKI zgodna z gramatyka.html
 - czasowniki.js: czasowniki z odmianą i karty do Odmiany, id z czasownika
   i osoby, np. cerrar-nosotros
 - app.js: tryby Fiszki, Pisanie, Zadania i Odmiana, powtórki, wymowa, zapis postępu
 - kopia.js: eksport i import postępu, cofanie importu
 - gramatyka.html: osobna strona z gramatyką, 30 działów, nie zapisuje postępu
 - gramatyka.css: wygląd strony z gramatyką
-- gramatyka.js: szukanie i podświetlanie działu w spisie treści
+- gramatyka.js: szukanie i podświetlanie działu w spisie treści, przyciski
+  "Ćwicz ten dział" (ćwiczenie jest w app.js i nie zapisuje postępu)
 - testy.js: testy, uruchom `node testy.js` przed zmianą i po niej
 
 ## Zasady kodu

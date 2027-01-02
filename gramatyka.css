@@ -67,6 +67,16 @@ section h2 {
   margin-top: 0;
 }
 
+/* Przycisk pod tytułem działu */
+.cwicz {
+  display: inline-block;
+  padding: 10px 18px;
+  color: white;
+  text-decoration: none;
+  background: #24693d;
+  border-radius: 14px;
+}
+
 /* Duże odstępy, żeby łatwo trafić palcem */
 #spis a {
   display: block;
