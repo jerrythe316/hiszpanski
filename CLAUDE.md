@@ -12,6 +12,9 @@ Autor jest początkujący i uczy się programowania.
   i osoby, np. cerrar-nosotros
 - app.js: tryby Fiszki, Pisanie, Zadania i Odmiana, powtórki, wymowa, zapis postępu
 - kopia.js: eksport i import postępu, cofanie importu
+- gramatyka.html: osobna strona z gramatyką, 30 działów, nie zapisuje postępu
+- gramatyka.css: wygląd strony z gramatyką
+- gramatyka.js: szukanie i podświetlanie działu w spisie treści
 - testy.js: testy, uruchom `node testy.js` przed zmianą i po niej
 
 ## Zasady kodu

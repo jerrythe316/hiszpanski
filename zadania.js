@@ -67,7 +67,7 @@ const ZADANIA = [
 
   // Ser czy estar
   { id: "wybor-ser-rico", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "Juan ___ rico, tiene mucho dinero.", pl: "Juan jest bogaty, ma dużo pieniędzy.", odpowiedzi: ["es", "está", "hay", "tiene"], wyjasnienie: "Ser rico = być bogatym, a estar rico = być smacznym.", akcentWazny: true },
-  { id: "wybor-estar-rica", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "La paella ___ muy rica.", pl: "Paella jest bardzo smaczna.", odpowiedzi: ["está", "es", "hay", "están"], wyjasnienie: "Estar rico = być smacznym.", akcentWazny: true },
+  { id: "wybor-estar-rica", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "La paella de hoy ___ muy rica.", pl: "Dzisiejsza paella jest bardzo smaczna.", odpowiedzi: ["está", "es", "hay", "están"], wyjasnienie: "Estar rico = być smacznym, o konkretnym daniu.", akcentWazny: true },
   { id: "wybor-ser-seguro", rodzaj: "wybor", dzial: "Hay, ser, estar", tresc: "Este lugar ___ seguro para los niños.", pl: "To miejsce jest bezpieczne dla dzieci.", odpowiedzi: ["es", "está", "hay", "son"], wyjasnienie: "Ser seguro = być bezpiecznym, a estar seguro = być pewnym.", akcentWazny: true },
   { id: "luka-estar-segura", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Yo no ___ segura de la respuesta. (ser / estar)", pl: "Nie jestem pewna odpowiedzi.", odpowiedzi: ["estoy"], wyjasnienie: "Estar seguro = być pewnym.", akcentWazny: true },
   { id: "luka-ser-capital", rodzaj: "luka", dzial: "Hay, ser, estar", tresc: "Varsovia ___ la capital de Polonia. (ser / estar)", pl: "Warszawa jest stolicą Polski.", odpowiedzi: ["es"], wyjasnienie: "Definicja, czym coś jest: ser.", akcentWazny: true },
@@ -134,4 +134,116 @@ const ZADANIA = [
   { id: "luka-gerundio-oir", rodzaj: "luka", dzial: "Gerundio", tresc: "Estoy ___ un ruido. (oír)", pl: "Właśnie słyszę jakiś hałas.", odpowiedzi: ["oyendo"], wyjasnienie: "Nieregularne gerundio: oír > oyendo.", akcentWazny: true },
   { id: "wybor-futuro-ducharme", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "Yo voy a ___.", pl: "Wezmę prysznic.", odpowiedzi: ["ducharme", "ducharse", "me ducho", "ducharte"], wyjasnienie: "Zaimek na końcu bezokolicznika pasuje do osoby: yo > ducharme.", akcentWazny: true },
   { id: "luka-sentirse-siente", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "¿Cómo se ___ tu abuela hoy? (sentirse)", pl: "Jak się dziś czuje twoja babcia?", odpowiedzi: ["siente"], wyjasnienie: "Sentirse: se siente. Sentarse (siadać) ma se sienta.", akcentWazny: true },
+
+  // Rodzajniki
+  { id: "wybor-rodz-mano", rodzaj: "wybor", dzial: "Rodzajniki", tresc: "Me duele ___ mano.", pl: "Boli mnie dłoń.", odpowiedzi: ["la", "el", "los", "las"], wyjasnienie: "Wyjątek: kończy się na -o, ale jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "luka-rodz-foto", rodzaj: "luka", dzial: "Rodzajniki", tresc: "¿Dónde está ___ foto de tus abuelos? (el / la)", pl: "Gdzie jest zdjęcie twoich dziadków?", odpowiedzi: ["la"], wyjasnienie: "Wyjątek: foto jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "wybor-rodz-bar", rodzaj: "wybor", dzial: "Rodzajniki", tresc: "¿Hay ___ bar por aquí?", pl: "Czy jest tu gdzieś bar?", odpowiedzi: ["un", "el", "una", "los"], wyjasnienie: "Po hay stoi rodzajnik nieokreślony, a bar jest rodzaju męskiego.", akcentWazny: true },
+  { id: "luka-rodz-mapa", rodzaj: "luka", dzial: "Rodzajniki", tresc: "Necesito ___ mapa de la ciudad. (un / una)", pl: "Potrzebuję mapy miasta.", odpowiedzi: ["un"], wyjasnienie: "Wyjątek: mapa kończy się na -a, ale jest rodzaju męskiego.", akcentWazny: true },
+  { id: "wybor-rodz-agua", rodzaj: "wybor", dzial: "Rodzajniki", tresc: "El agua está muy ___.", pl: "Woda jest bardzo zimna.", odpowiedzi: ["fría", "frío", "frías", "fríos"], wyjasnienie: "Agua jest rodzaju żeńskiego, choć ma rodzajnik el.", akcentWazny: true },
+
+  // Liczba mnoga
+  { id: "luka-mnoga-lapiz", rodzaj: "luka", dzial: "Liczba mnoga", tresc: "Tengo dos ___. (lápiz)", pl: "Mam dwa ołówki.", odpowiedzi: ["lápices"], wyjasnienie: "W liczbie mnogiej z zmienia się w c, akcent zostaje.", akcentWazny: true },
+  { id: "wybor-mnoga-canciones", rodzaj: "wybor", dzial: "Liczba mnoga", tresc: "Me gustan estas ___.", pl: "Podobają mi się te piosenki.", odpowiedzi: ["canciones", "canciónes", "cancións", "canción"], wyjasnienie: "Canción: dodajemy -es, a akcent znika.", akcentWazny: true },
+  { id: "luka-mnoga-autobus", rodzaj: "luka", dzial: "Liczba mnoga", tresc: "Los ___ llegan tarde. (autobús)", pl: "Autobusy się spóźniają.", odpowiedzi: ["autobuses"], wyjasnienie: "Autobús: dodajemy -es, a akcent znika.", akcentWazny: true },
+  { id: "wybor-mnoga-gente", rodzaj: "wybor", dzial: "Liczba mnoga", tresc: "La gente aquí ___ muy amable.", pl: "Ludzie są tu bardzo mili.", odpowiedzi: ["es", "son", "somos", "sois"], wyjasnienie: "Gente to po hiszpańsku liczba pojedyncza.", akcentWazny: true },
+  { id: "luka-mnoga-hotel", rodzaj: "luka", dzial: "Liczba mnoga", tresc: "En esta calle hay tres ___. (hotel)", pl: "Na tej ulicy są trzy hotele.", odpowiedzi: ["hoteles"], wyjasnienie: "Po spółgłosce dodajemy -es.", akcentWazny: true },
+
+  // Przymiotniki
+  { id: "wybor-przym-ojos", rodzaj: "wybor", dzial: "Przymiotniki", tresc: "Ana tiene los ojos ___.", pl: "Ana ma niebieskie oczy.", odpowiedzi: ["azules", "azul", "azulos", "azulas"], wyjasnienie: "Azul ma tylko dwie formy: azul i azules.", akcentWazny: true },
+  { id: "luka-przym-camisas", rodzaj: "luka", dzial: "Przymiotniki", tresc: "Quiero dos camisas ___. (blanco)", pl: "Chcę dwie białe koszule.", odpowiedzi: ["blancas"], wyjasnienie: "Camisas: rodzaj żeński, liczba mnoga.", akcentWazny: true },
+  { id: "wybor-przym-falda", rodzaj: "wybor", dzial: "Przymiotniki", tresc: "Lleva ___.", pl: "Ma na sobie czerwoną spódnicę.", odpowiedzi: ["una falda roja", "una roja falda", "una falda rojo", "un falda roja"], wyjasnienie: "Kolor stoi po rzeczowniku i ma ten sam rodzaj.", akcentWazny: true },
+  { id: "luka-przym-radio", rodzaj: "luka", dzial: "Przymiotniki", tresc: "La radio es ___. (amarillo)", pl: "Radio jest żółte.", odpowiedzi: ["amarilla"], wyjasnienie: "Radio jest po hiszpańsku rodzaju żeńskiego.", akcentWazny: true },
+  { id: "wybor-przym-mejor", rodzaj: "wybor", dzial: "Przymiotniki", tresc: "Este restaurante es ___ que el otro.", pl: "Ta restauracja jest lepsza niż ta druga.", odpowiedzi: ["mejor", "más bueno", "bueno", "muy bueno"], wyjasnienie: "Stopień wyższy od bueno to mejor.", akcentWazny: true },
+  { id: "luka-przym-mas", rodzaj: "luka", dzial: "Przymiotniki", tresc: "Mi hermano es ___ alto que yo. (bardziej)", pl: "Mój brat jest wyższy ode mnie.", odpowiedzi: ["más"], wyjasnienie: "Porównanie: más + przymiotnik + que.", akcentWazny: true },
+
+  // Zaimki osobowe
+  { id: "wybor-osob-conmigo", rodzaj: "wybor", dzial: "Zaimki osobowe", tresc: "¿Vienes al cine ___?", pl: "Idziesz ze mną do kina?", odpowiedzi: ["conmigo", "con mí", "con yo", "contigo"], wyjasnienie: "Ze mną to jedno słowo: conmigo.", akcentWazny: true },
+  { id: "luka-osob-contigo", rodzaj: "luka", dzial: "Zaimki osobowe", tresc: "Quiero hablar ___. (con + tú)", pl: "Chcę z tobą porozmawiać.", odpowiedzi: ["contigo"], wyjasnienie: "Con + tú = contigo.", akcentWazny: true },
+  { id: "wybor-osob-usted", rodzaj: "wybor", dzial: "Zaimki osobowe", tresc: "¿Usted ___ una reserva?", pl: "Czy ma pan rezerwację?", odpowiedzi: ["tiene", "tienes", "tenéis", "tengo"], wyjasnienie: "Przy usted czasownik stoi w 3. osobie.", akcentWazny: true },
+  { id: "luka-osob-mi", rodzaj: "luka", dzial: "Zaimki osobowe", tresc: "Para ___, un café solo. (yo)", pl: "Dla mnie czarna kawa.", odpowiedzi: ["mí"], wyjasnienie: "Po przyimku: mí z akcentem. Bez akcentu mi znaczy „mój”.", akcentWazny: true },
+  { id: "wybor-osob-nosotras", rodzaj: "wybor", dzial: "Zaimki osobowe", tresc: "___ somos hermanas.", pl: "Jesteśmy siostrami.", odpowiedzi: ["nosotras", "nosotros", "vosotras", "ellas"], wyjasnienie: "Grupa samych kobiet, a somos to forma „my”.", akcentWazny: true },
+
+  // Położenie
+  { id: "luka-poloz-derecha", rodzaj: "luka", dzial: "Położenie", tresc: "El aseo está a la ___. (prawo)", pl: "Toaleta jest po prawej stronie.", odpowiedzi: ["derecha"], wyjasnienie: "W tym zwrocie forma jest żeńska: a la derecha.", akcentWazny: true },
+  { id: "wybor-poloz-debajo", rodzaj: "wybor", dzial: "Położenie", tresc: "El perro está ___ la mesa.", pl: "Pies jest pod stołem.", odpowiedzi: ["debajo de", "encima de", "dentro de", "delante de"], wyjasnienie: "Pod = debajo de.", akcentWazny: true },
+  { id: "wybor-poloz-entre", rodzaj: "wybor", dzial: "Położenie", tresc: "El hotel está ___ el banco y el museo.", pl: "Hotel jest między bankiem a muzeum.", odpowiedzi: ["entre", "cerca", "al lado", "alrededor"], wyjasnienie: "Pomiędzy = entre, bez przyimka de.", akcentWazny: true },
+
+  // Zwroty z tener
+  { id: "luka-tener-frio", rodzaj: "luka", dzial: "Zwroty z tener", tresc: "Nosotros ___ frío. (tener)", pl: "Jest nam zimno.", odpowiedzi: ["tenemos"], wyjasnienie: "Zimno się „ma”: tener frío.", akcentWazny: true },
+  { id: "wybor-tener-hambre", rodzaj: "wybor", dzial: "Zwroty z tener", tresc: "Tengo ___ hambre.", pl: "Jestem bardzo głodny.", odpowiedzi: ["mucha", "muy", "mucho", "muchos"], wyjasnienie: "Hambre to rzeczownik rodzaju żeńskiego, więc mucha.", akcentWazny: true },
+  { id: "luka-tener-que", rodzaj: "luka", dzial: "Zwroty z tener", tresc: "Hoy tengo ___ trabajar. (muszę)", pl: "Dziś muszę pracować.", odpowiedzi: ["que"], wyjasnienie: "Musieć = tener que + bezokolicznik.", akcentWazny: true },
+  { id: "wybor-tener-anos", rodzaj: "wybor", dzial: "Zwroty z tener", tresc: "Mi hermana ___ veinte años.", pl: "Moja siostra ma dwadzieścia lat.", odpowiedzi: ["tiene", "es", "está", "hay"], wyjasnienie: "Wiek podajemy z tener.", akcentWazny: true },
+  { id: "wybor-tener-miedo", rodzaj: "wybor", dzial: "Zwroty z tener", tresc: "Mi hijo tiene miedo ___ los perros.", pl: "Mój syn boi się psów.", odpowiedzi: ["de", "con", "en", "por"], wyjasnienie: "Bać się = tener miedo de albo tener miedo a.", akcentWazny: true },
+
+  // Czas teraźniejszy
+  { id: "luka-reg-vivir", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "Mis padres ___ en un pueblo. (vivir)", pl: "Moi rodzice mieszkają w miasteczku.", odpowiedzi: ["viven"], wyjasnienie: "Czasownik na -ir, forma ellos: -en.", akcentWazny: true },
+  { id: "wybor-reg-hablar", rodzaj: "wybor", dzial: "Czas teraźniejszy", tresc: "¿Vosotros ___ español?", pl: "Mówicie po hiszpańsku?", odpowiedzi: ["habláis", "hablan", "hablas", "hablamos"], wyjasnienie: "Czasownik na -ar, forma vosotros: -áis.", akcentWazny: true },
+  { id: "luka-reg-beber", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "Nosotros ___ café por la mañana. (beber)", pl: "Rano pijemy kawę.", odpowiedzi: ["bebemos"], wyjasnienie: "Czasownik na -er, forma nosotros: -emos.", akcentWazny: true },
+  { id: "wybor-irr-hacer", rodzaj: "wybor", dzial: "Czas teraźniejszy", tresc: "Yo ___ la cama todos los días.", pl: "Codziennie ścielę łóżko.", odpowiedzi: ["hago", "hace", "hazo", "haces"], wyjasnienie: "Hacer jest nieregularne w formie yo: hago.", akcentWazny: true },
+  { id: "luka-irr-saber", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "Yo no ___ cocinar. (saber)", pl: "Nie umiem gotować.", odpowiedzi: ["sé"], wyjasnienie: "Saber: yo sé, z akcentem.", akcentWazny: true },
+  { id: "wybor-irr-conocer", rodzaj: "wybor", dzial: "Czas teraźniejszy", tresc: "No ___ Madrid.", pl: "Nie znam Madrytu.", odpowiedzi: ["conozco", "sé", "conoce", "sabe"], wyjasnienie: "Miejsca i ludzi zna się przez conocer, forma yo: conozco.", akcentWazny: true },
+  { id: "luka-wym-dormir", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "El niño ___ ocho horas. (dormir)", pl: "Dziecko śpi osiem godzin.", odpowiedzi: ["duerme"], wyjasnienie: "Dormir: zmiana o > ue.", akcentWazny: true },
+  { id: "wybor-wym-pedir", rodzaj: "wybor", dzial: "Czas teraźniejszy", tresc: "Yo siempre ___ paella.", pl: "Zawsze zamawiam paellę.", odpowiedzi: ["pido", "pedo", "pide", "piedo"], wyjasnienie: "Pedir: zmiana e > i, forma yo: pido.", akcentWazny: true },
+  { id: "luka-wym-preferir", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "¿Tú ___ té o café? (preferir)", pl: "Wolisz herbatę czy kawę?", odpowiedzi: ["prefieres"], wyjasnienie: "Preferir: zmiana e > ie.", akcentWazny: true },
+  { id: "wybor-wym-jugar", rodzaj: "wybor", dzial: "Czas teraźniejszy", tresc: "Nosotros ___ en el jardín.", pl: "Bawimy się w ogrodzie.", odpowiedzi: ["jugamos", "juegamos", "juegan", "jugáis"], wyjasnienie: "W formie nosotros nie ma zmiany u > ue.", akcentWazny: true },
+
+  // Czasowniki zwrotne
+  { id: "luka-zwr-levantarse", rodzaj: "luka", dzial: "Czasowniki zwrotne", tresc: "Yo ___ a las siete. (levantarse)", pl: "Wstaję o siódmej.", odpowiedzi: ["me levanto"], wyjasnienie: "Zaimek dla yo: me, przed czasownikiem.", akcentWazny: true },
+  { id: "wybor-zwr-llamarse", rodzaj: "wybor", dzial: "Czasowniki zwrotne", tresc: "¿Cómo ___ tu hermana?", pl: "Jak ma na imię twoja siostra?", odpowiedzi: ["se llama", "te llamas", "llama", "me llamo"], wyjasnienie: "Tu hermana to ona: se llama.", akcentWazny: true },
+  { id: "luka-zwr-acostarse", rodzaj: "luka", dzial: "Czasowniki zwrotne", tresc: "Nosotros ___ tarde. (acostarse)", pl: "Kładziemy się późno.", odpowiedzi: ["nos acostamos"], wyjasnienie: "Zaimek nos, a w formie nosotros nie ma zmiany o > ue.", akcentWazny: true },
+  { id: "wybor-zwr-manos", rodzaj: "wybor", dzial: "Czasowniki zwrotne", tresc: "Me lavo ___ manos.", pl: "Myję ręce.", odpowiedzi: ["las", "mis", "los", "la"], wyjasnienie: "Przy częściach ciała stoi rodzajnik, a mano jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "luka-zwr-vestirse", rodzaj: "luka", dzial: "Czasowniki zwrotne", tresc: "Juan ___ en el baño. (vestirse)", pl: "Juan ubiera się w łazience.", odpowiedzi: ["se viste"], wyjasnienie: "Zaimek se i zmiana e > i.", akcentWazny: true },
+
+  // Konstrukcje z czasownikiem
+  { id: "wybor-konstr-persona", rodzaj: "wybor", dzial: "Konstrukcje z czasownikiem", tresc: "¿Conoces ___ mi hermano?", pl: "Znasz mojego brata?", odpowiedzi: ["a", "de", "con", "en"], wyjasnienie: "Przed konkretną osobą dodajemy a.", akcentWazny: true },
+  { id: "luka-konstr-sonar", rodzaj: "luka", dzial: "Konstrukcje z czasownikiem", tresc: "Sueño ___ unas vacaciones en la playa. (przyimek)", pl: "Marzę o wakacjach na plaży.", odpowiedzi: ["con"], wyjasnienie: "Marzyć o = soñar con.", akcentWazny: true },
+  { id: "luka-konstr-pensar", rodzaj: "luka", dzial: "Konstrukcje z czasownikiem", tresc: "Pienso mucho ___ mi familia. (przyimek)", pl: "Dużo myślę o mojej rodzinie.", odpowiedzi: ["en"], wyjasnienie: "Myśleć o = pensar en.", akcentWazny: true },
+
+  // Quedar i quedarse
+  { id: "luka-quedar-botas", rodzaj: "luka", dzial: "Quedar i quedarse", tresc: "Estas botas me ___ bien. (quedar)", pl: "Te kozaki dobrze na mnie leżą.", odpowiedzi: ["quedan"], wyjasnienie: "O ubraniu jak gustar: botas to liczba mnoga, więc quedan.", akcentWazny: true },
+  { id: "wybor-encontrar-llaves", rodzaj: "wybor", dzial: "Quedar i quedarse", tresc: "No ___ mis llaves.", pl: "Nie mogę znaleźć moich kluczy.", odpowiedzi: ["encuentro", "me encuentro", "encontro", "encuentra"], wyjasnienie: "Znajdować = encontrar, a encontrarse znaczy czuć się, znajdować się.", akcentWazny: true },
+  { id: "luka-quedarse-hotel", rodzaj: "luka", dzial: "Quedar i quedarse", tresc: "Nosotros ___ en el hotel. (quedarse)", pl: "Zostajemy w hotelu.", odpowiedzi: ["nos quedamos"], wyjasnienie: "Zostawać = quedarse, zaimek dla nosotros: nos.", akcentWazny: true },
+
+  // Gerundio
+  { id: "wybor-gerundio-estar", rodzaj: "wybor", dzial: "Gerundio", tresc: "Ellos ___ comiendo.", pl: "Oni właśnie jedzą.", odpowiedzi: ["están", "son", "hay", "tienen"], wyjasnienie: "Dzieje się teraz: estar + gerundio.", akcentWazny: true },
+  { id: "luka-gerundio-ducharse", rodzaj: "luka", dzial: "Gerundio", tresc: "Juan se está ___. (ducharse)", pl: "Juan właśnie bierze prysznic.", odpowiedzi: ["duchando"], wyjasnienie: "Zaimek se stoi już na początku, więc tylko duchando.", akcentWazny: true },
+
+  // Czas przyszły
+  { id: "wybor-futuro-llover", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "Mañana ___ llover.", pl: "Jutro będzie padać.", odpowiedzi: ["va a", "va", "van a", "vas a"], wyjasnienie: "Ir a + bezokolicznik, o pogodzie w 3. osobie.", akcentWazny: true },
+  { id: "luka-futuro-celebrar", rodzaj: "luka", dzial: "Czas przyszły", tresc: "Nosotros ___ a celebrar su cumpleaños. (ir)", pl: "Będziemy świętować jego urodziny.", odpowiedzi: ["vamos"], wyjasnienie: "Ir w formie nosotros: vamos.", akcentWazny: true },
+  { id: "wybor-futuro-semana", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "La semana ___ voy de vacaciones.", pl: "W przyszłym tygodniu jadę na wakacje.", odpowiedzi: ["que viene", "próximo", "viene", "que va"], wyjasnienie: "W przyszłym tygodniu = la semana que viene albo la próxima semana.", akcentWazny: true },
+
+  // Muy i mucho
+  { id: "luka-muy-guapo", rodzaj: "luka", dzial: "Muy i mucho", tresc: "Tu hermano es ___ guapo. (bardzo)", pl: "Twój brat jest bardzo przystojny.", odpowiedzi: ["muy"], wyjasnienie: "Przed przymiotnikiem: muy.", akcentWazny: true },
+  { id: "wybor-muy-trabajar", rodzaj: "wybor", dzial: "Muy i mucho", tresc: "Mi padre trabaja ___.", pl: "Mój tata dużo pracuje.", odpowiedzi: ["mucho", "muy", "mucha", "muchos"], wyjasnienie: "Po czasowniku: mucho, nieodmienne.", akcentWazny: true },
+  { id: "luka-muy-sed", rodzaj: "luka", dzial: "Muy i mucho", tresc: "Tengo ___ sed. (mucho)", pl: "Bardzo chce mi się pić.", odpowiedzi: ["mucha"], wyjasnienie: "Sed jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "wybor-muy-bien", rodzaj: "wybor", dzial: "Muy i mucho", tresc: "Hablas español ___ bien.", pl: "Mówisz bardzo dobrze po hiszpańsku.", odpowiedzi: ["muy", "mucho", "mucha", "muchos"], wyjasnienie: "Przed przysłówkiem: muy.", akcentWazny: true },
+  { id: "luka-muy-amigas", rodzaj: "luka", dzial: "Muy i mucho", tresc: "Ana tiene ___ amigas. (mucho)", pl: "Ana ma dużo przyjaciółek.", odpowiedzi: ["muchas"], wyjasnienie: "Amigas: rodzaj żeński, liczba mnoga.", akcentWazny: true },
+
+  // Algún i ningún
+  { id: "luka-algun-farmacia", rodzaj: "luka", dzial: "Algún i ningún", tresc: "¿Hay ___ farmacia por aquí? (alguno)", pl: "Czy jest tu gdzieś jakaś apteka?", odpowiedzi: ["alguna"], wyjasnienie: "Farmacia jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "wybor-ningun-problema", rodzaj: "wybor", dzial: "Algún i ningún", tresc: "No hay ___ problema.", pl: "Nie ma żadnego problemu.", odpowiedzi: ["ningún", "ninguno", "ninguna", "nadie"], wyjasnienie: "Problema jest męskie, a przed rzeczownikiem ninguno skraca się do ningún.", akcentWazny: true },
+  { id: "luka-ningun-camisa", rodzaj: "luka", dzial: "Algún i ningún", tresc: "No me gusta ___ camisa. (ninguno)", pl: "Nie podoba mi się żadna koszula.", odpowiedzi: ["ninguna"], wyjasnienie: "Camisa jest rodzaju żeńskiego. Ninguna się nie skraca.", akcentWazny: true },
+
+  // Pytania
+  { id: "wybor-pyt-donde", rodzaj: "wybor", dzial: "Pytania", tresc: "¿___ está el aseo?", pl: "Gdzie jest toaleta?", odpowiedzi: ["Dónde", "Adónde", "Cuándo", "Quién"], wyjasnienie: "Gdzie = dónde, a adónde znaczy dokąd.", akcentWazny: true },
+  { id: "luka-pyt-cuantos", rodzaj: "luka", dzial: "Pytania", tresc: "¿___ años tienes? (ile)", pl: "Ile masz lat?", odpowiedzi: ["Cuántos"], wyjasnienie: "Cuánto dopasowuje się do años: rodzaj męski, liczba mnoga.", akcentWazny: true },
+  { id: "wybor-pyt-porque", rodzaj: "wybor", dzial: "Pytania", tresc: "No como ___ no tengo hambre.", pl: "Nie jem, bo nie jestem głodny.", odpowiedzi: ["porque", "por qué", "para", "qué"], wyjasnienie: "W odpowiedzi porque razem, w pytaniu por qué osobno.", akcentWazny: true },
+  { id: "luka-pyt-skad", rodzaj: "luka", dzial: "Pytania", tresc: "¿De ___ eres? (skąd)", pl: "Skąd jesteś?", odpowiedzi: ["dónde"], wyjasnienie: "Skąd = de dónde, z akcentem, bo to pytanie.", akcentWazny: true },
+  { id: "wybor-pyt-quien", rodzaj: "wybor", dzial: "Pytania", tresc: "¿___ vives?", pl: "Z kim mieszkasz?", odpowiedzi: ["Con quién", "Quién con", "Quién", "Con qué"], wyjasnienie: "Przyimek stoi na początku pytania.", akcentWazny: true },
+  { id: "luka-pyt-cuestan", rodzaj: "luka", dzial: "Pytania", tresc: "¿Cuánto ___ estas botas? (costar)", pl: "Ile kosztują te kozaki?", odpowiedzi: ["cuestan"], wyjasnienie: "Costar: zmiana o > ue, a botas to liczba mnoga.", akcentWazny: true },
+
+  // Jak często
+  { id: "luka-czest-todos", rodzaj: "luka", dzial: "Jak często", tresc: "Trabajo ___ los días. (każdy)", pl: "Pracuję każdego dnia.", odpowiedzi: ["todos"], wyjasnienie: "Każdego dnia = todos los días albo cada día.", akcentWazny: true },
+  { id: "wybor-czest-cada", rodzaj: "wybor", dzial: "Jak często", tresc: "Voy al mercado ___ lunes.", pl: "Chodzę na targ w każdy poniedziałek.", odpowiedzi: ["cada", "todos", "todo", "en"], wyjasnienie: "Cada + liczba pojedyncza. Z todos potrzebne jest los: todos los lunes.", akcentWazny: true },
+  { id: "luka-czest-viernes", rodzaj: "luka", dzial: "Jak często", tresc: "Trabajo de lunes ___ viernes. (przyimek)", pl: "Pracuję od poniedziałku do piątku.", odpowiedzi: ["a"], wyjasnienie: "Od... do... = de... a...", akcentWazny: true },
+  { id: "wybor-czest-semana", rodzaj: "wybor", dzial: "Jak często", tresc: "Hago deporte dos veces ___ semana.", pl: "Uprawiam sport dwa razy w tygodniu.", odpowiedzi: ["a la", "al", "de la", "la"], wyjasnienie: "Dwa razy w tygodniu = dos veces a la semana.", akcentWazny: true },
+  { id: "wybor-czest-casi", rodzaj: "wybor", dzial: "Jak często", tresc: "___ veo la tele, no me gusta.", pl: "Prawie nigdy nie oglądam telewizji, nie lubię jej.", odpowiedzi: ["casi nunca", "casi siempre", "siempre", "cada"], wyjasnienie: "Prawie nigdy = casi nunca, przed czasownikiem bez no.", akcentWazny: true },
+
+  // Godzina
+  { id: "luka-hora-media", rodzaj: "luka", dzial: "Godzina", tresc: "Son las ocho y ___. (pół)", pl: "Jest wpół do dziewiątej.", odpowiedzi: ["media"], wyjasnienie: "Po hiszpańsku: ósma i pół. Można też powiedzieć: y treinta.", akcentWazny: true },
+  { id: "wybor-hora-cuarto", rodzaj: "wybor", dzial: "Godzina", tresc: "Son las tres menos ___. (14.45)", pl: "Jest za kwadrans trzecia.", odpowiedzi: ["cuarto", "media", "punto", "hora"], wyjasnienie: "Za kwadrans = menos cuarto.", akcentWazny: true },
+  { id: "luka-hora-manana", rodzaj: "luka", dzial: "Godzina", tresc: "Desayuno a las ocho ___ la mañana. (przyimek)", pl: "Jem śniadanie o ósmej rano.", odpowiedzi: ["de"], wyjasnienie: "Z godziną: de la mañana, a bez godziny: por la mañana.", akcentWazny: true },
+  { id: "wybor-hora-lunes", rodzaj: "wybor", dzial: "Godzina", tresc: "___ lunes trabajo en casa.", pl: "W poniedziałki pracuję w domu.", odpowiedzi: ["los", "el", "en", "en los"], wyjasnienie: "Los lunes = w każdy poniedziałek, bez en.", akcentWazny: true },
 ];
