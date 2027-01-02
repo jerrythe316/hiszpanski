@@ -83,14 +83,27 @@
     <section id="zadania" hidden>
       <div class="karta">
         <span id="z-dzial" class="kategoria"></span>
+        <span id="z-polecenie"></span>
         <span id="z-tresc" lang="es"></span>
         <span id="z-tlumaczenie"></span>
 
-        <!-- Rodzaj "luka" -->
+        <!-- app.js pokazuje tylko to, czego potrzebuje rodzaj zadania -->
         <form id="z-formularz">
+          <!-- "luka" -->
           <input id="z-pole" type="text" lang="es" placeholder="Wpisz słowo"
                  aria-label="Brakujące słowo"
                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <!-- "tlumacz" i "popraw": duże pole na całe zdanie -->
+          <textarea id="z-dlugie" rows="2" lang="es" placeholder="Napisz całe zdanie"
+                    aria-label="Całe zdanie po hiszpańsku" enterkeyhint="go"
+                    autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+          <!-- "luki": pola dodaje app.js -->
+          <div id="z-luki"></div>
+          <!-- "uloz": na górze ułożone zdanie, pod nim wolne słowa -->
+          <div id="z-kafelki" lang="es">
+            <div id="z-ulozone"></div>
+            <div id="z-wolne"></div>
+          </div>
           <p id="z-puste" role="status"></p>
           <div class="przyciski">
             <button id="z-sprawdz" type="submit">Sprawdź</button>
@@ -110,6 +123,7 @@
 
       <div id="z-przyciski" class="przyciski" hidden>
         <button id="z-wymowa" class="wymowa">🔊 Posłuchaj</button>
+        <button id="z-zalicz">Zalicz mimo to</button>
         <button id="z-dalej">Dalej</button>
       </div>
     </section>

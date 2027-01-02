@@ -7,7 +7,8 @@ Autor jest początkujący i uczy się programowania.
 - index.html: struktura strony
 - style.css: wygląd
 - slowka.js: słówka, każde ze stałym, unikalnym id
-- zadania.js: zadania z luką i z wyborem, każde ze stałym, unikalnym id
+- zadania.js: sześć rodzajów zadań (luka, wybór, tłumaczenie, układanie zdania,
+  poprawianie błędu, kilka luk), każde ze stałym, unikalnym id
 - czasowniki.js: czasowniki z odmianą i karty do Odmiany, id z czasownika
   i osoby, np. cerrar-nosotros
 - app.js: tryby Fiszki, Pisanie, Zadania i Odmiana, powtórki, wymowa, zapis postępu

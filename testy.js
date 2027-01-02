@@ -187,9 +187,10 @@ test("Odmiana: brak akcentu i brak zaimka to błąd", () => {
 });
 
 // Przejście przez zakładkę: wynik zapisuje się dopiero po "Dalej"
-function odpowiedz(klucz, zakladka, pole, formularz, dalej, poprawna) {
+function odpowiedz(klucz, zakladka, pole, formularz, dalej, poprawna, zadanie) {
   const pamiec = {};
   const k = otworz(pamiec);
+  if (zadanie) pokaz(k, zadanie); // rodzaje zadań się mieszają, więc wybierz konkretne
   k.el("zakladka-" + zakladka).click();
   k.el(pole).value = k.kod(poprawna);
   k.el(formularz).wyslij();
@@ -200,7 +201,7 @@ function odpowiedz(klucz, zakladka, pole, formularz, dalej, poprawna) {
 test("Pisanie zapisuje wynik po Dalej", () =>
   odpowiedz("hiszpanski-postep-pisanie", "pisanie", "pole", "formularz", "dalej", "TRYBY.pisanie.kolejka[0].es"));
 test("Zadania zapisują wynik po Dalej", () =>
-  odpowiedz("hiszpanski-postep-zadania", "zadania", "z-pole", "z-formularz", "z-dalej", "TRYBY.zadania.kolejka[0].odpowiedzi[0]"));
+  odpowiedz("hiszpanski-postep-zadania", "zadania", "z-pole", "z-formularz", "z-dalej", "TRYBY.zadania.kolejka[0].odpowiedzi[0]", "luka-leer"));
 test("Odmiana zapisuje wynik po Dalej", () =>
   odpowiedz("hiszpanski-postep-odmiana", "odmiana", "o-pole", "o-formularz", "o-dalej", "TRYBY.odmiana.kolejka[0].forma"));
 
@@ -212,6 +213,185 @@ test("Zalicz mimo to liczy się jak dobra odpowiedź", () => {
   k.el("dalej").click();
   rowne(JSON.parse(pamiec["hiszpanski-postep-pisanie"]).hola.poziom, 2);
 });
+
+
+// ===== Zadania z całym zdaniem =====
+
+// Ustawia na ekranie jedno zadanie o podanym id
+function pokaz(k, id) {
+  k.kod("id => { TRYBY.zadania.kolejka = [ZADANIA.find(z => z.id === id)]; pokazZadanie(); }")(id);
+}
+
+// Odpowiada na zadanie z ekranu tak jak użytkownik i zwraca wynik.
+// "co" to tekst, a przy kilku lukach lista tekstów.
+function zrob(k, id, co) {
+  pokaz(k, id);
+  if (Array.isArray(co)) k.el("z-luki").children.forEach((pole, i) => pole.value = co[i]);
+  else k.el("z-dlugie").value = co;
+  k.el("z-formularz").wyslij();
+  return k.kod("TRYBY.zadania.wynik");
+}
+
+// Klika kafelki w podanej kolejności
+function klikaj(k, slowa) {
+  for (const slowo of slowa) k.el("z-wolne").children.find(p => p.textContent === slowo).click();
+}
+
+const zadaniaRodzaju = rodzaj => otworz().kod("r => ZADANIA.filter(z => z.rodzaj === r)")(rodzaj);
+const bezZnakow = tekst => tekst.toLowerCase().replace(/[¿?¡!.,]/g, "").trim();
+
+test("zadania: po 15 każdego nowego rodzaju", () =>
+  rowne(["tlumacz", "uloz", "popraw", "luki"].map(r => zadaniaRodzaju(r).length), [15, 15, 15, 15]));
+
+test("zadania: każda uznawana wersja jest zaliczana", () => {
+  const k = otworz();
+  for (const z of [...zadaniaRodzaju("tlumacz"), ...zadaniaRodzaju("popraw"), ...zadaniaRodzaju("luki")]) {
+    for (const wersja of z.odpowiedzi) {
+      rowne(zrob(k, z.id, wersja), true, z.id);
+      rowne(k.el("z-komunikat").textContent, "Dobrze!", z.id);
+    }
+  }
+});
+
+// wpisane, poprawne, czy zaliczyć
+const AKCENTY = [
+  ["hablo", "habló", false], ["habló", "hablo", false], ["tu", "tú", false], ["tú", "tu", false],
+  ["el", "él", false], ["él", "el", false], ["esta", "está", false], ["estas", "estás", false],
+  ["mi", "mí", false], ["si", "sí", false], ["se", "sé", false], ["hable", "hablé", false],
+  ["como", "cómo", false], ["que", "qué", false], ["donde", "dónde", false], ["mama", "mamá", false],
+  ["ano", "año", false], ["Tu hablas mucho", "Tú hablas mucho", false],
+  ["adios", "adiós", true], ["cafe", "café", true], ["tambien", "también", true],
+  ["jardin", "jardín", true], ["estan", "están", true], ["manana", "mañana", true],
+];
+for (const [wpisane, poprawne, umiem] of AKCENTY) {
+  test("akcent: " + wpisane + " zamiast " + poprawne, () => {
+    const o = otworz().kod("sprawdzWersje")(wpisane, [poprawne]);
+    rowne([o.umiem, o.akcent], [umiem, true]);
+  });
+}
+
+test("akcent: dobra wersja wygrywa z wersją różną tylko akcentem", () =>
+  rowne(otworz().kod("sprawdzWersje")("hablo", ["habló", "hablo"]).umiem, true));
+
+test("akcent: ważny w całym zdaniu, drobny daje tylko uwagę", () => {
+  const k = otworz();
+  rowne(zrob(k, "tlum-trabajas", "¿Donde trabajas?"), false);
+  rowne(k.el("z-komunikat").textContent, "Jeszcze nie. Tu akcent jest ważny. Twoja odpowiedź: ¿Donde trabajas?");
+  rowne(zrob(k, "tlum-cocinando", "Mi mama está cocinando"), false);
+  rowne(zrob(k, "tlum-cocinando", "Mi madre esta cocinando"), false);
+  rowne(zrob(k, "tlum-casa-pequena", "nuestra casa es pequena pero muy bonita"), true);
+  rowne(k.el("z-komunikat").textContent, "Dobrze! Uważaj na akcent.");
+  rowne(zrob(k, "luki-madrid", ["es", "esta", "tiene"]), false);
+  rowne(zrob(k, "luki-yo-mi", ["yo", "mí"]), false);
+});
+
+test("popraw: niezmienione zdanie nigdy nie jest zaliczone", () => {
+  const k = otworz();
+  for (const z of zadaniaRodzaju("popraw")) {
+    const t = z.tresc;
+    for (const wpisane of [t, t.toLowerCase(), bezZnakow(t), "  " + t.replace(/ /g, "  ") + " !"]) {
+      rowne(zrob(k, z.id, wpisane), false, z.id);
+      rowne(k.el("z-komunikat").textContent, "Jeszcze nie. Zdanie jest bez zmian.", z.id);
+      rowne(k.el("z-zalicz").hidden, true, z.id + ": Zalicz mimo to");
+    }
+    const bezAkcentow = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    rowne(zrob(k, z.id, bezAkcentow), false, z.id + " bez akcentów");
+  }
+});
+
+test("popraw: niezmienione zdanie odpada, nawet gdy ktoś wpisze je na listę", () => {
+  const k = otworz();
+  k.kod("ZADANIA.find(z => z.id === 'popraw-gustan').odpowiedzi.push('Me gusta las manzanas.')");
+  rowne(zrob(k, "popraw-gustan", "Me gusta las manzanas."), false);
+});
+
+test("popraw: zdanie jest w polu, a błąd to najwyżej jedno słowo", () => {
+  const k = otworz();
+  for (const z of zadaniaRodzaju("popraw")) {
+    pokaz(k, z.id);
+    rowne(k.el("z-dlugie").value, z.tresc, z.id);
+    const [a, b] = [z.tresc, z.odpowiedzi[0]].map(s => bezZnakow(s).split(" "));
+    while (a.length && a[0] === b[0]) { a.shift(); b.shift(); }
+    while (a.length && a.at(-1) === b.at(-1)) { a.pop(); b.pop(); }
+    rowne(Math.max(a.length, b.length) === 1 || a.join(" ") === "de el", true, z.id);
+  }
+});
+
+test("uloz: każda wersja da się ułożyć z kafelków i jest zaliczana", () => {
+  const k = otworz();
+  for (const z of zadaniaRodzaju("uloz")) {
+    for (const wersja of z.odpowiedzi) {
+      pokaz(k, z.id);
+      let reszta = bezZnakow(wersja);
+      const slowa = [];
+      const zostaly = [...z.elementy].sort((a, b) => b.length - a.length); // najpierw dłuższe
+      while (reszta) {
+        const i = zostaly.findIndex(s => (reszta + " ").startsWith(s + " "));
+        if (i < 0) throw new Error(z.id + ": brakuje kafelka do: " + reszta);
+        slowa.push(zostaly[i]);
+        reszta = reszta.slice(zostaly[i].length).trim();
+        zostaly.splice(i, 1);
+      }
+      rowne(zostaly, [], z.id + " niewykorzystane");
+      klikaj(k, slowa);
+      k.el("z-formularz").wyslij();
+      rowne(k.kod("TRYBY.zadania.wynik"), true, z.id);
+    }
+  }
+});
+
+test("uloz: cofanie słowa, brak słów i zła kolejność", () => {
+  const k = otworz();
+  pokaz(k, "uloz-duchado");
+  klikaj(k, ["no", "todavía"]);
+  k.el("z-formularz").wyslij();
+  rowne([k.kod("TRYBY.zadania.wynik"), k.el("z-puste").textContent], [null, "Użyj wszystkich słów."]);
+  k.el("z-ulozone").children[0].click(); // cofa "no"
+  rowne(k.el("z-ulozone").children.map(p => p.textContent), ["todavía"]);
+  klikaj(k, ["me", "no", "he", "duchado"]);
+  k.el("z-formularz").wyslij();
+  rowne(k.kod("TRYBY.zadania.wynik"), false);
+});
+
+test("luki: widać, która jest zła, a wersji nie wolno mieszać", () => {
+  const k = otworz();
+  rowne(zrob(k, "luki-madrid", ["es", "es", "tiene"]), false);
+  rowne(k.el("z-luki").children.map(p => p.className), ["dobrze", "zle", "dobrze"]);
+  rowne(k.el("z-komunikat").textContent, "Jeszcze nie. Twoja odpowiedź: es");
+  rowne(k.el("z-zdanie").textContent,
+    "Madrid es la capital de España, está en el centro del país y tiene muchos museos.");
+  rowne(zrob(k, "luki-madrid", ["es", "", "tiene"]), null, "pusta luka");
+  k.kod("ZADANIA.find(z => z.id === 'luki-se-me').odpowiedzi = [['a', 'b'], ['c', 'd']]");
+  rowne(zrob(k, "luki-se-me", ["c", "d"]), true);
+  rowne(zrob(k, "luki-se-me", ["a", "d"]), false);
+});
+
+test("zadania: Zalicz mimo to działa w czterech nowych rodzajach, a w starych go nie ma", () => {
+  for (const id of ["tlum-cafe", "uloz-duchado", "popraw-gustan", "luki-madrid", "luka-leer"]) {
+    const pamiec = {};
+    const k = otworz(pamiec);
+    if (id === "uloz-duchado") {
+      pokaz(k, id);
+      klikaj(k, ["he", "no", "me", "todavía", "duchado"]);
+      k.el("z-formularz").wyslij();
+    } else if (id === "luka-leer") {
+      pokaz(k, id);
+      k.el("z-pole").value = "x";
+      k.el("z-formularz").wyslij();
+    } else {
+      zrob(k, id, id === "luki-madrid" ? ["x", "x", "x"] : "x");
+    }
+    rowne(k.kod("TRYBY.zadania.wynik"), false, id);
+    rowne(k.el("z-zalicz").hidden, id === "luka-leer", id);
+    if (id === "luka-leer") continue;
+    k.el("z-zalicz").click();
+    k.el("z-dalej").click();
+    rowne(JSON.parse(pamiec["hiszpanski-postep-zadania"])[id].poziom, 2, id);
+  }
+});
+
+test("zadania: wśród 10 nowych jest każdy z sześciu rodzajów", () =>
+  rowne(otworz().kod("new Set(TRYBY.zadania.kolejka.map(z => z.rodzaj)).size"), 6));
 
 
 // ===== Wymowa =====
@@ -282,7 +462,8 @@ test("dane: id są unikalne, a pola wypełnione", () => {
     rowne(k.kod("new Set(" + lista + ".map(x => x.id)).size === " + lista + ".length"), true, lista);
   }
   rowne(k.kod("SLOWKA.filter(s => !(s.kategoria && s.pl && s.es && s.zdanie && s.zdaniePl)).map(s => s.id)"), []);
-  rowne(k.kod("ZADANIA.filter(z => !z.tresc.includes('___') || !z.pl || !z.wyjasnienie).map(z => z.id)"), []);
+  rowne(k.kod("ZADANIA.filter(z => !z.dzial || !z.pl || !z.wyjasnienie || !z.odpowiedzi.length).map(z => z.id)"), []);
+  rowne(k.kod("ZADANIA.filter(z => ['luka', 'wybor'].includes(z.rodzaj) && z.tresc.split('___').length !== 2).map(z => z.id)"), []);
   rowne(k.kod("ZADANIA.filter(z => z.rodzaj === 'wybor' && new Set(z.odpowiedzi).size !== 4).map(z => z.id)"), []);
   rowne(k.kod("CZASOWNIKI.filter(c => c.formy.length !== 6).map(c => c.es)"), []);
 });

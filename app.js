@@ -30,8 +30,10 @@ const KLUCZ_TRYBU = "hiszpanski-tryb";  // pod tą nazwą przeglądarka pamięta
 const TRYBY = {
   fiszki: nowyTryb("hiszpanski-postep", SLOWKA, pokazFiszke),
   pisanie: nowyTryb("hiszpanski-postep-pisanie", SLOWKA, pokazPisanie),
-  zadania: nowyTryb("hiszpanski-postep-zadania", ZADANIA, pokazZadanie),
-  odmiana: nowyTryb("hiszpanski-postep-odmiana", KARTY_ODMIANY, pokazOdmiane, losujZRoznych),
+  zadania: nowyTryb("hiszpanski-postep-zadania", ZADANIA, pokazZadanie,
+    nowe => losujZRoznych(TRYBY.zadania, nowe, z => z.rodzaj)),
+  odmiana: nowyTryb("hiszpanski-postep-odmiana", KARTY_ODMIANY, pokazOdmiane,
+    nowe => losujZRoznych(TRYBY.odmiana, nowe, k => k.czasownik.es)),
 };
 
 function nowyTryb(klucz, lista, pokazSlowo, ulozNowe = nowe => nowe) {
@@ -202,6 +204,45 @@ function porownaj(wpisane, poprawne) {
   return { wynik: rozne.length ? "akcent" : "dobrze", rozne, literaN, akcent };
 }
 
+// Słowa (zapisane bez akcentów), w których akcent albo ñ daje inne słowo,
+// np. tu (twój) i tú (ty), como (jem) i cómo (jak), ano (odbyt) i año (rok)
+const PARY = new Set(("el tu mi si mas aun como cuando donde adonde quien quienes cual cuales " +
+  "cuanto cuanta cuantos cuantas estas hacia sabia seria rio rie ingles medico publico practico " +
+  "termino numero ano anos una unas cana pena bebes papas sonar sueno suenas suena suenan").split(" "));
+
+// Słowa z akcentem na końcu, które bez niego nie znaczą nic innego
+const BEZ_PARY = new Set(["cafe", "sofa", "aca", "alla", "quiza", "chale"]);
+
+// Czy zły akcent zmienia znaczenie lub formę? Oba teksty różnią się tylko akcentami.
+function akcentZmieniaSens(wpisane, poprawne) {
+  const moje = oczysc(wpisane).toLowerCase().normalize("NFC").split(" ");
+  const wzor = oczysc(poprawne).toLowerCase().normalize("NFC").split(" ");
+  return wzor.some((slowo, i) => {
+    if (slowo === moje[i]) return false;
+    const proste = bezAkcentow(slowo);
+    if (PARY.has(proste)) return true;
+    // Akcent na końcowym a, e, o to zwykle inna forma: hablo i habló, hable i hablé, esta i está
+    return /[aeo]$/.test(proste) && slowo.at(-1) !== moje[i].at(-1) && !BEZ_PARY.has(proste);
+  });
+}
+
+// Porównuje odpowiedź ze wszystkimi uznawanymi wersjami. Zwraca obiekt:
+//   umiem  - czy zaliczyć
+//   akcent - czy pomylono tylko akcent
+//   wersja - wersja, do której odpowiedź pasuje (a gdy do żadnej, pierwsza)
+function sprawdzWersje(wpisane, wersje, akcentWazny) {
+  let prawie = null;
+  for (const wersja of wersje) {
+    const { wynik } = porownaj(wpisane, wersja);
+    if (wynik === "dobrze") return { umiem: true, akcent: false, wersja };
+    if (wynik === "akcent" && !(prawie && prawie.umiem)) {
+      const umiem = !akcentWazny && !akcentZmieniaSens(wpisane, wersja);
+      prawie = { umiem, akcent: true, wersja };
+    }
+  }
+  return prawie || { umiem: false, akcent: false, wersja: wersje[0] };
+}
+
 
 // ===== Ekran =====
 
@@ -241,7 +282,12 @@ function pokazEkran() {
 // Ustawia kursor w polu do pisania. Gdy pole jest ukryte, nic się nie dzieje.
 function ustawKursor() {
   if (wybrany === "pisanie") el("pole").focus();
-  if (wybrany === "zadania") el("z-pole").focus();
+  if (wybrany === "zadania") {
+    // Widoczne jest najwyżej jedno z tych pól
+    el("z-pole").focus();
+    el("z-dlugie").focus();
+    if (el("z-luki").children[0]) el("z-luki").children[0].focus();
+  }
   if (wybrany === "odmiana") el("o-pole").focus();
 }
 
@@ -404,19 +450,35 @@ function pokazUwage(p, poprawne) {
   }
 }
 
-// "Zalicz mimo to": zmienia wynik, ale jeszcze go nie zapisuje
-function zaliczMimoTo() {
-  TRYBY.pisanie.wynik = true;
-  el("komunikat").textContent = "Zaliczone!";
-  el("komunikat").className = "dobrze";
-  el("zalicz").hidden = true;
-  el("dalej").focus();
+// "Zalicz mimo to": zmienia wynik, ale jeszcze go nie zapisuje.
+// Początek id elementów to "" w Pisaniu, a "z-" w Zadaniach.
+function zaliczMimoTo(t, poczatekId) {
+  t.wynik = true;
+  el(poczatekId + "komunikat").textContent = "Zaliczone!";
+  el(poczatekId + "komunikat").className = "dobrze";
+  el(poczatekId + "zalicz").hidden = true;
+  el(poczatekId + "dalej").focus();
 }
 
 
 // ===== Zadania =====
 
-// Pokazuje pierwsze zadanie z kolejki: pole do pisania albo cztery przyciski
+// Polecenia dla rodzajów, w których trzeba zbudować zdanie.
+// Tylko te rodzaje mają przycisk "Zalicz mimo to".
+const POLECENIA = {
+  tlumacz: "Przetłumacz na hiszpański",
+  uloz: "Ułóż zdanie z podanych słów",
+  popraw: "Popraw jeden błąd",
+  luki: "Uzupełnij wszystkie luki",
+};
+
+// Rodzaj "uloz"
+let kafelki = []; // słowa w pomieszanej kolejności
+let ulozone = []; // numery klikniętych kafelków, po kolei
+
+let pokazaneZdanie = ""; // zdanie widoczne po odpowiedzi, czyta je "Posłuchaj"
+
+// Pokazuje pierwsze zadanie z kolejki i te pola, których potrzebuje jego rodzaj
 function pokazZadanie() {
   TRYBY.zadania.wynik = null;
   przerwijCzytanie();
@@ -424,16 +486,29 @@ function pokazZadanie() {
   if (!z) return;
 
   el("z-dzial").textContent = z.dzial;
-  el("z-tresc").textContent = z.tresc;
+  el("z-polecenie").textContent = POLECENIA[z.rodzaj] || "";
+  el("z-tresc").textContent = z.tresc || "";
   el("z-tlumaczenie").textContent = z.pl;
+  el("z-tlumaczenie").className = z.tresc ? "" : "glowne"; // samo polskie zdanie jest duże
   el("z-pole").value = "";
   el("z-puste").textContent = "";
   el("z-komunikat").textContent = "";
 
-  const luka = z.rodzaj === "luka";
-  el("z-formularz").hidden = !luka;
-  el("z-wybor").hidden = luka;
-  el("z-wybor").replaceChildren(...(luka ? [] : potasuj(z.odpowiedzi).map(przyciskWyboru)));
+  const wybor = z.rodzaj === "wybor";
+  el("z-formularz").hidden = wybor;
+  el("z-sprawdz").hidden = false;
+  el("z-wybor").hidden = !wybor;
+  el("z-wybor").replaceChildren(...(wybor ? potasuj(z.odpowiedzi).map(przyciskWyboru) : []));
+
+  el("z-pole").hidden = z.rodzaj !== "luka";
+  el("z-dlugie").hidden = z.rodzaj !== "tlumacz" && z.rodzaj !== "popraw";
+  el("z-dlugie").value = z.rodzaj === "popraw" ? z.tresc : "";
+  el("z-luki").replaceChildren(...(z.rodzaj === "luki" ? z.odpowiedzi[0].map(poleLuki) : []));
+  el("z-kafelki").hidden = z.rodzaj !== "uloz";
+  ulozone = [];
+  kafelki = z.rodzaj === "uloz" ? potasuj(z.elementy) : [];
+  pokazKafelki();
+
   el("z-wynik").hidden = true;
   el("z-przyciski").hidden = true;
 }
@@ -457,71 +532,142 @@ function przyciskWyboru(odpowiedz) {
 
 // Zaznacza poprawną odpowiedź na zielono, a błędnie klikniętą na czerwono
 function sprawdzWybor(kliknieta) {
-  const poprawna = TRYBY.zadania.kolejka[0].odpowiedzi[0];
+  const z = TRYBY.zadania.kolejka[0];
+  const poprawna = z.odpowiedzi[0];
   for (const przycisk of el("z-wybor").children) {
     przycisk.disabled = true;
     if (przycisk.textContent === poprawna) przycisk.className = "dobrze";
     else if (przycisk.textContent === kliknieta) przycisk.className = "zle";
   }
   const umiem = kliknieta === poprawna;
-  pokazWynikZadania(umiem, umiem ? "Dobrze!" : "Jeszcze nie.");
+  pokazWynikZadania(umiem, umiem ? "Dobrze!" : "Jeszcze nie.", pelneZdanie(z, [poprawna]));
 }
 
-function sprawdzLuke() {
-  const wpisane = el("z-pole").value;
-  if (oczysc(wpisane) === "") {
-    el("z-puste").textContent = "Najpierw wpisz odpowiedź.";
-    el("z-pole").focus();
+// Tworzy pole dla jednej z kilku luk
+function poleLuki(_, i) {
+  const pole = document.createElement("input");
+  pole.type = "text";
+  pole.lang = "es";
+  pole.placeholder = "Luka " + (i + 1);
+  pole.ariaLabel = "Luka " + (i + 1);
+  pole.autocomplete = "off";
+  pole.autocapitalize = "none";
+  pole.spellcheck = false;
+  return pole;
+}
+
+// Rysuje kafelki: na górze ułożone zdanie, pod nim wolne słowa.
+// Kliknięcie przenosi słowo do zdania albo z powrotem.
+function pokazKafelki() {
+  const przycisk = i => {
+    const kafelek = document.createElement("button");
+    kafelek.type = "button"; // nie wysyła formularza
+    kafelek.textContent = kafelki[i];
+    kafelek.addEventListener("click", () => {
+      ulozone = ulozone.includes(i) ? ulozone.filter(n => n !== i) : [...ulozone, i];
+      pokazKafelki();
+      (el("z-wolne").children[0] || el("z-sprawdz")).focus(); // wygodniej z klawiatury
+    });
+    return kafelek;
+  };
+  const wolne = kafelki.map((_, i) => i).filter(i => !ulozone.includes(i));
+  el("z-ulozone").replaceChildren(...ulozone.map(przycisk));
+  el("z-wolne").replaceChildren(...wolne.map(przycisk));
+}
+
+// Zwraca listę odpowiedzi z ekranu. Więcej niż jedna jest tylko przy kilku lukach.
+function odpowiedziZEkranu(rodzaj) {
+  if (rodzaj === "luki") return [...el("z-luki").children].map(pole => pole.value);
+  if (rodzaj === "uloz") return [ulozone.map(i => kafelki[i]).join(" ")];
+  return [el(rodzaj === "luka" ? "z-pole" : "z-dlugie").value];
+}
+
+// Sprawdza każdy rodzaj oprócz "wybor"
+function sprawdzZadanie() {
+  const z = TRYBY.zadania.kolejka[0];
+  const wpisane = odpowiedziZEkranu(z.rodzaj);
+  if (wpisane.some(w => oczysc(w) === "") || ulozone.length < kafelki.length) {
+    el("z-puste").textContent = z.rodzaj === "uloz" ? "Użyj wszystkich słów." : "Najpierw wpisz odpowiedź.";
+    ustawKursor();
     return;
   }
 
-  const z = TRYBY.zadania.kolejka[0];
-  const { wynik } = porownaj(wpisane, z.odpowiedzi[0]);
-  const umiem = wynik === "dobrze" || (wynik === "akcent" && !z.akcentWazny);
+  // Oceń osobno każdą lukę w każdej wersji i weź wersję, w której najwięcej się zgadza
+  const ocenione = z.rodzaj === "luki"
+    ? z.odpowiedzi.map(wersja => wersja.map((o, i) => sprawdzWersje(wpisane[i], [o], z.akcentWazny)))
+    : [[sprawdzWersje(wpisane[0], z.odpowiedzi, z.akcentWazny)]];
+  const ileDobrych = oceny => oceny.filter(o => o.umiem).length;
+  const oceny = ocenione.reduce((a, b) => ileDobrych(b) > ileDobrych(a) ? b : a);
+
+  // Zdanie z błędem, w którym nic nie poprawiono, nie może być zaliczone
+  const bezZmian = z.rodzaj === "popraw" && porownaj(wpisane[0], z.tresc).wynik === "dobrze";
+  const umiem = !bezZmian && oceny.every(o => o.umiem);
+
   let tekst = umiem ? "Dobrze!" : "Jeszcze nie.";
-  if (wynik === "akcent") tekst += " Uważaj na akcent.";
-  if (!umiem) tekst += " Twoja odpowiedź: " + wpisane.trim();
-  el("z-formularz").hidden = true;
-  pokazWynikZadania(umiem, tekst);
+  if (bezZmian) tekst += " Zdanie jest bez zmian.";
+  else if (oceny.some(o => o.akcent && !o.umiem)) tekst += " Tu akcent jest ważny.";
+  else if (oceny.some(o => o.akcent)) tekst += " Uważaj na akcent.";
+  if (!umiem && !bezZmian) {
+    tekst += " Twoja odpowiedź: " + wpisane.filter((_, i) => !oceny[i].umiem).map(w => w.trim()).join(", ");
+  }
+
+  // Przy kilku lukach pola zostają na ekranie i kolorem pokazują, która jest zła
+  el("z-formularz").hidden = z.rodzaj !== "luki";
+  el("z-sprawdz").hidden = true;
+  [...el("z-luki").children].forEach((pole, i) => {
+    pole.disabled = true;
+    pole.className = oceny[i].umiem ? "dobrze" : "zle";
+  });
+
+  const wersje = oceny.map(o => o.wersja);
+  pokazWynikZadania(umiem, tekst, pelneZdanie(z, wersje));
+  el("z-zalicz").hidden = umiem || bezZmian || !POLECENIA[z.rodzaj];
 }
 
 // Wynik czeka w pamięci, zapisze go dopiero "Dalej"
-function pokazWynikZadania(umiem, tekst) {
+function pokazWynikZadania(umiem, tekst, zdanie) {
   const z = TRYBY.zadania.kolejka[0];
   TRYBY.zadania.wynik = umiem;
   el("z-komunikat").textContent = tekst;
   el("z-komunikat").className = umiem ? "dobrze" : "zle";
-  el("z-zdanie").textContent = pelneZdanie(z);
+  pokazaneZdanie = zdanie;
+  el("z-zdanie").textContent = zdanie;
   el("z-wyjasnienie").textContent = z.wyjasnienie;
   el("z-wynik").hidden = false;
   el("z-przyciski").hidden = false;
+  el("z-zalicz").hidden = true; // odsłania go sprawdzZadanie()
   el("z-dalej").focus();
 
   zagraj(umiem);
-  czekaNaCzytanie = setTimeout(() => powiedz(pelneZdanie(z)), 600); // po dźwięku
+  czekaNaCzytanie = setTimeout(() => powiedz(zdanie), 600); // po dźwięku
 }
 
-// Wstawia odpowiedź w lukę i usuwa podpowiedź w nawiasie, np. "(comer)"
-function pelneZdanie(z) {
-  const zdanie = z.tresc.replace(/ \(.*\)$/, "").replace("___", z.odpowiedzi[0]);
+// Zwraca całe poprawne zdanie. Gdy treść ma luki, wstawia w nie odpowiedzi
+// i usuwa podpowiedź w nawiasie, np. "(comer)".
+function pelneZdanie(z, odpowiedzi) {
+  const maLuki = z.tresc && z.tresc.includes("___");
+  let i = 0;
+  const zdanie = maLuki
+    ? z.tresc.replace(/ \(.*\)$/, "").replace(/___/g, () => odpowiedzi[i++])
+    : odpowiedzi[0];
   return zdanie[0].toUpperCase() + zdanie.slice(1);
 }
 
 
 // ===== Odmiana =====
 
-// Losuje kolejność nowych kart tak, żeby czasowniki się nie powtarzały,
+// Losuje kolejność nowych kart albo zadań tak, żeby grupy się nie powtarzały,
 // dopóki są inne. Liczą się też karty zaczęte już dzisiaj.
-function losujZRoznych(nowe) {
-  const { lista, postep } = TRYBY.odmiana;
-  const ile = {}; // ile kart danego czasownika już wybrano
-  for (const k of lista) {
-    const zaczetaDzis = postep[k.id] && postep[k.id].start === dataZa(0);
-    ile[k.czasownik.es] = (ile[k.czasownik.es] || 0) + (zaczetaDzis ? 1 : 0);
+// Funkcja "grupa" mówi, co jest grupą: w Odmianie czasownik, w Zadaniach rodzaj.
+function losujZRoznych(t, nowe, grupa) {
+  const ile = {}; // ile kart z danej grupy już wybrano
+  for (const k of t.lista) {
+    const zaczetaDzis = t.postep[k.id] && t.postep[k.id].start === dataZa(0);
+    ile[grupa(k)] = (ile[grupa(k)] || 0) + (zaczetaDzis ? 1 : 0);
   }
-  // Runda 0 to pierwsza karta czasownika, runda 1 to druga itd.
+  // Runda 0 to pierwsza karta z grupy, runda 1 to druga itd.
   return potasuj(nowe)
-    .map(karta => ({ karta, runda: ile[karta.czasownik.es]++ }))
+    .map(karta => ({ karta, runda: ile[grupa(karta)]++ }))
     .sort((a, b) => a.runda - b.runda)
     .map(x => x.karta);
 }
@@ -614,14 +760,21 @@ el("formularz").addEventListener("submit", zdarzenie => {
 });
 el("nie-wiem").addEventListener("click", () => pokazWynik(false, "Nic nie szkodzi, to słowo jeszcze dziś wróci."));
 el("p-wymowa").addEventListener("click", () => przeczytaj(TRYBY.pisanie.kolejka[0]));
-el("zalicz").addEventListener("click", zaliczMimoTo);
+el("zalicz").addEventListener("click", () => zaliczMimoTo(TRYBY.pisanie, ""));
 el("dalej").addEventListener("click", () => dalej(TRYBY.pisanie));
 
 el("z-formularz").addEventListener("submit", zdarzenie => {
   zdarzenie.preventDefault();
-  sprawdzLuke();
+  sprawdzZadanie();
 });
-el("z-wymowa").addEventListener("click", () => powiedz(pelneZdanie(TRYBY.zadania.kolejka[0])));
+// W dużym polu Enter ma sprawdzać, a nie zaczynać nową linię
+el("z-dlugie").addEventListener("keydown", zdarzenie => {
+  if (zdarzenie.key !== "Enter") return;
+  zdarzenie.preventDefault();
+  if (!zdarzenie.repeat) sprawdzZadanie();
+});
+el("z-wymowa").addEventListener("click", () => powiedz(pokazaneZdanie));
+el("z-zalicz").addEventListener("click", () => zaliczMimoTo(TRYBY.zadania, "z-"));
 el("z-dalej").addEventListener("click", () => dalej(TRYBY.zadania));
 
 el("o-formularz").addEventListener("submit", zdarzenie => {
