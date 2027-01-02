@@ -259,6 +259,7 @@ const AKCENTY = [
   ["el", "él", false], ["él", "el", false], ["esta", "está", false], ["estas", "estás", false],
   ["mi", "mí", false], ["si", "sí", false], ["se", "sé", false], ["hable", "hablé", false],
   ["como", "cómo", false], ["que", "qué", false], ["donde", "dónde", false], ["mama", "mamá", false],
+  ["medía", "media", false], ["trabajás", "trabajas", false], ["conocés", "conoces", false],
   ["ano", "año", false], ["Tu hablas mucho", "Tú hablas mucho", false],
   ["adios", "adiós", true], ["cafe", "café", true], ["tambien", "también", true],
   ["jardin", "jardín", true], ["estan", "están", true], ["manana", "mañana", true],

@@ -208,7 +208,7 @@ function porownaj(wpisane, poprawne) {
 // np. tu (twój) i tú (ty), como (jem) i cómo (jak), ano (odbyt) i año (rok)
 const PARY = new Set(("el tu mi si mas aun como cuando donde adonde quien quienes cual cuales " +
   "cuanto cuanta cuantos cuantas estas hacia sabia seria rio rie ingles medico publico practico " +
-  "termino numero ano anos una unas cana pena bebes papas sonar sueno suenas suena suenan").split(" "));
+  "termino numero ano anos una unas cana pena bebes papas media trabajas conoces sonar sueno suenas suena suenan").split(" "));
 
 // Słowa z akcentem na końcu, które bez niego nie znaczą nic innego
 const BEZ_PARY = new Set(["cafe", "sofa", "aca", "alla", "quiza", "chale"]);
