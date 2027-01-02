@@ -1,0 +1,310 @@
+/* Wygląd strony gramatyka.html. Kolory takie same jak w style.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fbf6ee;
+  color: #2b2b2b;
+  font-family: system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+}
+
+a {
+  color: #24693d;
+}
+
+/* Hiszpańskie słowa w tekście */
+[lang="es"] {
+  color: #b3261e;
+}
+
+ul,
+ol {
+  padding-left: 24px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+/* Spis treści i działy jako białe karty */
+#spis,
+section {
+  margin: 24px 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e5dccd;
+  border-radius: 14px;
+}
+
+#spis h2,
+section h2 {
+  margin-top: 0;
+}
+
+/* Duże odstępy, żeby łatwo trafić palcem */
+#spis a {
+  display: block;
+  padding: 6px 0;
+}
+
+.czesc {
+  margin: 48px 0 0;
+}
+
+/* Szeroka tabela przewija się w bok, a nie cała strona */
+.tabela {
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e5dccd;
+}
+
+th {
+  background: #ece3d4;
+}
+
+/* Listy bez kropek, tłumaczenie pod spodem */
+.przyklady,
+.scenka,
+.bledy,
+.slowka {
+  padding: 0;
+  list-style: none;
+}
+
+.przyklady li,
+.scenka li,
+.bledy li {
+  padding: 6px 0;
+  border-bottom: 1px solid #e5dccd;
+}
+
+.przyklady span:last-child,
+.scenka span:last-child,
+.bledy span:last-child {
+  display: block;
+  font-size: 16px;
+  color: #6b6459;
+}
+
+.scenka {
+  padding: 4px 12px;
+  background: #fbf6ee;
+  border-radius: 14px;
+}
+
+.bledy s {
+  color: #6b6459;
+}
+
+.bledy strong {
+  display: block;
+  color: #1c5531;
+}
+
+.bledy strong::before {
+  content: "✓ ";
+}
+
+/* Na szerszym ekranie słówka w dwóch kolumnach */
+.slowka {
+  columns: 260px;
+}
+
+details {
+  margin: 8px 0;
+  padding: 0 12px;
+  background: #ece3d4;
+  border-radius: 14px;
+}
+
+summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+details p {
+  margin: 0;
+  padding-bottom: 12px;
+  font-weight: bold;
+}
+
+/* Oznaczenie treści spoza notatek */
+sup,
+.spoza {
+  color: #6b6459;
+}
+
+.spoza {
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.legenda {
+  font-size: 15px;
+  color: #6b6459;
+}
+
+
+/* ===== Nawigacja ===== */
+
+/* Ukryte wyniki szukania mają zniknąć mimo innych reguł */
+[hidden] {
+  display: none !important;
+}
+
+#szukaj {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 2px solid #8a8173;
+  border-radius: 14px;
+}
+
+#brak {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6b6459;
+}
+
+#brak:empty {
+  display: none;
+}
+
+/* Skróty do części działu */
+.skroty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.skroty a {
+  padding: 4px 12px;
+  text-decoration: none;
+  background: #ece3d4;
+  border-radius: 14px;
+}
+
+/* Po kliknięciu linku zostaw trochę miejsca nad nagłówkiem */
+section,
+section h3 {
+  scroll-margin-top: 16px;
+}
+
+/* Komputer: spis z lewej, treść z prawej */
+@media (min-width: 1000px) {
+  main {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 760px);
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    column-gap: 32px;
+    max-width: none;
+  }
+
+  header,
+  #tresc {
+    grid-column: 2;
+  }
+
+  #spis {
+    position: sticky;
+    top: 16px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 32px);
+    margin: 0;
+  }
+
+  #spis h2 {
+    margin-bottom: 8px;
+  }
+
+  /* Przewija się sama lista, a pole szukania zostaje na górze */
+  #lista {
+    margin-top: 8px;
+    overflow-y: auto;
+  }
+
+  #lista h3 {
+    margin: 12px 0 4px;
+    font-size: 15px;
+    color: #6b6459;
+  }
+
+  #lista ol {
+    margin: 0;
+    padding-left: 32px;
+  }
+
+  #lista li {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  #spis a {
+    padding: 4px 8px;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  #spis a:hover {
+    background: #ece3d4;
+  }
+
+  /* Dział, który właśnie czytasz */
+  #spis a[aria-current] {
+    color: white;
+    background: #24693d;
+  }
+
+  /* Spis jest cały czas widoczny, więc powrót do niego jest zbędny */
+  .do-gory {
+    display: none;
+  }
+}

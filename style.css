@@ -143,6 +143,23 @@ button {
 }
 
 
+/* Link do osobnej strony: biały z ramką, żeby różnił się od zakładek */
+#link-gramatyka {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 8px 0 16px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #24693d;
+  text-decoration: none;
+  background: white;
+  border: 1px solid #e5dccd;
+  border-radius: 14px;
+}
+
+
 /* ===== Pisanie ===== */
 
 #pisanie .karta,

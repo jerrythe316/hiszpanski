@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Dzięki tej linijce strona dopasowuje się do szerokości telefonu -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiszpański: gramatyka</title>
+  <link rel="stylesheet" href="gramatyka.css">
+</head>
+<body>
+  <main>
+    <header>
+    <p><a href="index.html">← Wróć do nauki słówek</a></p>
+    <h1>Gramatyka hiszpańska A1-A2</h1>
+    <p>30 działów, od prostych do trudniejszych. Każdy ma zasadę, przykłady, scenkę z życia, typowe błędy, słownictwo i pytania. Kliknij pytanie, żeby zobaczyć odpowiedź.</p>
+    <p class="legenda">Znak <sup>+</sup> i dopisek <small class="spoza">spoza notatek</small> oznaczają treść dodaną do Twoich notatek. Wstępy do działów, scenki, typowe błędy i pytania są w większości dopisane, więc nie mają osobnych oznaczeń.</p>
+
+    </header>
+
+    <!-- Na szerokim ekranie spis stoi z lewej i nie znika przy przewijaniu -->
+    <nav id="spis">
+      <h2>Spis treści</h2>
+      <input id="szukaj" type="search" placeholder="Szukaj, np. quedar" aria-label="Szukaj w gramatyce" autocomplete="off">
+      <p id="brak" role="status"></p>
+      <div id="lista">
+      <h3>Podstawy</h3>
+      <ol>
+        <li value="1"><a href="#wymowa">Wymowa i akcenty</a></li>
+        <li value="2"><a href="#rodzajniki">Rodzajniki i rodzaj rzeczownika</a></li>
+        <li value="3"><a href="#liczba-mnoga">Liczba mnoga</a></li>
+        <li value="4"><a href="#przymiotniki">Przymiotniki i kolory</a></li>
+        <li value="5"><a href="#zaimki-osobowe">Zaimki osobowe</a></li>
+        <li value="6"><a href="#dzierzawcze">Zaimki dzierżawcze</a></li>
+        <li value="7"><a href="#este-ese-aquel">Este, ese, aquel: ten i tamten</a></li>
+      </ol>
+      <h3>Być i mieć</h3>
+      <ol>
+        <li value="8"><a href="#ser">Ser: kim i jaki ktoś jest</a></li>
+        <li value="9"><a href="#estar">Estar: gdzie i w jakim stanie</a></li>
+        <li value="10"><a href="#ser-o-estar">Ser czy estar?</a></li>
+        <li value="11"><a href="#hay-esta">Hay czy está?</a></li>
+        <li value="12"><a href="#polozenie">Położenie i ściągnięcia del, al</a></li>
+        <li value="13"><a href="#tener">Tener i zwroty z tener</a></li>
+      </ol>
+      <h3>Czasowniki w czasie teraźniejszym</h3>
+      <ol>
+        <li value="14"><a href="#regularne">Czasowniki regularne</a></li>
+        <li value="15"><a href="#wymiana">Czasowniki z wymianą samogłoski</a></li>
+        <li value="16"><a href="#nieregularne">Czasowniki nieregularne</a></li>
+        <li value="17"><a href="#zwrotne">Czasowniki zwrotne</a></li>
+        <li value="18"><a href="#konstrukcje">Czasownik + bezokolicznik i przyimki</a></li>
+        <li value="19"><a href="#quedar">Quedar, quedarse, encontrar, encontrarse</a></li>
+      </ol>
+      <h3>Czasy: teraz, jutro, dzisiaj</h3>
+      <ol>
+        <li value="20"><a href="#gerundio">Estar + gerundio: co się dzieje teraz</a></li>
+        <li value="21"><a href="#ir-a">Ir a + bezokolicznik: plany</a></li>
+        <li value="22"><a href="#perfecto">Pretérito perfecto: co się dziś wydarzyło</a></li>
+      </ol>
+      <h3>Budowanie zdań na co dzień</h3>
+      <ol>
+        <li value="23"><a href="#gustar">Gustar i podobne czasowniki</a></li>
+        <li value="24"><a href="#muy-mucho">Muy czy mucho?</a></li>
+        <li value="25"><a href="#przeczenia">Przeczenia i „też”</a></li>
+        <li value="26"><a href="#algun-ningun">Algún i ningún: jakiś i żaden</a></li>
+        <li value="27"><a href="#pytania">Pytania</a></li>
+        <li value="28"><a href="#czestotliwosc">Jak często?</a></li>
+        <li value="29"><a href="#godziny">Liczby, godziny i daty</a></li>
+        <li value="30"><a href="#pogoda">Pogoda</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div id="tresc">
+
+    <h2 class="czesc">Podstawy</h2>
+
+    <!-- 1. Wymowa i akcenty -->
+    <section id="wymowa">
+      <h2>1. Wymowa i akcenty</h2>
+      <p class="skroty"><a href="#wymowa-przyklady">Przykłady</a> <a href="#wymowa-zycie">Z życia</a> <a href="#wymowa-bledy">Błędy</a> <a href="#wymowa-slownictwo">Słownictwo</a> <a href="#wymowa-pytania">Sprawdź się</a></p>
+      <p>Hiszpański czyta się prawie tak, jak się pisze. Wystarczy zapamiętać kilka liter, które brzmią inaczej niż po polsku.</p>
+      <div class="tabela"><table>
+        <tr><th>Zapis</th><th>Czytamy</th><th>Przykład</th></tr>
+        <tr><td>v</td><td>jak „b”</td><td><b lang="es">la ventana</b>, <b lang="es">la vida</b></td></tr>
+        <tr><td>c przed a, o, u</td><td>jak „k”</td><td><b lang="es">la casa</b>, <b lang="es">el campo</b></td></tr>
+        <tr><td>c przed e, i</td><td>jak angielskie „th”</td><td><b lang="es">la cebolla</b>, <b lang="es">cinco</b></td></tr>
+        <tr><td>z</td><td>jak angielskie „th”</td><td><b lang="es">la zanahoria</b></td></tr>
+        <tr><td>ll oraz y</td><td>podobnie do „j”</td><td><b lang="es">la calle</b>, <b lang="es">yo</b></td></tr>
+        <tr><td>y jako „i”</td><td>jak „i”</td><td><b lang="es">Olaf y María</b></td></tr>
+        <tr><td>ñ</td><td>jak „ń”</td><td><b lang="es">la muñeca</b></td></tr>
+        <tr><td>ch</td><td>jak miękkie „cz”</td><td><b lang="es">mucho</b></td></tr>
+        <tr><td>h</td><td>nie czytamy</td><td><b lang="es">hola</b></td></tr>
+        <tr><td>j oraz g przed e, i</td><td>jak „h”</td><td><b lang="es">rojo</b>, <b lang="es">el gimnasio</b></td></tr>
+        <tr><td>rr</td><td>mocne, wibrujące „r”</td><td><b lang="es">el perro</b></td></tr>
+        <tr><td>que, qui</td><td>„ke”, „ki”</td><td><b lang="es">quince</b></td></tr>
+        <tr><td>gue, gui</td><td>„ge”, „gi”</td><td><b lang="es">la guerra</b></td></tr>
+        <tr><td>güe, güi</td><td>„gue”, „gui”, u słychać</td><td><b lang="es">la cigüeña</b></td></tr>
+        <tr><td>x</td><td>jak „ks”</td><td><b lang="es">el examen</b></td></tr>
+      </table></div>
+      <h3>Gdzie pada akcent</h3>
+      <ul>
+        <li>Słowo kończy się na samogłoskę, n lub s: akcent pada na przedostatnią sylabę (<b lang="es">ventana</b>, <b lang="es">hablan</b>). <small class="spoza">spoza notatek</small></li>
+        <li>Słowo kończy się na inną spółgłoskę: akcent pada na ostatnią sylabę (<b lang="es">hotel</b>, <b lang="es">comer</b>). <small class="spoza">spoza notatek</small></li>
+        <li>Kreska nad literą (<b lang="es">á, é, í, ó, ú</b>) oznacza wyjątek: akcent pada dokładnie tam (<b lang="es">adiós</b>, <b lang="es">médico</b>). <small class="spoza">spoza notatek</small></li>
+        <li>Kreska odróżnia też słowa: <b lang="es">tú</b> (ty) i <b lang="es">tu</b> (twój), <b lang="es">él</b> (on) i <b lang="es">el</b> (rodzajnik), <b lang="es">sí</b> (tak) i <b lang="es">si</b> (jeśli). <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="wymowa-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">El perro está en la calle.</span> <sup title="spoza notatek">+</sup><span>Pies jest na ulicy.</span></li>
+        <li><span lang="es">Quiero una quesadilla.</span> <sup title="spoza notatek">+</sup><span>Chcę quesadillę.</span></li>
+        <li><span lang="es">La vaca está en el campo.</span> <sup title="spoza notatek">+</sup><span>Krowa jest na polu.</span></li>
+        <li><span lang="es">Hoy tengo un examen.</span> <sup title="spoza notatek">+</sup><span>Mam dziś egzamin.</span></li>
+        <li><span lang="es">La cigüeña es blanca y negra.</span> <sup title="spoza notatek">+</sup><span>Bocian jest biało-czarny.</span></li>
+        <li><span lang="es">Mi padre, mi madre y yo vivimos aquí.</span> <sup title="spoza notatek">+</sup><span>Mój tata, moja mama i ja mieszkamy tutaj.</span></li>
+        <li><span lang="es">Tengo veinte años.</span> <sup title="spoza notatek">+</sup><span>Mam dwadzieścia lat.</span></li>
+        <li><span lang="es">Julia va al gimnasio.</span> <sup title="spoza notatek">+</sup><span>Julia idzie na siłownię.</span></li>
+        <li><span lang="es">Quiero ir, pero no puedo.</span> <sup title="spoza notatek">+</sup><span>Chcę iść, ale nie mogę.</span></li>
+      </ul>
+
+      <h3 id="wymowa-zycie">Z życia: Literujesz nazwisko w hotelu</h3>
+      <ul class="scenka">
+        <li><strong>Recepcionista:</strong> <span lang="es">¿Cómo se escribe su apellido?</span><span>Jak się pisze pana nazwisko?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Con ka, no con ce.</span><span>Przez k, nie przez c.</span></li>
+        <li><strong>Recepcionista:</strong> <span lang="es">¿Puede repetir, por favor?</span><span>Czy może pan powtórzyć?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Sí, claro. Más despacio.</span><span>Tak, oczywiście. Wolniej.</span></li>
+      </ul>
+
+      <h3 id="wymowa-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>tengo veinte anos</s> <strong>tengo veinte años</strong><span><b lang="es">El año</b> to rok, a <b lang="es">el ano</b> to odbyt. Tylda nad ñ jest ważna.</span></li>
+        <li><s>pero (pies)</s> <strong>perro (pies)</strong><span><b lang="es">Pero</b> znaczy „ale”. Podwójne rr trzeba wyraźnie zawibrować.</span></li>
+        <li><s>hola z głośnym „h”</s> <strong>„ola”</strong><span>Litery h nigdy nie słychać.</span></li>
+      </ul>
+
+      <h3 id="wymowa-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">la ventana</b> okno</li>
+        <li><b lang="es">la vida</b> życie</li>
+        <li><b lang="es">la calle</b> ulica</li>
+        <li><b lang="es">la cantidad</b> ilość</li>
+        <li><b lang="es">la ciruela</b> śliwka</li>
+        <li><b lang="es">la zanahoria</b> marchewka</li>
+        <li><b lang="es">la guerra</b> wojna</li>
+        <li><b lang="es">bilingüe</b> dwujęzyczny</li>
+        <li><b lang="es">la vergüenza</b> wstyd</li>
+        <li><b lang="es">arriba</b> do góry, na górze</li>
+      </ul>
+
+      <h3 id="wymowa-pytania">Sprawdź się</h3>
+      <details><summary>Jak przeczytasz <b lang="es">quince</b>?</summary><p>„kinthe”: qui to „ki”, a ce brzmi jak angielskie „th”.</p></details>
+      <details><summary>W którym słowie słychać „u”: <b lang="es">guerra</b> czy <b lang="es">cigüeña</b>?</summary><p>W <b lang="es">cigüeña</b>, bo ma kropki nad u.</p></details>
+      <details><summary>Czym różni się <b lang="es">tu</b> od <b lang="es">tú</b>?</summary><p><b lang="es">Tu</b> to „twój”, a <b lang="es">tú</b> to „ty”.</p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 2. Rodzajniki i rodzaj rzeczownika -->
+    <section id="rodzajniki">
+      <h2>2. Rodzajniki i rodzaj rzeczownika</h2>
+      <p class="skroty"><a href="#rodzajniki-przyklady">Przykłady</a> <a href="#rodzajniki-zycie">Z życia</a> <a href="#rodzajniki-bledy">Błędy</a> <a href="#rodzajniki-slownictwo">Słownictwo</a> <a href="#rodzajniki-pytania">Sprawdź się</a></p>
+      <p>Każdy rzeczownik jest męski albo żeński, nijakiego nie ma. Przed rzeczownikiem zwykle stoi rodzajnik, więc ucz się ich razem: <b lang="es">la mesa</b>, a nie samo <b lang="es">mesa</b>.</p>
+      <div class="tabela"><table>
+        <tr><th></th><th>męski</th><th>żeński</th></tr>
+        <tr><td>określony, l. poj.</td><td><b lang="es">el</b> gato</td><td><b lang="es">la</b> mesa</td></tr>
+        <tr><td>określony, l. mn.</td><td><b lang="es">los</b> gatos</td><td><b lang="es">las</b> mesas</td></tr>
+        <tr><td>nieokreślony, l. poj.</td><td><b lang="es">un</b> gato</td><td><b lang="es">una</b> mesa</td></tr>
+        <tr><td>nieokreślony, l. mn.</td><td><b lang="es">unos</b> gatos</td><td><b lang="es">unas</b> mesas</td></tr>
+      </table></div>
+      <ul>
+        <li>Określony (<b lang="es">el, la</b>): wiadomo, o którą rzecz chodzi. <b lang="es">¿Dónde está el banco?</b></li>
+        <li>Nieokreślony (<b lang="es">un, una</b>): jakiś, jeden z wielu. <b lang="es">¿Hay un banco por aquí?</b></li>
+        <li><b lang="es">Unos, unas</b> znaczy „jakieś, kilka”.</li>
+        <li>Zwykle -o jest męskie, a -a żeńskie.</li>
+        <li>Żeńskie są prawie zawsze słowa na -ción i -dad: <b lang="es">la canción</b>, <b lang="es">la ciudad</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Wyjątki</h3>
+      <div class="tabela"><table>
+        <tr><th>Żeńskie na -o</th><th>Męskie na -a</th></tr>
+        <tr><td><b lang="es">la mano</b> (dłoń)</td><td><b lang="es">el problema</b> (problem)</td></tr>
+        <tr><td><b lang="es">la foto</b> (zdjęcie)</td><td><b lang="es">el idioma</b> (język obcy)</td></tr>
+        <tr><td><b lang="es">la radio</b> (radio)</td><td><b lang="es">el tema</b> (temat)</td></tr>
+        <tr><td><b lang="es">la moto</b> (motor)</td><td><b lang="es">el día</b> (dzień), <b lang="es">el mapa</b> (mapa)</td></tr>
+        <tr><td></td><td><b lang="es">el sofá</b> (sofa), <b lang="es">el planeta</b> (planeta), <b lang="es">el fantasma</b> (duch)</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">El agua</b> jest żeńska, choć ma <b lang="es">el</b>: <b lang="es">el agua fría</b>, <b lang="es">mucha agua</b>.</li>
+        <li>Powód: przed akcentowanym „a” na początku słowa <b lang="es">la</b> zmienia się w <b lang="es">el</b>. Tak samo <b lang="es">el hambre</b>: <b lang="es">mucha hambre</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="rodzajniki-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">El libro está en la mesa.</span> <sup title="spoza notatek">+</sup><span>Książka jest na stole.</span></li>
+        <li><span lang="es">Hay un libro en la mesa.</span> <sup title="spoza notatek">+</sup><span>Na stole jest jakaś książka.</span></li>
+        <li><span lang="es">Tengo un problema.</span> <sup title="spoza notatek">+</sup><span>Mam problem.</span></li>
+        <li><span lang="es">La foto es muy bonita.</span> <sup title="spoza notatek">+</sup><span>Zdjęcie jest bardzo ładne.</span></li>
+        <li><span lang="es">El agua está fría.</span> <sup title="spoza notatek">+</sup><span>Woda jest zimna.</span></li>
+        <li><span lang="es">El español es un idioma fácil.</span> <sup title="spoza notatek">+</sup><span>Hiszpański to łatwy język.</span></li>
+        <li><span lang="es">Necesito unas gafas de sol.</span> <sup title="spoza notatek">+</sup><span>Potrzebuję okularów przeciwsłonecznych.</span></li>
+        <li><span lang="es">La turista busca el hotel.</span> <sup title="spoza notatek">+</sup><span>Turystka szuka hotelu.</span></li>
+        <li><span lang="es">Me duele la mano.</span> <sup title="spoza notatek">+</sup><span>Boli mnie dłoń.</span></li>
+        <li><span lang="es">Quiero un café, por favor.</span> <sup title="spoza notatek">+</sup><span>Poproszę kawę.</span></li>
+      </ul>
+
+      <h3 id="rodzajniki-zycie">Z życia: W kawiarni</h3>
+      <ul class="scenka">
+        <li><strong>Camarera:</strong> <span lang="es">Hola, ¿qué te pongo?</span><span>Cześć, co ci podać?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Un café con leche y una galleta.</span><span>Kawę z mlekiem i ciastko.</span></li>
+        <li><strong>Camarera:</strong> <span lang="es">Aquí tienes el café. La galleta es de chocolate.</span><span>Proszę, oto kawa. Ciastko jest czekoladowe.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Gracias. ¿Dónde está el baño?</span><span>Dziękuję. Gdzie jest łazienka?</span></li>
+      </ul>
+
+      <h3 id="rodzajniki-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>la problema</s> <strong>el problema</strong><span>Kończy się na -a, ale jest męski.</span></li>
+        <li><s>el mano</s> <strong>la mano</strong><span>Kończy się na -o, ale jest żeńska.</span></li>
+        <li><s>soy una profesora</s> <strong>soy profesora</strong><span>Przy samym zawodzie nie dajemy rodzajnika.</span></li>
+      </ul>
+
+      <h3 id="rodzajniki-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el perro</b> pies</li>
+        <li><b lang="es">la silla</b> krzesło</li>
+        <li><b lang="es">el libro</b> książka</li>
+        <li><b lang="es">la habitación</b> pokój</li>
+        <li><b lang="es">el hombre</b> mężczyzna, człowiek</li>
+        <li><b lang="es">la mujer</b> kobieta, żona</li>
+        <li><b lang="es">el niño</b> chłopiec, dziecko</li>
+        <li><b lang="es">la niña</b> dziewczynka</li>
+        <li><b lang="es">el estudiante</b> uczeń, student</li>
+        <li><b lang="es">la canción</b> piosenka</li>
+      </ul>
+
+      <h3 id="rodzajniki-pytania">Sprawdź się</h3>
+      <details><summary>Wstaw el albo la: ___ idioma</summary><p><b lang="es">el idioma</b></p></details>
+      <details><summary>Wstaw el albo la: ___ moto</summary><p><b lang="es">la moto</b></p></details>
+      <details><summary>„Jakiś” czy „ten”: ¿Hay ___ bar por aquí?</summary><p><b lang="es">un</b>, bo pytamy o jakikolwiek bar.</p></details>
+      <details><summary>Powiedz: dużo wody</summary><p><b lang="es">mucha agua</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 3. Liczba mnoga -->
+    <section id="liczba-mnoga">
+      <h2>3. Liczba mnoga</h2>
+      <p class="skroty"><a href="#liczba-mnoga-przyklady">Przykłady</a> <a href="#liczba-mnoga-zycie">Z życia</a> <a href="#liczba-mnoga-bledy">Błędy</a> <a href="#liczba-mnoga-slownictwo">Słownictwo</a> <a href="#liczba-mnoga-pytania">Sprawdź się</a></p>
+      <p>W liczbie mnogiej zmienia się wszystko, co łączy się z rzeczownikiem: rodzajnik, rzeczownik i przymiotnik.</p>
+      <div class="tabela"><table>
+        <tr><th>Końcówka</th><th>Co robimy</th><th>Przykład</th></tr>
+        <tr><td>samogłoska</td><td>+ s</td><td><b lang="es">el gato</b> &gt; <b lang="es">los gatos</b></td></tr>
+        <tr><td>spółgłoska</td><td>+ es</td><td><b lang="es">el hotel</b> &gt; <b lang="es">los hoteles</b></td></tr>
+        <tr><td>-z</td><td>z &gt; c, + es</td><td><b lang="es">el lápiz</b> &gt; <b lang="es">los lápices</b></td></tr>
+        <tr><td>-ón, -ción</td><td>+ es, akcent znika</td><td><b lang="es">la canción</b> &gt; <b lang="es">las canciones</b></td></tr>
+        <tr><td>-ús</td><td>+ es, akcent znika</td><td><b lang="es">el autobús</b> &gt; <b lang="es">los autobuses</b></td></tr>
+        <tr><td>dni na -es</td><td>bez zmian</td><td><b lang="es">el lunes</b> &gt; <b lang="es">los lunes</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Grupa mieszana ma formę męską: <b lang="es">los hijos</b> to synowie albo dzieci, <b lang="es">los padres</b> to rodzice.</li>
+        <li><b lang="es">La gente</b> (ludzie) to po hiszpańsku liczba pojedyncza: <b lang="es">la gente es amable</b>.</li>
+      </ul>
+
+      <h3 id="liczba-mnoga-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Los trenes son blancos.</span><span>Pociągi są białe.</span></li>
+        <li><span lang="es">Las habitaciones están limpias.</span> <sup title="spoza notatek">+</sup><span>Pokoje są czyste.</span></li>
+        <li><span lang="es">Tengo dos lápices.</span> <sup title="spoza notatek">+</sup><span>Mam dwa ołówki.</span></li>
+        <li><span lang="es">Mis canciones favoritas son españolas.</span> <sup title="spoza notatek">+</sup><span>Moje ulubione piosenki są hiszpańskie.</span></li>
+        <li><span lang="es">Los autobuses llegan tarde.</span> <sup title="spoza notatek">+</sup><span>Autobusy się spóźniają.</span></li>
+        <li><span lang="es">Hay mucha gente en la playa.</span> <sup title="spoza notatek">+</sup><span>Na plaży jest dużo ludzi.</span></li>
+        <li><span lang="es">Tengo muchos problemas.</span><span>Mam dużo problemów.</span></li>
+        <li><span lang="es">Los jueves trabajo en casa.</span> <sup title="spoza notatek">+</sup><span>W czwartki pracuję w domu.</span></li>
+        <li><span lang="es">Mis padres tienen tres hijos.</span> <sup title="spoza notatek">+</sup><span>Moi rodzice mają troje dzieci.</span></li>
+      </ul>
+
+      <h3 id="liczba-mnoga-zycie">Z życia: Na zakupach</h3>
+      <ul class="scenka">
+        <li><strong>Cliente:</strong> <span lang="es">Buenos días. Quiero unos zapatos negros.</span><span>Dzień dobry. Chcę czarne buty.</span></li>
+        <li><strong>Dependienta:</strong> <span lang="es">¿Le gustan estos?</span><span>Podobają się panu te?</span></li>
+        <li><strong>Cliente:</strong> <span lang="es">Sí, pero son estrechos.</span><span>Tak, ale są wąskie.</span></li>
+        <li><strong>Dependienta:</strong> <span lang="es">Tengo otros más anchos.</span><span>Mam inne, szersze.</span></li>
+      </ul>
+
+      <h3 id="liczba-mnoga-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>los lápizes</s> <strong>los lápices</strong><span>Przed e litera z zamienia się w c.</span></li>
+        <li><s>la gente son amables</s> <strong>la gente es amable</strong><span><b lang="es">Gente</b> to liczba pojedyncza.</span></li>
+        <li><s>las canciónes</s> <strong>las canciones</strong><span>W liczbie mnogiej akcent graficzny znika.</span></li>
+      </ul>
+
+      <h3 id="liczba-mnoga-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el tren</b> pociąg</li>
+        <li><b lang="es">el coche</b> samochód</li>
+        <li><b lang="es">el cuaderno</b> zeszyt</li>
+        <li><b lang="es">el lápiz</b> ołówek</li>
+        <li><b lang="es">la nariz</b> nos</li>
+        <li><b lang="es">el disfraz</b> przebranie</li>
+        <li><b lang="es">las personas</b> osoby, ludzie</li>
+        <li><b lang="es">la gente</b> ludzie</li>
+        <li><b lang="es">los padres</b> rodzice</li>
+        <li><b lang="es">los hermanos</b> bracia, rodzeństwo</li>
+      </ul>
+
+      <h3 id="liczba-mnoga-pytania">Sprawdź się</h3>
+      <details><summary>Liczba mnoga: <b lang="es">la habitación</b></summary><p><b lang="es">las habitaciones</b></p></details>
+      <details><summary>Liczba mnoga: <b lang="es">el disfraz</b></summary><p><b lang="es">los disfraces</b></p></details>
+      <details><summary>Liczba mnoga: <b lang="es">el coche azul</b></summary><p><b lang="es">los coches azules</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 4. Przymiotniki i kolory -->
+    <section id="przymiotniki">
+      <h2>4. Przymiotniki i kolory</h2>
+      <p class="skroty"><a href="#przymiotniki-przyklady">Przykłady</a> <a href="#przymiotniki-zycie">Z życia</a> <a href="#przymiotniki-bledy">Błędy</a> <a href="#przymiotniki-slownictwo">Słownictwo</a> <a href="#przymiotniki-pytania">Sprawdź się</a></p>
+      <p>Przymiotnik dopasowuje się do rzeczownika i zwykle stoi po nim: <b lang="es">una camisa blanca</b>, dosłownie „koszula biała”.</p>
+      <div class="tabela"><table>
+        <tr><th>Typ</th><th>Formy</th><th>Przykłady</th></tr>
+        <tr><td>na -o</td><td>4: -o, -a, -os, -as</td><td><b lang="es">blanco, blanca, blancos, blancas</b></td></tr>
+        <tr><td>na -e</td><td>2: -e, -es</td><td><b lang="es">verde, verdes</b></td></tr>
+        <tr><td>na -a (kolory)</td><td>2: -a, -as</td><td><b lang="es">rosa, rosas</b></td></tr>
+        <tr><td>na spółgłoskę</td><td>2: + es</td><td><b lang="es">azul, azules</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Marrón</b> w liczbie mnogiej gubi akcent: <b lang="es">marrones</b>.</li>
+        <li>Odcienie: <b lang="es">azul claro</b> (jasnoniebieski), <b lang="es">azul oscuro</b> (ciemnoniebieski), <b lang="es">azul marino</b> (granatowy).</li>
+        <li>Nazwy odcieni się nie odmieniają: <b lang="es">unos pantalones azul oscuro</b>. <small class="spoza">spoza notatek</small></li>
+        <li>Przed rzeczownikiem stoją m.in. <b lang="es">mucho, poco, otro</b> i liczebniki: <b lang="es">otra mujer</b>, <b lang="es">la primera mujer</b>. <small class="spoza">spoza notatek</small></li>
+        <li>Końcówka <b lang="es">-ísimo</b> to najwyższy stopień: <b lang="es">guapo</b> &gt; <b lang="es">guapísimo</b>, <b lang="es">mucho</b> &gt; <b lang="es">muchísimo</b>.</li>
+      </ul>
+      <h3>Porównywanie</h3>
+      <ul>
+        <li><b lang="es">más... que</b> (bardziej niż), <b lang="es">menos... que</b> (mniej niż), <b lang="es">tan... como</b> (tak jak): <b lang="es">Juan es más alto que Ana</b>. <small class="spoza">spoza notatek</small></li>
+        <li>Nieregularne: <b lang="es">bueno</b> &gt; <b lang="es">mejor</b> (lepszy), <b lang="es">malo</b> &gt; <b lang="es">peor</b> (gorszy). <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="przymiotniki-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">El sofá es negro.</span><span>Sofa jest czarna.</span></li>
+        <li><span lang="es">Los libros son verdes.</span><span>Książki są zielone.</span></li>
+        <li><span lang="es">La radio es amarilla.</span><span>Radio jest żółte.</span></li>
+        <li><span lang="es">Lleva una camisa azul de rayas.</span><span>Ma na sobie niebieską koszulę w paski.</span></li>
+        <li><span lang="es">Tengo los ojos marrones.</span> <sup title="spoza notatek">+</sup><span>Mam brązowe oczy.</span></li>
+        <li><span lang="es">Mi abuela es una mujer muy amable.</span> <sup title="spoza notatek">+</sup><span>Moja babcia to bardzo miła kobieta.</span></li>
+        <li><span lang="es">Quiero unas botas grises.</span> <sup title="spoza notatek">+</sup><span>Chcę szare kozaki.</span></li>
+        <li><span lang="es">Mi hermano es más alto que yo.</span> <sup title="spoza notatek">+</sup><span>Mój brat jest wyższy ode mnie.</span></li>
+        <li><span lang="es">Esta tarta está buenísima.</span> <sup title="spoza notatek">+</sup><span>Ten tort jest przepyszny.</span></li>
+        <li><span lang="es">La otra mujer es morena.</span> <sup title="spoza notatek">+</sup><span>Druga kobieta jest ciemnowłosa.</span></li>
+      </ul>
+
+      <h3 id="przymiotniki-zycie">Z życia: Szukasz kogoś na imprezie</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Quién es tu prima?</span><span>Która to twoja kuzynka?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Es la chica alta y rubia.</span><span>To ta wysoka blondynka.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¿La de la falda roja?</span><span>Ta w czerwonej spódnicy?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, la del vestido azul claro.</span><span>Nie, ta w jasnoniebieskiej sukience.</span></li>
+      </ul>
+
+      <h3 id="przymiotniki-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>una roja falda</s> <strong>una falda roja</strong><span>Kolor stoi po rzeczowniku.</span></li>
+        <li><s>la casa es blanco</s> <strong>la casa es blanca</strong><span>Przymiotnik przejmuje rodzaj rzeczownika.</span></li>
+        <li><s>más bueno</s> <strong>mejor</strong><span>„Lepszy” to <b lang="es">mejor</b>.</span></li>
+      </ul>
+
+      <h3 id="przymiotniki-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">blanco</b> biały</li>
+        <li><b lang="es">negro</b> czarny</li>
+        <li><b lang="es">rojo</b> czerwony</li>
+        <li><b lang="es">amarillo</b> żółty</li>
+        <li><b lang="es">morado</b> fioletowy</li>
+        <li><b lang="es">gris</b> szary</li>
+        <li><b lang="es">alto</b> wysoki</li>
+        <li><b lang="es">bajo</b> niski</li>
+        <li><b lang="es">joven</b> młody</li>
+        <li><b lang="es">guapo</b> ładny, przystojny</li>
+        <li><b lang="es">feo</b> brzydki</li>
+        <li><b lang="es">estrecho</b> wąski</li>
+        <li><b lang="es">ancho</b> szeroki</li>
+      </ul>
+
+      <h3 id="przymiotniki-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: las camisas ___ (blanco)</summary><p><b lang="es">blancas</b></p></details>
+      <details><summary>Uzupełnij: los ojos ___ (azul)</summary><p><b lang="es">azules</b></p></details>
+      <details><summary>Powiedz: Ana jest wyższa niż Pedro.</summary><p><b lang="es">Ana es más alta que Pedro.</b></p></details>
+      <details><summary>Powiedz: czerwony samochód</summary><p><b lang="es">un coche rojo</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 5. Zaimki osobowe -->
+    <section id="zaimki-osobowe">
+      <h2>5. Zaimki osobowe</h2>
+      <p class="skroty"><a href="#zaimki-osobowe-przyklady">Przykłady</a> <a href="#zaimki-osobowe-zycie">Z życia</a> <a href="#zaimki-osobowe-bledy">Błędy</a> <a href="#zaimki-osobowe-slownictwo">Słownictwo</a> <a href="#zaimki-osobowe-pytania">Sprawdź się</a></p>
+      <p>Zaimek często się pomija, bo osobę widać po końcówce czasownika: <b lang="es">hablo</b> to już „ja mówię”. Dodajemy go dla podkreślenia albo jasności.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>Zaimek</th><th>Polski</th></tr>
+        <tr><td>1. poj.</td><td><b lang="es">yo</b></td><td>ja</td></tr>
+        <tr><td>2. poj.</td><td><b lang="es">tú</b></td><td>ty</td></tr>
+        <tr><td>3. poj.</td><td><b lang="es">él, ella, usted</b></td><td>on, ona, pan/pani</td></tr>
+        <tr><td>1. mn.</td><td><b lang="es">nosotros, nosotras</b></td><td>my</td></tr>
+        <tr><td>2. mn.</td><td><b lang="es">vosotros, vosotras</b></td><td>wy</td></tr>
+        <tr><td>3. mn.</td><td><b lang="es">ellos, ellas, ustedes</b></td><td>oni, one, państwo</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Usted</b> i <b lang="es">ustedes</b> to formy grzecznościowe. Czasownik stoi przy nich w 3. osobie: <b lang="es">usted es</b>, <b lang="es">ustedes son</b>.</li>
+        <li>Formy na -as są tylko dla grup samych kobiet.</li>
+        <li>W Ameryce Łacińskiej zamiast <b lang="es">vosotros</b> mówi się <b lang="es">ustedes</b>, także do przyjaciół. <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Zaimki po przyimku</h3>
+      <div class="tabela"><table>
+        <tr><th></th><th>Przykład</th></tr>
+        <tr><td><b lang="es">conmigo</b></td><td>ze mną</td></tr>
+        <tr><td><b lang="es">contigo</b></td><td>z tobą</td></tr>
+        <tr><td><b lang="es">con él, con ella, con usted</b></td><td>z nim, z nią, z panem/panią</td></tr>
+        <tr><td><b lang="es">para mí</b></td><td>dla mnie</td></tr>
+      </table></div>
+      <ul>
+        <li>Po innych przyimkach: <b lang="es">mí, ti, él, ella, usted, nosotros, vosotros, ellos</b>. Na przykład <b lang="es">para ti</b>, <b lang="es">sin él</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="zaimki-osobowe-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Tú eres cantante?</span><span>Jesteś piosenkarzem?</span></li>
+        <li><span lang="es">¿Usted es fontanero?</span><span>Czy jest pan hydraulikiem?</span></li>
+        <li><span lang="es">Yo trabajo y ella estudia.</span> <sup title="spoza notatek">+</sup><span>Ja pracuję, a ona się uczy.</span></li>
+        <li><span lang="es">¿Vienes conmigo?</span> <sup title="spoza notatek">+</sup><span>Idziesz ze mną?</span></li>
+        <li><span lang="es">Quiero hablar contigo.</span> <sup title="spoza notatek">+</sup><span>Chcę z tobą porozmawiać.</span></li>
+        <li><span lang="es">Para mí, un café solo.</span> <sup title="spoza notatek">+</sup><span>Dla mnie czarna kawa.</span></li>
+        <li><span lang="es">Nosotras somos hermanas.</span> <sup title="spoza notatek">+</sup><span>Jesteśmy siostrami.</span></li>
+        <li><span lang="es">¿Vosotros vivís aquí?</span> <sup title="spoza notatek">+</sup><span>Wy tu mieszkacie?</span></li>
+        <li><span lang="es">¿Ustedes tienen una reserva?</span> <sup title="spoza notatek">+</sup><span>Czy mają państwo rezerwację?</span></li>
+        <li><span lang="es">Este regalo es para ti.</span> <sup title="spoza notatek">+</sup><span>Ten prezent jest dla ciebie.</span></li>
+      </ul>
+
+      <h3 id="zaimki-osobowe-zycie">Z życia: Przy stoliku</h3>
+      <ul class="scenka">
+        <li><strong>Camarero:</strong> <span lang="es">¿Qué desean ustedes?</span><span>Co państwo sobie życzą?</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Para mí, una sopa.</span><span>Dla mnie zupa.</span></li>
+        <li><strong>Camarero:</strong> <span lang="es">¿Y para usted?</span><span>A dla pana?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Yo quiero el pollo, gracias.</span><span>Ja poproszę kurczaka, dziękuję.</span></li>
+      </ul>
+
+      <h3 id="zaimki-osobowe-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>con mí</s> <strong>conmigo</strong><span>Ze mną i z tobą mają osobne formy: <b lang="es">conmigo</b>, <b lang="es">contigo</b>.</span></li>
+        <li><s>usted eres</s> <strong>usted es</strong><span>Przy <b lang="es">usted</b> czasownik jest w 3. osobie.</span></li>
+        <li><s>para yo</s> <strong>para mí</strong><span>Po przyimku używamy <b lang="es">mí</b>, nie <b lang="es">yo</b>.</span></li>
+      </ul>
+
+      <h3 id="zaimki-osobowe-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el señor</b> pan</li>
+        <li><b lang="es">la señora</b> pani</li>
+        <li><b lang="es">conmigo</b> ze mną</li>
+        <li><b lang="es">contigo</b> z tobą</li>
+        <li><b lang="es">para mí</b> dla mnie</li>
+        <li><b lang="es">con</b> z</li>
+        <li><b lang="es">sin</b> bez</li>
+        <li><b lang="es">mucho gusto</b> miło mi</li>
+        <li><b lang="es">encantado</b> miło mi (mówi mężczyzna)</li>
+        <li><b lang="es">encantada</b> miło mi (mówi kobieta)</li>
+      </ul>
+
+      <h3 id="zaimki-osobowe-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz: z tobą</summary><p><b lang="es">contigo</b></p></details>
+      <details><summary>Jak zwrócisz się do starszego pana: <b lang="es">¿Cómo estás?</b> czy <b lang="es">¿Cómo está usted?</b></summary><p><b lang="es">¿Cómo está usted?</b></p></details>
+      <details><summary>Jaki zaimek pasuje: ___ somos amigas.</summary><p><b lang="es">Nosotras</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 6. Zaimki dzierżawcze -->
+    <section id="dzierzawcze">
+      <h2>6. Zaimki dzierżawcze</h2>
+      <p class="skroty"><a href="#dzierzawcze-przyklady">Przykłady</a> <a href="#dzierzawcze-zycie">Z życia</a> <a href="#dzierzawcze-bledy">Błędy</a> <a href="#dzierzawcze-slownictwo">Słownictwo</a> <a href="#dzierzawcze-pytania">Sprawdź się</a></p>
+      <p>Są dwa zestawy: krótki przed rzeczownikiem (<b lang="es">mi coche</b>) i długi, gdy stoi samodzielnie (<b lang="es">es mío</b>).</p>
+      <div class="tabela"><table>
+        <tr><th>Czyj</th><th>Przed rzeczownikiem</th><th>Samodzielnie</th></tr>
+        <tr><td>mój</td><td><b lang="es">mi, mis</b></td><td><b lang="es">mío, mía, míos, mías</b></td></tr>
+        <tr><td>twój</td><td><b lang="es">tu, tus</b></td><td><b lang="es">tuyo, tuya, tuyos, tuyas</b></td></tr>
+        <tr><td>jego, jej, pana, pani</td><td><b lang="es">su, sus</b></td><td><b lang="es">suyo, suya, suyos, suyas</b></td></tr>
+        <tr><td>nasz</td><td><b lang="es">nuestro, nuestra, nuestros, nuestras</b></td><td>tak samo</td></tr>
+        <tr><td>wasz</td><td><b lang="es">vuestro, vuestra, vuestros, vuestras</b></td><td>tak samo</td></tr>
+        <tr><td>ich, państwa</td><td><b lang="es">su, sus</b></td><td><b lang="es">suyo, suya, suyos, suyas</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Zaimek dopasowuje się do rzeczy, a nie do właściciela: <b lang="es">nuestra madre</b>, także gdy mówi dwóch braci.</li>
+        <li>O właściciela pytamy: <b lang="es">¿De quién es...?</b></li>
+        <li><b lang="es">Su</b> ma wiele znaczeń. Gdy nie wiadomo, o kogo chodzi, powiedz <b lang="es">de él, de ella, de ellos</b>: <b lang="es">la casa de ella</b>. <small class="spoza">spoza notatek</small></li>
+        <li>Po polsku „swój” pasuje do każdej osoby, po hiszpańsku wybierasz osobę: <b lang="es">vivo con mis padres</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="dzierzawcze-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Mi padre es cocinero.</span> <sup title="spoza notatek">+</sup><span>Mój tata jest kucharzem.</span></li>
+        <li><span lang="es">Mis abuelos viven en el campo.</span> <sup title="spoza notatek">+</sup><span>Moi dziadkowie mieszkają na wsi.</span></li>
+        <li><span lang="es">¿Cómo se llama tu hermana?</span> <sup title="spoza notatek">+</sup><span>Jak ma na imię twoja siostra?</span></li>
+        <li><span lang="es">Nuestra casa es pequeña.</span> <sup title="spoza notatek">+</sup><span>Nasz dom jest mały.</span></li>
+        <li><span lang="es">Vuestros primos son simpáticos.</span> <sup title="spoza notatek">+</sup><span>Wasi kuzyni są sympatyczni.</span></li>
+        <li><span lang="es">Ana vive con sus padres.</span> <sup title="spoza notatek">+</sup><span>Ana mieszka ze swoimi rodzicami.</span></li>
+        <li><span lang="es">¿De quién es este coche?</span><span>Czyj jest ten samochód?</span></li>
+        <li><span lang="es">Este coche es mío.</span><span>Ten samochód jest mój.</span></li>
+        <li><span lang="es">Esta mochila no es tuya, es suya.</span> <sup title="spoza notatek">+</sup><span>Ten plecak nie jest twój, jest jej.</span></li>
+        <li><span lang="es">Estas llaves son nuestras.</span> <sup title="spoza notatek">+</sup><span>Te klucze są nasze.</span></li>
+      </ul>
+
+      <h3 id="dzierzawcze-zycie">Z życia: Oglądacie zdjęcia rodzinne</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Quiénes son estos?</span><span>Kto to jest?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Son mis tíos y mis primas.</span><span>To moje wujostwo i moje kuzynki.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¿Y este perro? ¿Es vuestro?</span><span>A ten pies? Jest wasz?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, no es nuestro. Es de mi abuela.</span><span>Nie, nie jest nasz. Jest mojej babci.</span></li>
+      </ul>
+
+      <h3 id="dzierzawcze-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>nuestro madre</s> <strong>nuestra madre</strong><span><b lang="es">Madre</b> jest żeńska, więc <b lang="es">nuestra</b>.</span></li>
+        <li><s>este coche es mi</s> <strong>este coche es mío</strong><span>Bez rzeczownika potrzebna jest długa forma.</span></li>
+        <li><s>Ana vive con su padres</s> <strong>Ana vive con sus padres</strong><span><b lang="es">Padres</b> to liczba mnoga.</span></li>
+      </ul>
+
+      <h3 id="dzierzawcze-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">la familia</b> rodzina</li>
+        <li><b lang="es">el padre</b> ojciec</li>
+        <li><b lang="es">la madre</b> matka</li>
+        <li><b lang="es">el hermano</b> brat</li>
+        <li><b lang="es">la hermana</b> siostra</li>
+        <li><b lang="es">el abuelo</b> dziadek</li>
+        <li><b lang="es">la abuela</b> babcia</li>
+        <li><b lang="es">el tío</b> wujek</li>
+        <li><b lang="es">la tía</b> ciocia</li>
+        <li><b lang="es">el primo</b> kuzyn</li>
+        <li><b lang="es">la prima</b> kuzynka</li>
+        <li><b lang="es">el hijo</b> syn</li>
+        <li><b lang="es">la hija</b> córka</li>
+        <li><b lang="es">los parientes</b> krewni</li>
+      </ul>
+
+      <h3 id="dzierzawcze-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz: nasze córki</summary><p><b lang="es">nuestras hijas</b></p></details>
+      <details><summary>Uzupełnij: Esta chaqueta es ___. (moja)</summary><p><b lang="es">mía</b></p></details>
+      <details><summary>Uzupełnij: Vivo con ___ hermanos. (moi)</summary><p><b lang="es">mis</b></p></details>
+      <details><summary>Zapytaj: Czyja jest ta torebka?</summary><p><b lang="es">¿De quién es este bolso?</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 7. Este, ese, aquel: ten i tamten -->
+    <section id="este-ese-aquel">
+      <h2>7. Este, ese, aquel: ten i tamten</h2>
+      <p class="skroty"><a href="#este-ese-aquel-przyklady">Przykłady</a> <a href="#este-ese-aquel-zycie">Z życia</a> <a href="#este-ese-aquel-bledy">Błędy</a> <a href="#este-ese-aquel-slownictwo">Słownictwo</a> <a href="#este-ese-aquel-pytania">Sprawdź się</a></p>
+      <p>Hiszpański ma trzy stopnie odległości. Wybór zależy od tego, blisko kogo jest rzecz.</p>
+      <div class="tabela"><table>
+        <tr><th>Gdzie</th><th>l. poj.</th><th>l. mn.</th><th>Bez rzeczownika</th></tr>
+        <tr><td><b lang="es">aquí</b>, blisko mnie</td><td><b lang="es">este, esta</b></td><td><b lang="es">estos, estas</b></td><td><b lang="es">esto</b></td></tr>
+        <tr><td><b lang="es">ahí</b>, blisko ciebie</td><td><b lang="es">ese, esa</b></td><td><b lang="es">esos, esas</b></td><td><b lang="es">eso</b></td></tr>
+        <tr><td><b lang="es">allí</b>, daleko od nas</td><td><b lang="es">aquel, aquella</b></td><td><b lang="es">aquellos, aquellas</b></td><td><b lang="es">aquello</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Nijakie <b lang="es">esto, eso, aquello</b> stoją zawsze bez rzeczownika i oznaczają rzecz nieznaną albo całą sytuację.</li>
+        <li><b lang="es">Aquel</b> pasuje też do dawnych czasów: <b lang="es">aquel día</b> (tamtego dnia).</li>
+        <li>Przedstawiając ludzi, dopasuj formę do osoby: <b lang="es">esta es mi madre</b>.</li>
+      </ul>
+
+      <h3 id="este-ese-aquel-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Qué es esto?</span><span>Co to jest?</span></li>
+        <li><span lang="es">Este es mi padre.</span><span>To mój ojciec.</span></li>
+        <li><span lang="es">Estos son mis abuelos.</span><span>To moi dziadkowie.</span></li>
+        <li><span lang="es">Este móvil que tengo aquí es nuevo.</span><span>Ten telefon, który mam tutaj, jest nowy.</span></li>
+        <li><span lang="es">No quiero esa chaqueta que tienes tú.</span><span>Nie chcę tej kurtki, którą masz ty.</span></li>
+        <li><span lang="es">Mira aquella estrella que está tan lejos.</span><span>Spójrz na tamtą gwiazdę, która jest tak daleko.</span></li>
+        <li><span lang="es">¿Quién es ese hombre que está al lado de ti?</span><span>Kim jest ten mężczyzna obok ciebie?</span></li>
+        <li><span lang="es">Aquellos días fueron increíbles.</span> <sup title="spoza notatek">+</sup><span>Tamte dni były niesamowite.</span></li>
+        <li><span lang="es">¿Cuánto cuestan estas botas?</span> <sup title="spoza notatek">+</sup><span>Ile kosztują te kozaki?</span></li>
+        <li><span lang="es">Eso no es verdad.</span> <sup title="spoza notatek">+</sup><span>To nieprawda.</span></li>
+      </ul>
+
+      <h3 id="este-ese-aquel-zycie">Z życia: Na targu</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">¿Cuánto cuestan estas manzanas?</span><span>Ile kosztują te jabłka?</span></li>
+        <li><strong>Vendedor:</strong> <span lang="es">Estas, dos euros. Aquellas son más baratas.</span><span>Te dwa euro. Tamte są tańsze.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">¿Y eso qué es?</span><span>A to co to jest?</span></li>
+        <li><strong>Vendedor:</strong> <span lang="es">¿Esto? Es queso de cabra.</span><span>To? To ser kozi.</span></li>
+      </ul>
+
+      <h3 id="este-ese-aquel-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>esto coche</s> <strong>este coche</strong><span>Przed rzeczownikiem męskim stoi <b lang="es">este</b>.</span></li>
+        <li><s>esto es mi madre</s> <strong>esta es mi madre</strong><span>Przy przedstawianiu osoby dopasuj rodzaj.</span></li>
+        <li><s>esta problema</s> <strong>este problema</strong><span><b lang="es">Problema</b> jest męski.</span></li>
+      </ul>
+
+      <h3 id="este-ese-aquel-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">aquí</b> tutaj</li>
+        <li><b lang="es">ahí</b> tam (blisko ciebie)</li>
+        <li><b lang="es">allí</b> tam (daleko)</li>
+        <li><b lang="es">el edificio</b> budynek</li>
+        <li><b lang="es">la silla</b> krzesło</li>
+        <li><b lang="es">el móvil</b> telefon komórkowy</li>
+        <li><b lang="es">la foto</b> zdjęcie</li>
+        <li><b lang="es">la cosa</b> <sup title="spoza notatek">+</sup> rzecz</li>
+        <li><b lang="es">el objeto</b> <sup title="spoza notatek">+</sup> przedmiot</li>
+        <li><b lang="es">el día</b> dzień</li>
+        <li><b lang="es">la noche</b> noc</li>
+      </ul>
+
+      <h3 id="este-ese-aquel-pytania">Sprawdź się</h3>
+      <details><summary>Rzecz leży obok rozmówcy: ___ libro</summary><p><b lang="es">ese libro</b></p></details>
+      <details><summary>Wskazujesz góry na horyzoncie: ___ montañas</summary><p><b lang="es">aquellas montañas</b></p></details>
+      <details><summary>Uzupełnij: ¿Qué es ___? (przedmiot w twojej ręce)</summary><p><b lang="es">esto</b></p></details>
+      <details><summary>Uzupełnij: ___ fotos de allí son mías.</summary><p><b lang="es">Aquellas</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <h2 class="czesc">Być i mieć</h2>
+
+    <!-- 8. Ser: kim i jaki ktoś jest -->
+    <section id="ser">
+      <h2>8. Ser: kim i jaki ktoś jest</h2>
+      <p class="skroty"><a href="#ser-przyklady">Przykłady</a> <a href="#ser-zycie">Z życia</a> <a href="#ser-bledy">Błędy</a> <a href="#ser-slownictwo">Słownictwo</a> <a href="#ser-pytania">Sprawdź się</a></p>
+      <p><b lang="es">Ser</b> opisuje to, czym coś jest z natury: tożsamość, zawód, pochodzenie, wygląd, materiał i kolor.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>ser</th></tr>
+        <tr><td>yo</td><td><b lang="es">soy</b></td></tr>
+        <tr><td>tú</td><td><b lang="es">eres</b></td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">es</b></td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">somos</b></td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">sois</b></td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">son</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Pochodzenie: <b lang="es">ser de</b> + miejsce. <b lang="es">Soy de Polonia.</b></li>
+        <li>Materiał: <b lang="es">ser de</b> + materiał. <b lang="es">El collar es de plata.</b></li>
+        <li>Własność: <b lang="es">ser de</b> + osoba. <b lang="es">El coche es de Ana.</b></li>
+        <li>Zawód bez rodzajnika: <b lang="es">Ana es abogada.</b></li>
+        <li>Godzina i data: <b lang="es">son las dos</b>, <b lang="es">hoy es lunes</b>.</li>
+        <li>Ser mówi też, gdzie odbywa się wydarzenie: <b lang="es">la fiesta es en mi casa</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="ser-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿De dónde eres?</span><span>Skąd jesteś?</span></li>
+        <li><span lang="es">Soy de Polonia.</span><span>Jestem z Polski.</span></li>
+        <li><span lang="es">¿Cómo eres?</span><span>Jaki jesteś?</span></li>
+        <li><span lang="es">Soy optimista.</span><span>Jestem optymistą.</span></li>
+        <li><span lang="es">Nosotros somos médicos.</span><span>Jesteśmy lekarzami.</span></li>
+        <li><span lang="es">Varsovia es la capital de Polonia.</span><span>Warszawa jest stolicą Polski.</span></li>
+        <li><span lang="es">Mi hermana es alta y morena.</span> <sup title="spoza notatek">+</sup><span>Moja siostra jest wysoka i ciemnowłosa.</span></li>
+        <li><span lang="es">Estos pendientes son de oro.</span> <sup title="spoza notatek">+</sup><span>Te kolczyki są ze złota.</span></li>
+        <li><span lang="es">¿Sois españoles?</span> <sup title="spoza notatek">+</sup><span>Jesteście Hiszpanami?</span></li>
+        <li><span lang="es">Hoy es martes.</span> <sup title="spoza notatek">+</sup><span>Dziś jest wtorek.</span></li>
+      </ul>
+
+      <h3 id="ser-zycie">Z życia: Poznajesz kogoś</h3>
+      <ul class="scenka">
+        <li><strong>Pedro:</strong> <span lang="es">Hola, soy Pedro. ¿Y tú?</span><span>Cześć, jestem Pedro. A ty?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Soy Marta, mucho gusto. ¿De dónde eres?</span><span>Jestem Marta, miło mi. Skąd jesteś?</span></li>
+        <li><strong>Pedro:</strong> <span lang="es">Soy de Sevilla. ¿A qué te dedicas?</span><span>Jestem z Sewilli. Czym się zajmujesz?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Soy diseñadora.</span><span>Jestem projektantką.</span></li>
+      </ul>
+
+      <h3 id="ser-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>soy un médico</s> <strong>soy médico</strong><span>Zawód bez rodzajnika.</span></li>
+        <li><s>estoy de Polonia</s> <strong>soy de Polonia</strong><span>Pochodzenie to zawsze <b lang="es">ser</b>.</span></li>
+        <li><s>Ana es abogado</s> <strong>Ana es abogada</strong><span>Nazwa zawodu ma formę żeńską.</span></li>
+      </ul>
+
+      <h3 id="ser-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el médico</b> lekarz</li>
+        <li><b lang="es">el abogado</b> <sup title="spoza notatek">+</sup> prawnik</li>
+        <li><b lang="es">el profesor</b> nauczyciel</li>
+        <li><b lang="es">el cocinero</b> <sup title="spoza notatek">+</sup> kucharz</li>
+        <li><b lang="es">el periodista</b> <sup title="spoza notatek">+</sup> dziennikarz</li>
+        <li><b lang="es">el fontanero</b> <sup title="spoza notatek">+</sup> hydraulik</li>
+        <li><b lang="es">el cantante</b> <sup title="spoza notatek">+</sup> piosenkarz</li>
+        <li><b lang="es">el diseñador</b> <sup title="spoza notatek">+</sup> projektant</li>
+        <li><b lang="es">dedicarse a</b> zajmować się</li>
+        <li><b lang="es">optimista</b> optymistyczny, optymista</li>
+        <li><b lang="es">de oro</b> ze złota</li>
+        <li><b lang="es">de plata</b> ze srebra</li>
+      </ul>
+
+      <h3 id="ser-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Vosotros ___ de Madrid.</summary><p><b lang="es">sois</b></p></details>
+      <details><summary>Zapytaj kogoś, kim jest.</summary><p><b lang="es">¿Quién eres?</b></p></details>
+      <details><summary>Powiedz: Oni są dziennikarzami.</summary><p><b lang="es">Ellos son periodistas.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 9. Estar: gdzie i w jakim stanie -->
+    <section id="estar">
+      <h2>9. Estar: gdzie i w jakim stanie</h2>
+      <p class="skroty"><a href="#estar-przyklady">Przykłady</a> <a href="#estar-zycie">Z życia</a> <a href="#estar-bledy">Błędy</a> <a href="#estar-slownictwo">Słownictwo</a> <a href="#estar-pytania">Sprawdź się</a></p>
+      <p><b lang="es">Estar</b> opisuje położenie oraz to, co chwilowe: emocje, samopoczucie, stan i pozycję ciała.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>estar</th></tr>
+        <tr><td>yo</td><td><b lang="es">estoy</b></td></tr>
+        <tr><td>tú</td><td><b lang="es">estás</b></td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">está</b></td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">estamos</b></td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">estáis</b></td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">están</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Miejsce: <b lang="es">el banco está en la esquina</b>.</li>
+        <li>Pozycja ciała: <b lang="es">estar de pie</b> (stać), <b lang="es">estar sentado/a</b> (siedzieć), <b lang="es">estar tumbado/a</b> (leżeć).</li>
+        <li>Praca, często tymczasowa: <b lang="es">estoy de camarera</b> (pracuję jako kelnerka).</li>
+      </ul>
+      <h3>Emocje z przyimkiem</h3>
+      <div class="tabela"><table>
+        <tr><th>Zwrot</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">estar contento/a con</b></td><td>być zadowolonym z</td></tr>
+        <tr><td><b lang="es">estar enfadado/a con</b></td><td>być złym na</td></tr>
+        <tr><td><b lang="es">estar enamorado/a de</b></td><td>być zakochanym w</td></tr>
+        <tr><td><b lang="es">estar orgulloso/a de</b></td><td>być dumnym z</td></tr>
+        <tr><td><b lang="es">estar harto/a de</b></td><td>mieć dość</td></tr>
+        <tr><td><b lang="es">estar preocupado/a por</b></td><td>być zmartwionym czymś</td></tr>
+        <tr><td><b lang="es">estar seguro/a de</b></td><td>być pewnym</td></tr>
+      </table></div>
+
+      <h3 id="estar-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Cómo estás?</span><span>Jak się masz?</span></li>
+        <li><span lang="es">Estoy bien, gracias. ¿Y tú?</span> <sup title="spoza notatek">+</sup><span>Dobrze, dziękuję. A ty?</span></li>
+        <li><span lang="es">¿Dónde estáis?</span><span>Gdzie jesteście?</span></li>
+        <li><span lang="es">Los niños están en el jardín.</span><span>Dzieci są w ogrodzie.</span></li>
+        <li><span lang="es">Estoy cansada y quiero dormir.</span> <sup title="spoza notatek">+</sup><span>Jestem zmęczona i chcę spać.</span></li>
+        <li><span lang="es">Mi madre está preocupada por mí.</span> <sup title="spoza notatek">+</sup><span>Mama martwi się o mnie.</span></li>
+        <li><span lang="es">Estamos hartos del ruido.</span> <sup title="spoza notatek">+</sup><span>Mamy dość hałasu.</span></li>
+        <li><span lang="es">La sopa está caliente.</span><span>Zupa jest gorąca.</span></li>
+        <li><span lang="es">El abuelo está sentado en el sofá.</span> <sup title="spoza notatek">+</sup><span>Dziadek siedzi na sofie.</span></li>
+        <li><span lang="es">¿Por qué estás tan triste?</span><span>Dlaczego jesteś taki smutny?</span></li>
+      </ul>
+
+      <h3 id="estar-zycie">Z życia: Telefon do przyjaciela</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">Hola, ¿dónde estás?</span><span>Cześć, gdzie jesteś?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Estoy en casa. Estoy resfriado.</span><span>Jestem w domu. Jestem przeziębiony.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¡Vaya! ¿Estás solo?</span><span>Ojej! Jesteś sam?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, mi hermano está conmigo.</span><span>Nie, brat jest ze mną.</span></li>
+      </ul>
+
+      <h3 id="estar-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>soy cansado</s> <strong>estoy cansado</strong><span>Zmęczenie to stan chwilowy.</span></li>
+        <li><s>esta en casa</s> <strong>está en casa</strong><span>Bez akcentu <b lang="es">esta</b> znaczy „ta”.</span></li>
+        <li><s>enamorado con Ana</s> <strong>enamorado de Ana</strong><span>„Zakochany w” to <b lang="es">enamorado de</b>.</span></li>
+      </ul>
+
+      <h3 id="estar-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">triste</b> smutny</li>
+        <li><b lang="es">alegre</b> wesoły</li>
+        <li><b lang="es">feliz</b> szczęśliwy</li>
+        <li><b lang="es">contento</b> zadowolony</li>
+        <li><b lang="es">nervioso</b> zdenerwowany</li>
+        <li><b lang="es">enfadado</b> zły</li>
+        <li><b lang="es">cansado</b> zmęczony</li>
+        <li><b lang="es">aburrido</b> znudzony</li>
+        <li><b lang="es">ocupado</b> zajęty</li>
+        <li><b lang="es">asustado</b> przestraszony</li>
+        <li><b lang="es">enfermo</b> chory</li>
+        <li><b lang="es">resfriado</b> przeziębiony</li>
+        <li><b lang="es">tranquilo</b> spokojny</li>
+        <li><b lang="es">sorprendido</b> zaskoczony</li>
+      </ul>
+
+      <h3 id="estar-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Nosotros ___ en la agencia de viajes.</summary><p><b lang="es">estamos</b></p></details>
+      <details><summary>Powiedz (kobieta): Jestem zajęta.</summary><p><b lang="es">Estoy ocupada.</b></p></details>
+      <details><summary>Jaki przyimek: Juan está orgulloso ___ su hijo.</summary><p><b lang="es">de</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 10. Ser czy estar? -->
+    <section id="ser-o-estar">
+      <h2>10. Ser czy estar?</h2>
+      <p class="skroty"><a href="#ser-o-estar-przyklady">Przykłady</a> <a href="#ser-o-estar-zycie">Z życia</a> <a href="#ser-o-estar-bledy">Błędy</a> <a href="#ser-o-estar-slownictwo">Słownictwo</a> <a href="#ser-o-estar-pytania">Sprawdź się</a></p>
+      <p>Pytaj siebie: czy mówię, czym albo jakie coś jest (<b lang="es">ser</b>), czy gdzie i w jakim jest stanie (<b lang="es">estar</b>)?</p>
+      <div class="tabela"><table>
+        <tr><th>Temat</th><th>ser</th><th>estar</th></tr>
+        <tr><td>miejsce</td><td></td><td><b lang="es">Varsovia está en Polonia</b></td></tr>
+        <tr><td>definicja</td><td><b lang="es">Varsovia es la capital</b></td><td></td></tr>
+        <tr><td>człowiek</td><td><b lang="es">es alto</b> (cecha)</td><td><b lang="es">está cansado</b> (stan)</td></tr>
+        <tr><td>zawód</td><td><b lang="es">es camarera</b> (zawód)</td><td><b lang="es">está de camarera</b> (na razie)</td></tr>
+      </table></div>
+      <h3>Ten sam przymiotnik, inne znaczenie</h3>
+      <div class="tabela"><table>
+        <tr><th>Przymiotnik</th><th>z ser</th><th>z estar</th></tr>
+        <tr><td><b lang="es">verde</b></td><td>zielony</td><td>niedojrzały</td></tr>
+        <tr><td><b lang="es">nervioso</b></td><td>nerwowy z natury</td><td>zdenerwowany teraz</td></tr>
+        <tr><td><b lang="es">aburrido</b></td><td>nudny</td><td>znudzony</td></tr>
+        <tr><td><b lang="es">seguro</b></td><td>bezpieczny</td><td>pewny</td></tr>
+        <tr><td><b lang="es">rico</b></td><td>bogaty</td><td>smaczny</td></tr>
+        <tr><td><b lang="es">nuevo</b></td><td>nowy</td><td>jak nowy</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">listo</b>: z ser „bystry”, z estar „gotowy”. <b lang="es">malo</b>: z ser „zły”, z estar „chory” albo „zepsuty”. <small class="spoza">spoza notatek</small></li>
+        <li>Trwałość bywa myląca: <b lang="es">está muerto</b> (nie żyje) i <b lang="es">está casado</b> (jest żonaty) mają <b lang="es">estar</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="ser-o-estar-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Juan es rico.</span><span>Juan jest bogaty.</span></li>
+        <li><span lang="es">La paella está rica.</span><span>Paella jest smaczna.</span></li>
+        <li><span lang="es">Es un lugar seguro para los niños.</span><span>To bezpieczne miejsce dla dzieci.</span></li>
+        <li><span lang="es">No estoy seguro de la respuesta.</span> <sup title="spoza notatek">+</sup><span>Nie jestem pewny odpowiedzi.</span></li>
+        <li><span lang="es">La película es aburrida.</span> <sup title="spoza notatek">+</sup><span>Film jest nudny.</span></li>
+        <li><span lang="es">Estoy aburrido en casa.</span> <sup title="spoza notatek">+</sup><span>Nudzę się w domu.</span></li>
+        <li><span lang="es">El coche es nuevo, pero está viejo.</span><span>Samochód jest nowy, ale wygląda na stary.</span></li>
+        <li><span lang="es">El coche está nuevo, pero es viejo.</span><span>Samochód jest jak nowy, ale jest stary.</span></li>
+        <li><span lang="es">El plátano está verde.</span> <sup title="spoza notatek">+</sup><span>Banan jest niedojrzały.</span></li>
+        <li><span lang="es">Ana es nerviosa, pero hoy está tranquila.</span> <sup title="spoza notatek">+</sup><span>Ana jest nerwowa, ale dziś jest spokojna.</span></li>
+      </ul>
+
+      <h3 id="ser-o-estar-zycie">Z życia: Po obiedzie w restauracji</h3>
+      <ul class="scenka">
+        <li><strong>Camarera:</strong> <span lang="es">¿Qué tal la comida?</span><span>Jak jedzenie?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Está muy rica. El restaurante es muy bonito.</span><span>Jest bardzo smaczne. Restauracja jest bardzo ładna.</span></li>
+        <li><strong>Camarera:</strong> <span lang="es">Gracias. ¿Están listos para el postre?</span><span>Dziękuję. Są państwo gotowi na deser?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Sí, estamos listos.</span><span>Tak, jesteśmy gotowi.</span></li>
+      </ul>
+
+      <h3 id="ser-o-estar-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>la sopa es rica (o smaku tej zupy)</s> <strong>la sopa está rica</strong><span>O smaku konkretnego dania mówimy z <b lang="es">estar</b>.</span></li>
+        <li><s>soy aburrido (nudzę się)</s> <strong>estoy aburrido</strong><span><b lang="es">Soy aburrido</b> znaczy „jestem nudziarzem”.</span></li>
+        <li><s>Madrid es en España</s> <strong>Madrid está en España</strong><span>Położenie to <b lang="es">estar</b>.</span></li>
+      </ul>
+
+      <h3 id="ser-o-estar-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">rico</b> bogaty, smaczny</li>
+        <li><b lang="es">seguro</b> bezpieczny, pewny</li>
+        <li><b lang="es">nuevo</b> nowy</li>
+        <li><b lang="es">viejo</b> stary</li>
+        <li><b lang="es">verde</b> zielony, niedojrzały</li>
+        <li><b lang="es">listo</b> <sup title="spoza notatek">+</sup> bystry, gotowy</li>
+        <li><b lang="es">el lugar</b> miejsce</li>
+        <li><b lang="es">la capital</b> stolica</li>
+      </ul>
+
+      <h3 id="ser-o-estar-pytania">Sprawdź się</h3>
+      <details><summary>Ser czy estar: La fiesta ___ aburrida, vamos a casa.</summary><p><b lang="es">es</b>, bo impreza jest nudna.</p></details>
+      <details><summary>Ser czy estar: El hotel ___ cerca de la playa.</summary><p><b lang="es">está</b></p></details>
+      <details><summary>Co znaczy <b lang="es">el tomate está verde</b>?</summary><p>Pomidor jest niedojrzały.</p></details>
+      <details><summary>Powiedz (mężczyzna): Jestem pewny.</summary><p><b lang="es">Estoy seguro.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 11. Hay czy está? -->
+    <section id="hay-esta">
+      <h2>11. Hay czy está?</h2>
+      <p class="skroty"><a href="#hay-esta-przyklady">Przykłady</a> <a href="#hay-esta-zycie">Z życia</a> <a href="#hay-esta-bledy">Błędy</a> <a href="#hay-esta-slownictwo">Słownictwo</a> <a href="#hay-esta-pytania">Sprawdź się</a></p>
+      <p><b lang="es">Hay</b> mówi, że coś istnieje. <b lang="es">Está</b> mówi, gdzie jest coś konkretnego, znanego.</p>
+      <div class="tabela"><table>
+        <tr><th>Po hay</th><th>Po está, están</th></tr>
+        <tr><td><b lang="es">un, una, unos, unas</b></td><td><b lang="es">el, la, los, las</b></td></tr>
+        <tr><td>liczebnik: <b lang="es">tres casas</b></td><td><b lang="es">mi, tu, su...</b></td></tr>
+        <tr><td><b lang="es">mucho, poco</b></td><td><b lang="es">este, ese, aquel</b></td></tr>
+        <tr><td>rzeczownik bez rodzajnika: <b lang="es">plantas</b></td><td>imię, nazwa własna</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Hay</b> ma jedną formę: <b lang="es">hay un libro</b>, <b lang="es">hay tres libros</b>.</li>
+        <li>Przeczenie: <b lang="es">no hay</b> (nie ma). <b lang="es">No hay leche.</b></li>
+        <li>Ile: <b lang="es">cuánto, cuánta, cuántos, cuántas</b>. <b lang="es">¿Cuántas personas hay?</b></li>
+        <li><b lang="es">Hay que</b> + bezokolicznik znaczy „trzeba”: <b lang="es">hay que limpiar</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="hay-esta-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Dónde hay un banco?</span><span>Gdzie jest jakiś bank?</span></li>
+        <li><span lang="es">¿Dónde está el banco Santander?</span><span>Gdzie jest bank Santander?</span></li>
+        <li><span lang="es">¿Hay un bar por aquí?</span><span>Czy jest tu gdzieś bar?</span></li>
+        <li><span lang="es">El bar está en la esquina.</span><span>Bar jest na rogu.</span></li>
+        <li><span lang="es">Al lado de mi casa hay un supermercado nuevo.</span><span>Obok mojego domu jest nowy supermarket.</span></li>
+        <li><span lang="es">El supermercado está al lado de mi casa.</span><span>Supermarket jest obok mojego domu.</span></li>
+        <li><span lang="es">En esta foto hay dos personas y un perro.</span><span>Na tym zdjęciu są dwie osoby i pies.</span></li>
+        <li><span lang="es">No hay pan en casa.</span> <sup title="spoza notatek">+</sup><span>W domu nie ma chleba.</span></li>
+        <li><span lang="es">¿Cuántas sillas hay?</span> <sup title="spoza notatek">+</sup><span>Ile jest krzeseł?</span></li>
+        <li><span lang="es">Hay poca gente en la playa.</span> <sup title="spoza notatek">+</sup><span>Na plaży jest mało ludzi.</span></li>
+      </ul>
+
+      <h3 id="hay-esta-zycie">Z życia: Pytasz o drogę</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">Perdón, ¿hay una farmacia por aquí?</span><span>Przepraszam, czy jest tu gdzieś apteka?</span></li>
+        <li><strong>Señora:</strong> <span lang="es">Sí, hay una en la calle Mayor.</span><span>Tak, jest jedna na ulicy Mayor.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">¿Y dónde está la calle Mayor?</span><span>A gdzie jest ulica Mayor?</span></li>
+        <li><strong>Señora:</strong> <span lang="es">Está cerca, detrás del mercado.</span><span>Jest blisko, za targiem.</span></li>
+      </ul>
+
+      <h3 id="hay-esta-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>hay el banco en la esquina</s> <strong>el banco está en la esquina</strong><span>Po <b lang="es">hay</b> nie stoi <b lang="es">el, la</b>.</span></li>
+        <li><s>está un bar aquí</s> <strong>hay un bar aquí</strong><span>„Jakiś bar” to <b lang="es">hay un bar</b>.</span></li>
+        <li><s>hayn tres casas</s> <strong>hay tres casas</strong><span><b lang="es">Hay</b> nie ma liczby mnogiej.</span></li>
+      </ul>
+
+      <h3 id="hay-esta-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el banco</b> bank, ławka</li>
+        <li><b lang="es">la tienda</b> sklep</li>
+        <li><b lang="es">el supermercado</b> supermarket</li>
+        <li><b lang="es">el mercado</b> targ</li>
+        <li><b lang="es">la esquina</b> róg</li>
+        <li><b lang="es">la calle</b> ulica</li>
+        <li><b lang="es">la ciudad</b> miasto</li>
+        <li><b lang="es">el pueblo</b> miasteczko</li>
+        <li><b lang="es">el aparcamiento</b> parking</li>
+        <li><b lang="es">la farmacia</b> <sup title="spoza notatek">+</sup> apteka</li>
+      </ul>
+
+      <h3 id="hay-esta-pytania">Sprawdź się</h3>
+      <details><summary>Hay czy está: ¿___ leche en la nevera?</summary><p><b lang="es">Hay</b></p></details>
+      <details><summary>Hay czy está: ¿Dónde ___ mi móvil?</summary><p><b lang="es">está</b></p></details>
+      <details><summary>Hay czy están: Mis llaves ___ en la mesa.</summary><p><b lang="es">están</b></p></details>
+      <details><summary>Powiedz: Nie ma czasu.</summary><p><b lang="es">No hay tiempo.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 12. Położenie i ściągnięcia del, al -->
+    <section id="polozenie">
+      <h2>12. Położenie i ściągnięcia del, al</h2>
+      <p class="skroty"><a href="#polozenie-przyklady">Przykłady</a> <a href="#polozenie-zycie">Z życia</a> <a href="#polozenie-bledy">Błędy</a> <a href="#polozenie-slownictwo">Słownictwo</a> <a href="#polozenie-pytania">Sprawdź się</a></p>
+      <p>Wzór: rzecz + <b lang="es">estar</b> + określenie miejsca + <b lang="es">de</b> + punkt odniesienia. <b lang="es">El gato está debajo de la mesa.</b></p>
+      <div class="tabela"><table>
+        <tr><th>Określenie</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">en</b></td><td>na, w</td></tr>
+        <tr><td><b lang="es">encima de, sobre</b></td><td>na, nad</td></tr>
+        <tr><td><b lang="es">debajo de, bajo</b></td><td>pod</td></tr>
+        <tr><td><b lang="es">dentro de</b></td><td>w środku</td></tr>
+        <tr><td><b lang="es">fuera de</b></td><td>poza, na zewnątrz</td></tr>
+        <tr><td><b lang="es">delante de</b></td><td>przed</td></tr>
+        <tr><td><b lang="es">detrás de</b></td><td>za</td></tr>
+        <tr><td><b lang="es">enfrente de</b></td><td>naprzeciwko</td></tr>
+        <tr><td><b lang="es">al lado de, junto a</b></td><td>obok</td></tr>
+        <tr><td><b lang="es">entre</b></td><td>pomiędzy</td></tr>
+        <tr><td><b lang="es">en medio de</b></td><td>pośrodku</td></tr>
+        <tr><td><b lang="es">alrededor de</b></td><td>dookoła</td></tr>
+        <tr><td><b lang="es">cerca de, lejos de</b></td><td>blisko, daleko od</td></tr>
+        <tr><td><b lang="es">a la derecha de</b></td><td>po prawej stronie</td></tr>
+        <tr><td><b lang="es">a la izquierda de</b></td><td>po lewej stronie</td></tr>
+      </table></div>
+      <h3>Ściągnięcia</h3>
+      <div class="tabela"><table>
+        <tr><th>Zasada</th><th>Przykład</th></tr>
+        <tr><td>de + el = <b lang="es">del</b></td><td><b lang="es">alrededor del gato</b></td></tr>
+        <tr><td>a + el = <b lang="es">al</b></td><td><b lang="es">junto al museo</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">De la, a la, de los, a los</b> zostają bez zmian.</li>
+        <li>Gdy nie mówimy, względem czego, <b lang="es">de</b> odpada: <b lang="es">está cerca</b> (jest blisko).</li>
+        <li>Przed imieniem i przed zaimkiem <b lang="es">él</b> nie ma ściągnięcia: <b lang="es">el coche de él</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="polozenie-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">El gato está junto al museo.</span><span>Kot jest obok muzeum.</span></li>
+        <li><span lang="es">Las bolas están alrededor del gato.</span><span>Piłki są dookoła kota.</span></li>
+        <li><span lang="es">Yo estoy detrás de la puerta.</span><span>Jestem za drzwiami.</span></li>
+        <li><span lang="es">Ellos están junto a la tienda.</span><span>Oni są obok sklepu.</span></li>
+        <li><span lang="es">Las llaves están dentro de la mochila.</span> <sup title="spoza notatek">+</sup><span>Klucze są w plecaku.</span></li>
+        <li><span lang="es">Mi casa está cerca del parque.</span> <sup title="spoza notatek">+</sup><span>Mój dom jest blisko parku.</span></li>
+        <li><span lang="es">El hotel está entre el banco y el museo.</span> <sup title="spoza notatek">+</sup><span>Hotel jest między bankiem a muzeum.</span></li>
+        <li><span lang="es">El aseo está al fondo del pasillo a la derecha.</span><span>Toaleta jest na końcu korytarza po prawej.</span></li>
+        <li><span lang="es">Hay un árbol delante de la casa.</span> <sup title="spoza notatek">+</sup><span>Przed domem jest drzewo.</span></li>
+        <li><span lang="es">¿Está lejos?</span><span>Czy to daleko?</span></li>
+      </ul>
+
+      <h3 id="polozenie-zycie">Z życia: Zgubiony telefon</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">No encuentro mi móvil.</span><span>Nie mogę znaleźć telefonu.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¿No está encima de la mesa?</span><span>Nie ma go na stole?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, y tampoco está en el sofá.</span><span>Nie, na sofie też nie.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Mira debajo del sofá. ¡Ahí está!</span><span>Zajrzyj pod sofę. Jest!</span></li>
+      </ul>
+
+      <h3 id="polozenie-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>cerca de el parque</s> <strong>cerca del parque</strong><span>De + el zawsze daje <b lang="es">del</b>.</span></li>
+        <li><s>delante la casa</s> <strong>delante de la casa</strong><span>Przed rzeczownikiem potrzebne jest <b lang="es">de</b>.</span></li>
+        <li><s>a la derecho</s> <strong>a la derecha</strong><span>W tym zwrocie forma jest żeńska.</span></li>
+      </ul>
+
+      <h3 id="polozenie-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">la mesa</b> stół</li>
+        <li><b lang="es">la puerta</b> drzwi</li>
+        <li><b lang="es">la caja</b> pudełko, kasa</li>
+        <li><b lang="es">el suelo</b> podłoga</li>
+        <li><b lang="es">la pared</b> ściana</li>
+        <li><b lang="es">la estantería</b> regał</li>
+        <li><b lang="es">la llave</b> klucz</li>
+        <li><b lang="es">el jardín</b> ogród</li>
+        <li><b lang="es">el pasillo</b> <sup title="spoza notatek">+</sup> korytarz</li>
+        <li><b lang="es">la parada</b> przystanek</li>
+        <li><b lang="es">la estación</b> stacja, dworzec</li>
+      </ul>
+
+      <h3 id="polozenie-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Voy ___ cine. (a + el)</summary><p><b lang="es">al</b></p></details>
+      <details><summary>Uzupełnij: El perro está debajo ___ coche.</summary><p><b lang="es">del</b></p></details>
+      <details><summary>Powiedz: Lampa jest obok łóżka. (la lámpara, la cama)</summary><p><b lang="es">La lámpara está al lado de la cama.</b></p></details>
+      <details><summary>Przeciwieństwo <b lang="es">cerca</b> to...</summary><p><b lang="es">lejos</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 13. Tener i zwroty z tener -->
+    <section id="tener">
+      <h2>13. Tener i zwroty z tener</h2>
+      <p class="skroty"><a href="#tener-przyklady">Przykłady</a> <a href="#tener-zycie">Z życia</a> <a href="#tener-bledy">Błędy</a> <a href="#tener-slownictwo">Słownictwo</a> <a href="#tener-pytania">Sprawdź się</a></p>
+      <p><b lang="es">Tener</b> znaczy „mieć”. Wiele polskich „być głodnym”, „bać się” czy „być zmarzniętym” to po hiszpańsku „mieć głód, strach, zimno”.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>tener</th></tr>
+        <tr><td>yo</td><td><b lang="es">tengo</b></td></tr>
+        <tr><td>tú</td><td><b lang="es">tienes</b></td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">tiene</b></td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">tenemos</b></td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">tenéis</b></td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">tienen</b></td></tr>
+      </table></div>
+      <div class="tabela"><table>
+        <tr><th>Zwrot</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">tener hambre, sed</b></td><td>być głodnym, spragnionym</td></tr>
+        <tr><td><b lang="es">tener calor, frío</b></td><td>odczuwać gorąco, zimno</td></tr>
+        <tr><td><b lang="es">tener sueño</b></td><td>być sennym</td></tr>
+        <tr><td><b lang="es">tener un sueño</b></td><td>mieć marzenie, mieć sen</td></tr>
+        <tr><td><b lang="es">tener miedo de</b></td><td>bać się</td></tr>
+        <tr><td><b lang="es">tener prisa</b></td><td>śpieszyć się</td></tr>
+        <tr><td><b lang="es">tener vergüenza</b></td><td>wstydzić się</td></tr>
+        <tr><td><b lang="es">tener suerte</b></td><td>mieć szczęście</td></tr>
+        <tr><td><b lang="es">tener ganas de</b></td><td>mieć ochotę na</td></tr>
+        <tr><td><b lang="es">tener dolor de</b></td><td>mieć ból</td></tr>
+      </table></div>
+      <ul>
+        <li>Wiek: <b lang="es">tener</b> + liczba + <b lang="es">años</b>. <b lang="es">Tengo veinte años.</b></li>
+        <li>„Bardzo” to tutaj <b lang="es">mucho</b> albo <b lang="es">mucha</b>, bo stoi przed rzeczownikiem: <b lang="es">mucha hambre</b>, <b lang="es">mucho frío</b>.</li>
+        <li><b lang="es">Tener que</b> + bezokolicznik znaczy „musieć”: <b lang="es">tengo que trabajar</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="tener-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Tengo mucha hambre.</span><span>Jestem bardzo głodny.</span></li>
+        <li><span lang="es">¿Tienes frío?</span> <sup title="spoza notatek">+</sup><span>Zimno ci?</span></li>
+        <li><span lang="es">Tenemos prisa.</span> <sup title="spoza notatek">+</sup><span>Śpieszymy się.</span></li>
+        <li><span lang="es">Mi hijo tiene miedo de los perros.</span> <sup title="spoza notatek">+</sup><span>Mój syn boi się psów.</span></li>
+        <li><span lang="es">Tengo dolor de cabeza.</span><span>Boli mnie głowa.</span></li>
+        <li><span lang="es">¿Cuántos años tienes?</span> <sup title="spoza notatek">+</sup><span>Ile masz lat?</span></li>
+        <li><span lang="es">No tengo ganas de salir.</span> <sup title="spoza notatek">+</sup><span>Nie mam ochoty wychodzić.</span></li>
+        <li><span lang="es">Tengo que estudiar para el examen.</span> <sup title="spoza notatek">+</sup><span>Muszę się uczyć do egzaminu.</span></li>
+        <li><span lang="es">¡Qué suerte tienes!</span> <sup title="spoza notatek">+</sup><span>Ale masz szczęście!</span></li>
+        <li><span lang="es">Tengo una reserva.</span><span>Mam rezerwację.</span></li>
+      </ul>
+
+      <h3 id="tener-zycie">Z życia: Wieczór w domu</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Tienes hambre?</span><span>Jesteś głodny?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, pero tengo mucha sed.</span><span>Nie, ale bardzo chce mi się pić.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Hay zumo en la nevera. ¿Vemos una película?</span><span>W lodówce jest sok. Oglądamy film?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Lo siento, tengo sueño.</span><span>Przykro mi, chce mi się spać.</span></li>
+      </ul>
+
+      <h3 id="tener-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>soy hambre</s> <strong>tengo hambre</strong><span>Głód się „ma”.</span></li>
+        <li><s>tengo muy frío</s> <strong>tengo mucho frío</strong><span><b lang="es">Frío</b> jest tu rzeczownikiem, więc <b lang="es">mucho</b>.</span></li>
+        <li><s>soy veinte años</s> <strong>tengo veinte años</strong><span>Lata też się „ma”.</span></li>
+      </ul>
+
+      <h3 id="tener-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el hambre</b> głód</li>
+        <li><b lang="es">la sed</b> pragnienie</li>
+        <li><b lang="es">el calor</b> gorąco</li>
+        <li><b lang="es">el frío</b> zimno</li>
+        <li><b lang="es">el sueño</b> <sup title="spoza notatek">+</sup> sen, senność</li>
+        <li><b lang="es">el miedo</b> <sup title="spoza notatek">+</sup> strach</li>
+        <li><b lang="es">la prisa</b> <sup title="spoza notatek">+</sup> pośpiech</li>
+        <li><b lang="es">la suerte</b> <sup title="spoza notatek">+</sup> szczęście, traf</li>
+        <li><b lang="es">las ganas</b> chęci</li>
+        <li><b lang="es">el dolor</b> <sup title="spoza notatek">+</sup> ból</li>
+      </ul>
+
+      <h3 id="tener-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz: Bardzo mi gorąco.</summary><p><b lang="es">Tengo mucho calor.</b></p></details>
+      <details><summary>Uzupełnij: Nosotros ___ sed.</summary><p><b lang="es">tenemos</b></p></details>
+      <details><summary>Powiedz: Muszę pracować.</summary><p><b lang="es">Tengo que trabajar.</b></p></details>
+      <details><summary>Czym różni się <b lang="es">tengo sueño</b> od <b lang="es">tengo un sueño</b>?</summary><p>Chce mi się spać, a mam marzenie (lub sen).</p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <h2 class="czesc">Czasowniki w czasie teraźniejszym</h2>
+
+    <!-- 14. Czasowniki regularne -->
+    <section id="regularne">
+      <h2>14. Czasowniki regularne</h2>
+      <p class="skroty"><a href="#regularne-przyklady">Przykłady</a> <a href="#regularne-zycie">Z życia</a> <a href="#regularne-bledy">Błędy</a> <a href="#regularne-slownictwo">Słownictwo</a> <a href="#regularne-pytania">Sprawdź się</a></p>
+      <p>Odcinasz końcówkę -ar, -er albo -ir i dodajesz końcówkę osoby.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>-ar: bailar</th><th>-er: comer</th><th>-ir: vivir</th></tr>
+        <tr><td>yo</td><td>bail<b lang="es">o</b></td><td>com<b lang="es">o</b></td><td>viv<b lang="es">o</b></td></tr>
+        <tr><td>tú</td><td>bail<b lang="es">as</b></td><td>com<b lang="es">es</b></td><td>viv<b lang="es">es</b></td></tr>
+        <tr><td>él, ella, usted</td><td>bail<b lang="es">a</b></td><td>com<b lang="es">e</b></td><td>viv<b lang="es">e</b></td></tr>
+        <tr><td>nosotros/as</td><td>bail<b lang="es">amos</b></td><td>com<b lang="es">emos</b></td><td>viv<b lang="es">imos</b></td></tr>
+        <tr><td>vosotros/as</td><td>bail<b lang="es">áis</b></td><td>com<b lang="es">éis</b></td><td>viv<b lang="es">ís</b></td></tr>
+        <tr><td>ellos/as, ustedes</td><td>bail<b lang="es">an</b></td><td>com<b lang="es">en</b></td><td>viv<b lang="es">en</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Końcówki -er i -ir różnią się tylko przy <b lang="es">nosotros</b> i <b lang="es">vosotros</b>.</li>
+        <li>Czas teraźniejszy mówi o zwyczajach (<b lang="es">trabajo en casa</b>) i o bliskich planach (<b lang="es">mañana trabajo</b>). <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="regularne-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Yo bailo muy mal.</span> <sup title="spoza notatek">+</sup><span>Bardzo źle tańczę.</span></li>
+        <li><span lang="es">¿Hablas español?</span><span>Mówisz po hiszpańsku?</span></li>
+        <li><span lang="es">Comemos a las dos.</span> <sup title="spoza notatek">+</sup><span>Jemy obiad o drugiej.</span></li>
+        <li><span lang="es">Mis padres viven en un pueblo.</span> <sup title="spoza notatek">+</sup><span>Moi rodzice mieszkają w miasteczku.</span></li>
+        <li><span lang="es">¿Dónde trabajas?</span> <sup title="spoza notatek">+</sup><span>Gdzie pracujesz?</span></li>
+        <li><span lang="es">Ana lee un libro cada semana.</span> <sup title="spoza notatek">+</sup><span>Ana czyta książkę co tydzień.</span></li>
+        <li><span lang="es">Escuchamos la radio por la mañana.</span> <sup title="spoza notatek">+</sup><span>Rano słuchamy radia.</span></li>
+        <li><span lang="es">¿Bebéis café?</span> <sup title="spoza notatek">+</sup><span>Pijecie kawę?</span></li>
+        <li><span lang="es">Necesito ayuda.</span><span>Potrzebuję pomocy.</span></li>
+        <li><span lang="es">Busco el aseo.</span> <sup title="spoza notatek">+</sup><span>Szukam toalety.</span></li>
+      </ul>
+
+      <h3 id="regularne-zycie">Z życia: Rozmowa o pracy i nauce</h3>
+      <ul class="scenka">
+        <li><strong>Pedro:</strong> <span lang="es">¿Trabajas o estudias?</span><span>Pracujesz czy się uczysz?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Trabajo en una tienda y estudio español.</span><span>Pracuję w sklepie i uczę się hiszpańskiego.</span></li>
+        <li><strong>Pedro:</strong> <span lang="es">¡Hablas muy bien!</span><span>Bardzo dobrze mówisz!</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Gracias, practico todos los días.</span><span>Dziękuję, ćwiczę codziennie.</span></li>
+      </ul>
+
+      <h3 id="regularne-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>yo habla</s> <strong>yo hablo</strong><span>Przy <b lang="es">yo</b> końcówka to -o.</span></li>
+        <li><s>nosotros vivemos</s> <strong>nosotros vivimos</strong><span>Czasowniki na -ir mają -imos.</span></li>
+        <li><s>busco para el hotel</s> <strong>busco el hotel</strong><span><b lang="es">Buscar</b> łączy się bez przyimka.</span></li>
+      </ul>
+
+      <h3 id="regularne-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">hablar</b> mówić</li>
+        <li><b lang="es">trabajar</b> pracować</li>
+        <li><b lang="es">estudiar</b> uczyć się</li>
+        <li><b lang="es">escuchar</b> słuchać</li>
+        <li><b lang="es">mirar</b> patrzeć</li>
+        <li><b lang="es">buscar</b> szukać</li>
+        <li><b lang="es">comprar</b> kupować</li>
+        <li><b lang="es">vender</b> sprzedawać</li>
+        <li><b lang="es">beber</b> pić</li>
+        <li><b lang="es">leer</b> czytać</li>
+        <li><b lang="es">aprender</b> uczyć się, nauczyć się</li>
+        <li><b lang="es">escribir</b> pisać</li>
+        <li><b lang="es">ayudar</b> pomagać</li>
+        <li><b lang="es">necesitar</b> potrzebować</li>
+        <li><b lang="es">terminar</b> kończyć</li>
+      </ul>
+
+      <h3 id="regularne-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Vosotros ___ mucho. (comer)</summary><p><b lang="es">coméis</b></p></details>
+      <details><summary>Uzupełnij: Ellos ___ en Madrid. (vivir)</summary><p><b lang="es">viven</b></p></details>
+      <details><summary>Powiedz: Kupujemy chleb.</summary><p><b lang="es">Compramos pan.</b></p></details>
+      <details><summary>Zapytaj kolegę: Mówisz po angielsku?</summary><p><b lang="es">¿Hablas inglés?</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 15. Czasowniki z wymianą samogłoski -->
+    <section id="wymiana">
+      <h2>15. Czasowniki z wymianą samogłoski</h2>
+      <p class="skroty"><a href="#wymiana-przyklady">Przykłady</a> <a href="#wymiana-zycie">Z życia</a> <a href="#wymiana-bledy">Błędy</a> <a href="#wymiana-slownictwo">Słownictwo</a> <a href="#wymiana-pytania">Sprawdź się</a></p>
+      <p>Samogłoska w środku zmienia się we wszystkich osobach oprócz <b lang="es">nosotros</b> i <b lang="es">vosotros</b>. Końcówki są zwykłe.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>E &gt; IE: cerrar</th><th>O &gt; UE: volver</th><th>E &gt; I: pedir</th><th>U &gt; UE: jugar</th></tr>
+        <tr><td>yo</td><td><b lang="es">cierro</b></td><td><b lang="es">vuelvo</b></td><td><b lang="es">pido</b></td><td><b lang="es">juego</b></td></tr>
+        <tr><td>tú</td><td><b lang="es">cierras</b></td><td><b lang="es">vuelves</b></td><td><b lang="es">pides</b></td><td><b lang="es">juegas</b></td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">cierra</b></td><td><b lang="es">vuelve</b></td><td><b lang="es">pide</b></td><td><b lang="es">juega</b></td></tr>
+        <tr><td>nosotros/as</td><td>cerramos</td><td>volvemos</td><td>pedimos</td><td>jugamos</td></tr>
+        <tr><td>vosotros/as</td><td>cerráis</td><td>volvéis</td><td>pedís</td><td>jugáis</td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">cierran</b></td><td><b lang="es">vuelven</b></td><td><b lang="es">piden</b></td><td><b lang="es">juegan</b></td></tr>
+      </table></div>
+      <h3>Najczęstsze czasowniki</h3>
+      <ul>
+        <li>E &gt; IE: <b lang="es">empezar, comenzar, querer, entender, perder, pensar, preferir, encender, calentar, recomendar, mentir, fregar</b></li>
+        <li>O &gt; UE: <b lang="es">encontrar, dormir, soñar, recordar, soler, contar, poder, costar, colgar, volar, mostrar, almorzar</b></li>
+        <li>E &gt; I: <b lang="es">servir, elegir, medir, seguir, repetir, vestirse, reírse, despedirse</b></li>
+        <li>U &gt; UE: tylko <b lang="es">jugar</b></li>
+        <li>I &gt; Y: <b lang="es">construir, destruir, huir</b>. Przykład: <b lang="es">construyo, construyes, construye, construimos, construís, construyen</b></li>
+        <li>Pisownia w formie <b lang="es">yo</b>: <b lang="es">elegir</b> &gt; <b lang="es">elijo</b>, <b lang="es">seguir</b> &gt; <b lang="es">sigo</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="wymiana-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">La tienda cierra a las nueve.</span> <sup title="spoza notatek">+</sup><span>Sklep zamyka się o dziewiątej.</span></li>
+        <li><span lang="es">¿A qué hora empiezas a trabajar?</span> <sup title="spoza notatek">+</sup><span>O której zaczynasz pracować?</span></li>
+        <li><span lang="es">Quiero un vaso de agua.</span> <sup title="spoza notatek">+</sup><span>Chcę szklankę wody.</span></li>
+        <li><span lang="es">No entiendo.</span><span>Nie rozumiem.</span></li>
+        <li><span lang="es">¿Puedes repetir, por favor?</span><span>Możesz powtórzyć?</span></li>
+        <li><span lang="es">Siempre pido paella.</span> <sup title="spoza notatek">+</sup><span>Zawsze zamawiam paellę.</span></li>
+        <li><span lang="es">Los niños juegan en el jardín.</span> <sup title="spoza notatek">+</sup><span>Dzieci bawią się w ogrodzie.</span></li>
+        <li><span lang="es">Duermo ocho horas.</span> <sup title="spoza notatek">+</sup><span>Śpię osiem godzin.</span></li>
+        <li><span lang="es">¿Cuánto cuestan las entradas?</span> <sup title="spoza notatek">+</sup><span>Ile kosztują bilety wstępu?</span></li>
+        <li><span lang="es">Preferimos el té.</span> <sup title="spoza notatek">+</sup><span>Wolimy herbatę.</span></li>
+        <li><span lang="es">Vuelvo a casa tarde.</span> <sup title="spoza notatek">+</sup><span>Wracam późno do domu.</span></li>
+      </ul>
+
+      <h3 id="wymiana-zycie">Z życia: W restauracji</h3>
+      <ul class="scenka">
+        <li><strong>Camarero:</strong> <span lang="es">¿Qué quieren pedir?</span><span>Co chcą państwo zamówić?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No sé. ¿Qué me recomienda?</span><span>Nie wiem. Co mi pan poleca?</span></li>
+        <li><strong>Camarero:</strong> <span lang="es">La sopa. Todos la piden.</span><span>Zupę. Wszyscy ją zamawiają.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Prefiero el pescado, gracias.</span><span>Wolę rybę, dziękuję.</span></li>
+      </ul>
+
+      <h3 id="wymiana-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>nosotros vuelvemos</s> <strong>nosotros volvemos</strong><span>Przy <b lang="es">nosotros</b> nie ma wymiany.</span></li>
+        <li><s>yo podo</s> <strong>yo puedo</strong><span><b lang="es">Poder</b> ma wymianę o &gt; ue.</span></li>
+        <li><s>yo pedo</s> <strong>yo pido</strong><span><b lang="es">Pedir</b> ma wymianę e &gt; i.</span></li>
+      </ul>
+
+      <h3 id="wymiana-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">cerrar</b> zamykać</li>
+        <li><b lang="es">empezar</b> zaczynać</li>
+        <li><b lang="es">querer</b> chcieć, kochać</li>
+        <li><b lang="es">entender</b> rozumieć</li>
+        <li><b lang="es">perder</b> gubić, przegrywać</li>
+        <li><b lang="es">pensar</b> myśleć</li>
+        <li><b lang="es">preferir</b> woleć</li>
+        <li><b lang="es">encontrar</b> znajdować</li>
+        <li><b lang="es">volver</b> wracać</li>
+        <li><b lang="es">dormir</b> spać</li>
+        <li><b lang="es">poder</b> móc</li>
+        <li><b lang="es">costar</b> kosztować</li>
+        <li><b lang="es">pedir</b> prosić, zamawiać</li>
+        <li><b lang="es">servir</b> serwować</li>
+        <li><b lang="es">elegir</b> wybierać</li>
+        <li><b lang="es">repetir</b> powtarzać</li>
+      </ul>
+
+      <h3 id="wymiana-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Yo ___ el coche. (preferir)</summary><p><b lang="es">prefiero</b></p></details>
+      <details><summary>Uzupełnij: Vosotros ___ mucho. (dormir)</summary><p><b lang="es">dormís</b></p></details>
+      <details><summary>Uzupełnij: Ellos ___ la cuenta. (pedir)</summary><p><b lang="es">piden</b></p></details>
+      <details><summary>Dlaczego <b lang="es">jugamos</b>, a nie <b lang="es">juegamos</b>?</summary><p>Bo przy <b lang="es">nosotros</b> samogłoska się nie zmienia.</p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 16. Czasowniki nieregularne -->
+    <section id="nieregularne">
+      <h2>16. Czasowniki nieregularne</h2>
+      <p class="skroty"><a href="#nieregularne-przyklady">Przykłady</a> <a href="#nieregularne-zycie">Z życia</a> <a href="#nieregularne-bledy">Błędy</a> <a href="#nieregularne-slownictwo">Słownictwo</a> <a href="#nieregularne-pytania">Sprawdź się</a></p>
+      <p>Wiele z nich jest nieregularnych tylko w formie <b lang="es">yo</b>. Resztę odmieniasz normalnie.</p>
+      <div class="tabela"><table>
+        <tr><th>Czasownik</th><th>yo</th><th>Dalej</th></tr>
+        <tr><td><b lang="es">hacer</b> (robić)</td><td><b lang="es">hago</b></td><td>haces, hace...</td></tr>
+        <tr><td><b lang="es">poner</b> (kłaść)</td><td><b lang="es">pongo</b></td><td>pones, pone...</td></tr>
+        <tr><td><b lang="es">salir</b> (wychodzić)</td><td><b lang="es">salgo</b></td><td>sales, sale...</td></tr>
+        <tr><td><b lang="es">traer</b> (przynosić)</td><td><b lang="es">traigo</b></td><td>traes, trae...</td></tr>
+        <tr><td><b lang="es">caer</b> (spadać)</td><td><b lang="es">caigo</b></td><td>caes, cae...</td></tr>
+        <tr><td><b lang="es">dar</b> (dawać)</td><td><b lang="es">doy</b></td><td>das, da...</td></tr>
+        <tr><td><b lang="es">ver</b> (widzieć)</td><td><b lang="es">veo</b></td><td>ves, ve...</td></tr>
+        <tr><td><b lang="es">saber</b> (wiedzieć)</td><td><b lang="es">sé</b></td><td>sabes, sabe...</td></tr>
+        <tr><td><b lang="es">conocer</b> (znać)</td><td><b lang="es">conozco</b></td><td>conoces, conoce...</td></tr>
+        <tr><td><b lang="es">conducir</b> (prowadzić)</td><td><b lang="es">conduzco</b></td><td>conduces, conduce...</td></tr>
+        <tr><td><b lang="es">coger</b> (brać)</td><td><b lang="es">cojo</b></td><td>coges, coge...</td></tr>
+        <tr><td><b lang="es">caber</b> (mieścić się)</td><td><b lang="es">quepo</b></td><td>cabes, cabe...</td></tr>
+      </table></div>
+      <ul>
+        <li>Jak <b lang="es">conocer</b>: <b lang="es">obedecer</b>. Jak <b lang="es">conducir</b>: <b lang="es">traducir</b>.</li>
+      </ul>
+      <h3>Całkiem nieregularne</h3>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>ir</th><th>decir</th><th>venir</th><th>oír</th><th>oler</th></tr>
+        <tr><td>yo</td><td><b lang="es">voy</b></td><td><b lang="es">digo</b></td><td><b lang="es">vengo</b></td><td><b lang="es">oigo</b></td><td><b lang="es">huelo</b></td></tr>
+        <tr><td>tú</td><td><b lang="es">vas</b></td><td><b lang="es">dices</b></td><td><b lang="es">vienes</b></td><td><b lang="es">oyes</b></td><td><b lang="es">hueles</b></td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">va</b></td><td><b lang="es">dice</b></td><td><b lang="es">viene</b></td><td><b lang="es">oye</b></td><td><b lang="es">huele</b></td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">vamos</b></td><td><b lang="es">decimos</b></td><td><b lang="es">venimos</b></td><td><b lang="es">oímos</b></td><td><b lang="es">olemos</b></td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">vais</b></td><td><b lang="es">decís</b></td><td><b lang="es">venís</b></td><td><b lang="es">oís</b></td><td><b lang="es">oléis</b></td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">van</b></td><td><b lang="es">dicen</b></td><td><b lang="es">vienen</b></td><td><b lang="es">oyen</b></td><td><b lang="es">huelen</b></td></tr>
+      </table></div>
+      <h3>Saber czy conocer</h3>
+      <ul>
+        <li><b lang="es">Saber</b>: wiedzieć, a z bezokolicznikiem „umieć”. <b lang="es">Sé cantar.</b></li>
+        <li><b lang="es">Conocer</b>: znać miejsce, rzecz albo osobę. <b lang="es">Conozco Madrid.</b></li>
+      </ul>
+
+      <h3 id="nieregularne-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">No lo sé.</span><span>Nie wiem tego.</span></li>
+        <li><span lang="es">No sé cocinar.</span><span>Nie umiem gotować.</span></li>
+        <li><span lang="es">Conozco a tu hermano.</span> <sup title="spoza notatek">+</sup><span>Znam twojego brata.</span></li>
+        <li><span lang="es">¿Qué haces?</span> <sup title="spoza notatek">+</sup><span>Co robisz?</span></li>
+        <li><span lang="es">Salgo de casa a las ocho.</span> <sup title="spoza notatek">+</sup><span>Wychodzę z domu o ósmej.</span></li>
+        <li><span lang="es">Voy al trabajo en autobús.</span> <sup title="spoza notatek">+</sup><span>Jadę do pracy autobusem.</span></li>
+        <li><span lang="es">¿Vienes a la fiesta?</span> <sup title="spoza notatek">+</sup><span>Przychodzisz na imprezę?</span></li>
+        <li><span lang="es">No te oigo.</span> <sup title="spoza notatek">+</sup><span>Nie słyszę cię.</span></li>
+        <li><span lang="es">Esta sopa huele muy bien.</span> <sup title="spoza notatek">+</sup><span>Ta zupa bardzo ładnie pachnie.</span></li>
+        <li><span lang="es">Siempre digo la verdad.</span> <sup title="spoza notatek">+</sup><span>Zawsze mówię prawdę.</span></li>
+        <li><span lang="es">La maleta no cabe en el coche.</span> <sup title="spoza notatek">+</sup><span>Walizka nie mieści się w samochodzie.</span></li>
+      </ul>
+
+      <h3 id="nieregularne-zycie">Z życia: Plan na sobotę</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Qué haces el sábado?</span><span>Co robisz w sobotę?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Voy a la playa. ¿Vienes?</span><span>Jadę na plażę. Jedziesz ze mną?</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Sí, pero no conduzco.</span><span>Tak, ale nie prowadzę.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No pasa nada, conduzco yo.</span><span>Nie szkodzi, ja prowadzę.</span></li>
+      </ul>
+
+      <h3 id="nieregularne-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>yo hace</s> <strong>yo hago</strong><span>Forma <b lang="es">yo</b> jest nieregularna.</span></li>
+        <li><s>sé Madrid</s> <strong>conozco Madrid</strong><span>Miejsca i ludzi „zna się” przez <b lang="es">conocer</b>.</span></li>
+        <li><s>conozco cantar</s> <strong>sé cantar</strong><span>Umiejętność to <b lang="es">saber</b>.</span></li>
+      </ul>
+
+      <h3 id="nieregularne-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">hacer</b> robić</li>
+        <li><b lang="es">ir</b> iść, jechać</li>
+        <li><b lang="es">venir</b> przychodzić</li>
+        <li><b lang="es">salir de</b> wychodzić z</li>
+        <li><b lang="es">poner</b> kłaść</li>
+        <li><b lang="es">traer</b> przynosić</li>
+        <li><b lang="es">decir</b> powiedzieć</li>
+        <li><b lang="es">oír</b> słyszeć</li>
+        <li><b lang="es">ver</b> widzieć, oglądać</li>
+        <li><b lang="es">saber</b> wiedzieć, umieć</li>
+        <li><b lang="es">conocer</b> znać, poznawać</li>
+        <li><b lang="es">conducir</b> prowadzić</li>
+        <li><b lang="es">traducir</b> tłumaczyć</li>
+        <li><b lang="es">coger</b> brać, łapać</li>
+      </ul>
+
+      <h3 id="nieregularne-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Yo ___ la mesa. (poner)</summary><p><b lang="es">pongo</b></p></details>
+      <details><summary>Saber czy conocer: ¿___ a Juan? (tú)</summary><p><b lang="es">Conoces</b></p></details>
+      <details><summary>Powiedz: Umiem pływać. (nadar)</summary><p><b lang="es">Sé nadar.</b></p></details>
+      <details><summary>Powiedz: Oni idą do kina.</summary><p><b lang="es">Van al cine.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 17. Czasowniki zwrotne -->
+    <section id="zwrotne">
+      <h2>17. Czasowniki zwrotne</h2>
+      <p class="skroty"><a href="#zwrotne-przyklady">Przykłady</a> <a href="#zwrotne-zycie">Z życia</a> <a href="#zwrotne-bledy">Błędy</a> <a href="#zwrotne-slownictwo">Słownictwo</a> <a href="#zwrotne-pytania">Sprawdź się</a></p>
+      <p>Końcówka -se w bezokoliczniku mówi, że czynność wraca do osoby. Zaimek zmienia się razem z osobą i stoi przed czasownikiem.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>ducharse</th><th>acostarse (o &gt; ue)</th><th>vestirse (e &gt; i)</th></tr>
+        <tr><td>yo</td><td><b lang="es">me</b> ducho</td><td><b lang="es">me</b> acuesto</td><td><b lang="es">me</b> visto</td></tr>
+        <tr><td>tú</td><td><b lang="es">te</b> duchas</td><td><b lang="es">te</b> acuestas</td><td><b lang="es">te</b> vistes</td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">se</b> ducha</td><td><b lang="es">se</b> acuesta</td><td><b lang="es">se</b> viste</td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">nos</b> duchamos</td><td><b lang="es">nos</b> acostamos</td><td><b lang="es">nos</b> vestimos</td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">os</b> ducháis</td><td><b lang="es">os</b> acostáis</td><td><b lang="es">os</b> vestís</td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">se</b> duchan</td><td><b lang="es">se</b> acuestan</td><td><b lang="es">se</b> visten</td></tr>
+      </table></div>
+      <ul>
+        <li>Przy dwóch czasownikach zaimek stoi na początku albo na końcu: <b lang="es">me voy a duchar</b> = <b lang="es">voy a ducharme</b>.</li>
+        <li>Części ciała i ubrania mają rodzajnik, a nie „mój”: <b lang="es">me lavo las manos</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Uwaga na pary</h3>
+      <div class="tabela"><table>
+        <tr><th>Siadać: sentarse</th><th>Czuć się: sentirse</th></tr>
+        <tr><td><b lang="es">me siento</b></td><td><b lang="es">me siento</b></td></tr>
+        <tr><td><b lang="es">te sientas</b></td><td><b lang="es">te sientes</b></td></tr>
+        <tr><td><b lang="es">se sienta</b></td><td><b lang="es">se siente</b></td></tr>
+        <tr><td><b lang="es">nos sentamos</b></td><td><b lang="es">nos sentimos</b></td></tr>
+      </table></div>
+
+      <h3 id="zwrotne-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Me llamo Marta.</span> <sup title="spoza notatek">+</sup><span>Nazywam się Marta.</span></li>
+        <li><span lang="es">¿A qué hora te levantas?</span> <sup title="spoza notatek">+</sup><span>O której wstajesz?</span></li>
+        <li><span lang="es">Mi hermano se ducha por la noche.</span> <sup title="spoza notatek">+</sup><span>Mój brat bierze prysznic wieczorem.</span></li>
+        <li><span lang="es">Nos acostamos tarde los fines de semana.</span> <sup title="spoza notatek">+</sup><span>W weekendy kładziemy się późno.</span></li>
+        <li><span lang="es">Me lavo los dientes después de desayunar.</span> <sup title="spoza notatek">+</sup><span>Myję zęby po śniadaniu.</span></li>
+        <li><span lang="es">Ella se pinta los labios.</span><span>Ona maluje usta.</span></li>
+        <li><span lang="es">Me siento bien.</span> <sup title="spoza notatek">+</sup><span>Czuję się dobrze.</span></li>
+        <li><span lang="es">¿Prefieres ducharte o bañarte?</span><span>Wolisz brać prysznic czy kąpiel?</span></li>
+        <li><span lang="es">Los niños se divierten en la fiesta.</span> <sup title="spoza notatek">+</sup><span>Dzieci dobrze się bawią na przyjęciu.</span></li>
+        <li><span lang="es">Me corto el pelo cada mes.</span> <sup title="spoza notatek">+</sup><span>Co miesiąc obcinam włosy.</span></li>
+      </ul>
+
+      <h3 id="zwrotne-zycie">Z życia: Poranek w domu</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Ya te duchas?</span><span>Już bierzesz prysznic?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, primero me afeito.</span><span>Nie, najpierw się golę.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Yo me visto y desayunamos juntos.</span><span>Ja się ubieram i jemy razem śniadanie.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Vale, me doy prisa.</span><span>Dobra, pospieszę się.</span></li>
+      </ul>
+
+      <h3 id="zwrotne-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>yo ducho</s> <strong>yo me ducho</strong><span>Bez <b lang="es">me</b> zdanie jest niepełne.</span></li>
+        <li><s>me lavo mis manos</s> <strong>me lavo las manos</strong><span>Przy częściach ciała stoi rodzajnik.</span></li>
+        <li><s>quiero ducharse</s> <strong>quiero ducharme</strong><span>Zaimek pasuje do osoby, także na końcu.</span></li>
+      </ul>
+
+      <h3 id="zwrotne-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">llamarse</b> nazywać się</li>
+        <li><b lang="es">despertarse</b> budzić się</li>
+        <li><b lang="es">levantarse</b> wstawać</li>
+        <li><b lang="es">ducharse</b> brać prysznic</li>
+        <li><b lang="es">bañarse</b> kąpać się</li>
+        <li><b lang="es">lavarse</b> myć się</li>
+        <li><b lang="es">afeitarse</b> golić się</li>
+        <li><b lang="es">maquillarse</b> malować się</li>
+        <li><b lang="es">vestirse</b> ubierać się</li>
+        <li><b lang="es">ponerse</b> zakładać</li>
+        <li><b lang="es">acostarse</b> kłaść się spać</li>
+        <li><b lang="es">sentarse</b> siadać</li>
+        <li><b lang="es">sentirse</b> czuć się</li>
+        <li><b lang="es">divertirse</b> dobrze się bawić</li>
+      </ul>
+
+      <h3 id="zwrotne-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Nosotros ___ a las siete. (despertarse)</summary><p><b lang="es">nos despertamos</b></p></details>
+      <details><summary>Powiedz drugim sposobem: <b lang="es">me voy a duchar</b></summary><p><b lang="es">voy a ducharme</b></p></details>
+      <details><summary>„Siadasz” czy „czujesz się”: <b lang="es">te sientes</b></summary><p>Czujesz się. „Siadasz” to <b lang="es">te sientas</b>.</p></details>
+      <details><summary>Zapytaj: Jak masz na imię?</summary><p><b lang="es">¿Cómo te llamas?</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 18. Czasownik + bezokolicznik i przyimki -->
+    <section id="konstrukcje">
+      <h2>18. Czasownik + bezokolicznik i przyimki</h2>
+      <p class="skroty"><a href="#konstrukcje-przyklady">Przykłady</a> <a href="#konstrukcje-zycie">Z życia</a> <a href="#konstrukcje-bledy">Błędy</a> <a href="#konstrukcje-slownictwo">Słownictwo</a> <a href="#konstrukcje-pytania">Sprawdź się</a></p>
+      <p>Po hiszpańsku wiele czasowników łączy się z drugim w bezokoliczniku. Niektóre wymagają przyimka, którego trzeba się nauczyć razem z nimi.</p>
+      <div class="tabela"><table>
+        <tr><th>Konstrukcja</th><th>Znaczenie</th><th>Przykład</th></tr>
+        <tr><td><b lang="es">soler</b> + bezok.</td><td>mieć w zwyczaju</td><td><b lang="es">suelo desayunar a las ocho</b></td></tr>
+        <tr><td><b lang="es">empezar a</b> + bezok.</td><td>zaczynać</td><td><b lang="es">empiezo a trabajar</b></td></tr>
+        <tr><td><b lang="es">terminar de</b> + bezok.</td><td>kończyć</td><td><b lang="es">termino de trabajar</b></td></tr>
+        <tr><td><b lang="es">tardar</b> + czas + <b lang="es">en</b> + bezok.</td><td>zajmować (czas)</td><td><b lang="es">tardo diez minutos en llegar</b></td></tr>
+        <tr><td><b lang="es">antes de</b> + bezok.</td><td>zanim</td><td><b lang="es">antes de comer</b></td></tr>
+        <tr><td><b lang="es">después de</b> + bezok.</td><td>po</td><td><b lang="es">después de comer</b></td></tr>
+        <tr><td><b lang="es">querer, poder, preferir, saber</b> + bezok.</td><td>chcieć, móc, woleć, umieć</td><td><b lang="es">quiero salir</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">para</b> + bezokolicznik znaczy „żeby”: <b lang="es">estudio para aprobar</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Stały przyimek</h3>
+      <div class="tabela"><table>
+        <tr><th>Zwrot</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">soñar con</b></td><td>śnić, marzyć o</td></tr>
+        <tr><td><b lang="es">pensar en</b></td><td>myśleć o</td></tr>
+        <tr><td><b lang="es">acordarse de</b></td><td>pamiętać o</td></tr>
+        <tr><td><b lang="es">entrar en</b></td><td>wchodzić do</td></tr>
+        <tr><td><b lang="es">salir de</b></td><td>wychodzić z</td></tr>
+        <tr><td><b lang="es">ir a</b> / <b lang="es">ir en</b></td><td>jechać do / jechać czymś</td></tr>
+        <tr><td><b lang="es">cambiar de</b></td><td>zmieniać na inny</td></tr>
+        <tr><td><b lang="es">cuidar de</b></td><td>opiekować się</td></tr>
+      </table></div>
+      <h3>A przed osobą</h3>
+      <ul>
+        <li>Gdy czynność dotyczy konkretnej osoby, dodajemy <b lang="es">a</b>: <b lang="es">veo a Ana</b>, ale <b lang="es">veo la tele</b>.</li>
+        <li>Tak działa m.in. <b lang="es">ver, conocer, recoger, examinar</b>. Pytanie: <b lang="es">¿a quién?</b> (kogo? komu?).</li>
+      </ul>
+
+      <h3 id="konstrukcje-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Suelo desayunar a las ocho.</span> <sup title="spoza notatek">+</sup><span>Zwykle jem śniadanie o ósmej.</span></li>
+        <li><span lang="es">Empiezo a trabajar a las nueve.</span> <sup title="spoza notatek">+</sup><span>Zaczynam pracować o dziewiątej.</span></li>
+        <li><span lang="es">Termino de trabajar a las cinco.</span> <sup title="spoza notatek">+</sup><span>Kończę pracować o piątej.</span></li>
+        <li><span lang="es">Tardo 10 minutos en llegar al trabajo.</span><span>Dotarcie do pracy zajmuje mi 10 minut.</span></li>
+        <li><span lang="es">Me ducho antes de desayunar.</span> <sup title="spoza notatek">+</sup><span>Biorę prysznic przed śniadaniem.</span></li>
+        <li><span lang="es">Sueño con unas vacaciones en la playa.</span> <sup title="spoza notatek">+</sup><span>Marzę o wakacjach na plaży.</span></li>
+        <li><span lang="es">No me acuerdo de su nombre.</span> <sup title="spoza notatek">+</sup><span>Nie pamiętam jego imienia.</span></li>
+        <li><span lang="es">¿En qué piensas?</span> <sup title="spoza notatek">+</sup><span>O czym myślisz?</span></li>
+        <li><span lang="es">Voy a recoger a mi hija.</span> <sup title="spoza notatek">+</sup><span>Idę odebrać córkę.</span></li>
+        <li><span lang="es">Quiero cambiar de coche.</span> <sup title="spoza notatek">+</sup><span>Chcę zmienić samochód.</span></li>
+      </ul>
+
+      <h3 id="konstrukcje-zycie">Z życia: Spóźnienie</h3>
+      <ul class="scenka">
+        <li><strong>Jefa:</strong> <span lang="es">¿Cuánto tardas en llegar?</span><span>Ile zajmie ci dojazd?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Tardo veinte minutos. Voy en metro.</span><span>Dwadzieścia minut. Jadę metrem.</span></li>
+        <li><strong>Jefa:</strong> <span lang="es">La reunión empieza a las diez.</span><span>Spotkanie zaczyna się o dziesiątej.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Suelo llegar a tiempo, lo siento.</span><span>Zwykle jestem na czas, przepraszam.</span></li>
+      </ul>
+
+      <h3 id="konstrukcje-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>empiezo trabajar</s> <strong>empiezo a trabajar</strong><span><b lang="es">Empezar</b> wymaga <b lang="es">a</b>.</span></li>
+        <li><s>antes de como</s> <strong>antes de comer</strong><span>Po przyimku zawsze bezokolicznik.</span></li>
+        <li><s>sueño de ti</s> <strong>sueño contigo</strong><span>„Śnić o” to <b lang="es">soñar con</b>.</span></li>
+        <li><s>veo Ana</s> <strong>veo a Ana</strong><span>Przed osobą stoi <b lang="es">a</b>.</span></li>
+      </ul>
+
+      <h3 id="konstrukcje-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">soler</b> mieć w zwyczaju</li>
+        <li><b lang="es">empezar a</b> zaczynać</li>
+        <li><b lang="es">terminar de</b> kończyć</li>
+        <li><b lang="es">tardar</b> zajmować (czas)</li>
+        <li><b lang="es">soñar con</b> śnić, marzyć o</li>
+        <li><b lang="es">pensar en</b> myśleć o</li>
+        <li><b lang="es">recordar</b> pamiętać</li>
+        <li><b lang="es">entrar en</b> wchodzić do</li>
+        <li><b lang="es">recoger</b> odbierać (kogoś, coś)</li>
+        <li><b lang="es">cuidar de</b> opiekować się</li>
+        <li><b lang="es">antes</b> przed, wcześniej</li>
+        <li><b lang="es">después</b> po, później</li>
+      </ul>
+
+      <h3 id="konstrukcje-pytania">Sprawdź się</h3>
+      <details><summary>Jaki przyimek: Pienso ___ mi familia.</summary><p><b lang="es">en</b></p></details>
+      <details><summary>Uzupełnij: Nosotros ___ cenar a las diez. (soler)</summary><p><b lang="es">solemos</b></p></details>
+      <details><summary>Potrzebne <b lang="es">a</b>? Conozco ___ tu madre.</summary><p>Tak: <b lang="es">conozco a tu madre</b>.</p></details>
+      <details><summary>Powiedz: po jedzeniu</summary><p><b lang="es">después de comer</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 19. Quedar, quedarse, encontrar, encontrarse -->
+    <section id="quedar">
+      <h2>19. Quedar, quedarse, encontrar, encontrarse</h2>
+      <p class="skroty"><a href="#quedar-przyklady">Przykłady</a> <a href="#quedar-zycie">Z życia</a> <a href="#quedar-bledy">Błędy</a> <a href="#quedar-slownictwo">Słownictwo</a> <a href="#quedar-pytania">Sprawdź się</a></p>
+      <p>Małe <b lang="es">se</b> zmienia znaczenie. Te czasowniki słychać w Hiszpanii codziennie.</p>
+      <div class="tabela"><table>
+        <tr><th>Zwrot</th><th>Znaczenie</th><th>Przykład</th></tr>
+        <tr><td><b lang="es">quedar con</b></td><td>umówić się z</td><td><b lang="es">quedo con amigos</b></td></tr>
+        <tr><td><b lang="es">quedarse en</b></td><td>zostać w</td><td><b lang="es">me quedo en casa</b></td></tr>
+        <tr><td><b lang="es">quedar bien, mal</b></td><td>dobrze, źle leżeć</td><td><b lang="es">esta camiseta me queda bien</b></td></tr>
+        <tr><td><b lang="es">encontrar</b></td><td>znaleźć</td><td><b lang="es">no encuentro mis llaves</b></td></tr>
+        <tr><td><b lang="es">encontrarse</b></td><td>czuć się, znajdować się</td><td><b lang="es">¿cómo te encuentras?</b></td></tr>
+        <tr><td><b lang="es">encontrarse con</b></td><td>spotkać przypadkiem</td><td><b lang="es">me encuentro con Ana</b></td></tr>
+      </table></div>
+      <ul>
+        <li>O ubraniu <b lang="es">quedar</b> działa jak <b lang="es">gustar</b>: <b lang="es">me queda bien</b> (jedna rzecz), <b lang="es">me quedan bien</b> (kilka).</li>
+        <li><b lang="es">¿Cómo te encuentras?</b> = <b lang="es">¿Cómo estás?</b> oraz <b lang="es">¿Dónde te encuentras?</b> = <b lang="es">¿Dónde estás?</b></li>
+      </ul>
+      <h3>Inne pary z se i bez se</h3>
+      <div class="tabela"><table>
+        <tr><th>Bez se</th><th>Z se</th></tr>
+        <tr><td><b lang="es">preocupar</b> (martwić kogoś)</td><td><b lang="es">preocuparse por</b> (martwić się o)</td></tr>
+        <tr><td><b lang="es">aburrir</b> (nudzić kogoś)</td><td><b lang="es">aburrirse</b> (nudzić się)</td></tr>
+        <tr><td><b lang="es">mover</b> (poruszać czymś)</td><td><b lang="es">moverse</b> (poruszać się)</td></tr>
+        <tr><td><b lang="es">lavar</b> (myć coś)</td><td><b lang="es">lavarse</b> (myć się)</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">ir</b> (iść do) i <b lang="es">irse</b> (iść sobie, wychodzić): <b lang="es">me voy</b> znaczy „idę już”. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="quedar-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Quedo con mis amigos el viernes.</span> <sup title="spoza notatek">+</sup><span>W piątek spotykam się z przyjaciółmi.</span></li>
+        <li><span lang="es">Hoy me quedo en casa.</span> <sup title="spoza notatek">+</sup><span>Dziś zostaję w domu.</span></li>
+        <li><span lang="es">Esta camiseta me queda bien.</span><span>Ta koszulka dobrze na mnie leży.</span></li>
+        <li><span lang="es">Estos pantalones no me quedan bien.</span> <sup title="spoza notatek">+</sup><span>Te spodnie źle na mnie leżą.</span></li>
+        <li><span lang="es">No encuentro mis llaves.</span><span>Nie mogę znaleźć moich kluczy.</span></li>
+        <li><span lang="es">¿Cómo te encuentras hoy?</span> <sup title="spoza notatek">+</sup><span>Jak się dziś czujesz?</span></li>
+        <li><span lang="es">A veces me encuentro con mi profesor en el mercado.</span> <sup title="spoza notatek">+</sup><span>Czasem spotykam przypadkiem nauczyciela na targu.</span></li>
+        <li><span lang="es">Me preocupo por mis hijos.</span> <sup title="spoza notatek">+</sup><span>Martwię się o moje dzieci.</span></li>
+        <li><span lang="es">Me aburro en las clases de matemáticas.</span> <sup title="spoza notatek">+</sup><span>Nudzę się na lekcjach matematyki.</span></li>
+        <li><span lang="es">Es tarde, me voy.</span> <sup title="spoza notatek">+</sup><span>Jest późno, idę już.</span></li>
+      </ul>
+
+      <h3 id="quedar-zycie">Z życia: Umawiacie się</h3>
+      <ul class="scenka">
+        <li><strong>Pedro:</strong> <span lang="es">¿Quedamos esta tarde?</span><span>Spotkamy się dziś po południu?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Vale. ¿A qué hora quedamos?</span><span>Dobra. O której?</span></li>
+        <li><strong>Pedro:</strong> <span lang="es">A las seis, en la parada.</span><span>O szóstej, na przystanku.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Perfecto. Mi hermano se queda en casa.</span><span>Świetnie. Mój brat zostaje w domu.</span></li>
+      </ul>
+
+      <h3 id="quedar-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>quedo en casa</s> <strong>me quedo en casa</strong><span>„Zostać” to <b lang="es">quedarse</b>.</span></li>
+        <li><s>me quedo con Ana a las seis (umawiam się)</s> <strong>quedo con Ana a las seis</strong><span>„Umówić się” jest bez <b lang="es">me</b>.</span></li>
+        <li><s>los zapatos me queda bien</s> <strong>los zapatos me quedan bien</strong><span>Zapatos to liczba mnoga.</span></li>
+      </ul>
+
+      <h3 id="quedar-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">quedar con</b> umawiać się z</li>
+        <li><b lang="es">quedarse en</b> zostawać w</li>
+        <li><b lang="es">encontrar</b> znajdować</li>
+        <li><b lang="es">encontrarse</b> czuć się, znajdować się</li>
+        <li><b lang="es">preocuparse por</b> martwić się o</li>
+        <li><b lang="es">aburrirse</b> nudzić się</li>
+        <li><b lang="es">enfadarse con</b> złościć się na</li>
+        <li><b lang="es">enamorarse de</b> zakochiwać się w</li>
+        <li><b lang="es">moverse</b> poruszać się</li>
+        <li><b lang="es">mover</b> poruszać</li>
+      </ul>
+
+      <h3 id="quedar-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz: Zostaję w hotelu.</summary><p><b lang="es">Me quedo en el hotel.</b></p></details>
+      <details><summary>Uzupełnij: Las botas me ___ mal. (quedar)</summary><p><b lang="es">quedan</b></p></details>
+      <details><summary>Co znaczy <b lang="es">¿Cómo se encuentra usted?</b></summary><p>Jak się pan/pani czuje?</p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <h2 class="czesc">Czasy: teraz, jutro, dzisiaj</h2>
+
+    <!-- 20. Estar + gerundio: co się dzieje teraz -->
+    <section id="gerundio">
+      <h2>20. Estar + gerundio: co się dzieje teraz</h2>
+      <p class="skroty"><a href="#gerundio-przyklady">Przykłady</a> <a href="#gerundio-zycie">Z życia</a> <a href="#gerundio-bledy">Błędy</a> <a href="#gerundio-slownictwo">Słownictwo</a> <a href="#gerundio-pytania">Sprawdź się</a></p>
+      <p>Gdy czynność trwa w tej chwili, użyj <b lang="es">estar</b> i formy na -ando albo -iendo. Po polsku dodajemy wtedy słowo „właśnie”.</p>
+      <div class="tabela"><table>
+        <tr><th>Typ</th><th>Końcówka</th><th>Przykład</th></tr>
+        <tr><td>-ar</td><td><b lang="es">-ando</b></td><td>bailar &gt; <b lang="es">bailando</b></td></tr>
+        <tr><td>-er</td><td><b lang="es">-iendo</b></td><td>comer &gt; <b lang="es">comiendo</b></td></tr>
+        <tr><td>-ir</td><td><b lang="es">-iendo</b></td><td>escribir &gt; <b lang="es">escribiendo</b></td></tr>
+      </table></div>
+      <h3>Nieregularne</h3>
+      <div class="tabela"><table>
+        <tr><th>Zmiana</th><th>Przykłady</th></tr>
+        <tr><td>e &gt; i</td><td><b lang="es">decir &gt; diciendo, pedir &gt; pidiendo, servir &gt; sirviendo, venir &gt; viniendo, reír &gt; riendo, vestir &gt; vistiendo</b></td></tr>
+        <tr><td>o &gt; u</td><td><b lang="es">dormir &gt; durmiendo, morir &gt; muriendo, poder &gt; pudiendo</b></td></tr>
+        <tr><td>i &gt; y</td><td><b lang="es">leer &gt; leyendo, caer &gt; cayendo, traer &gt; trayendo, oír &gt; oyendo, huir &gt; huyendo, ir &gt; yendo</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Zaimek na początku albo na końcu: <b lang="es">me estoy duchando</b> = <b lang="es">estoy duchándome</b>.</li>
+        <li>Zwykle nie używamy z <b lang="es">tener, preferir, necesitar, querer</b>: mówimy <b lang="es">quiero</b>, a nie <b lang="es">estoy queriendo</b>.</li>
+        <li>Zwyczaj to zwykły czas teraźniejszy: <b lang="es">leo mucho</b> (dużo czytam), <b lang="es">estoy leyendo</b> (właśnie czytam).</li>
+      </ul>
+
+      <h3 id="gerundio-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Estoy leyendo un libro.</span> <sup title="spoza notatek">+</sup><span>Właśnie czytam książkę.</span></li>
+        <li><span lang="es">¿Qué estás haciendo?</span> <sup title="spoza notatek">+</sup><span>Co robisz?</span></li>
+        <li><span lang="es">Todo el mundo está charlando.</span><span>Wszyscy gawędzą.</span></li>
+        <li><span lang="es">La familia está limpiando.</span><span>Rodzina sprząta.</span></li>
+        <li><span lang="es">Nadie está comiendo galletas.</span><span>Nikt nie je ciastek.</span></li>
+        <li><span lang="es">Está lloviendo.</span><span>Pada deszcz.</span></li>
+        <li><span lang="es">El bebé está durmiendo.</span> <sup title="spoza notatek">+</sup><span>Niemowlę śpi.</span></li>
+        <li><span lang="es">Me estoy duchando.</span><span>Właśnie biorę prysznic.</span></li>
+        <li><span lang="es">Estamos esperando el autobús.</span> <sup title="spoza notatek">+</sup><span>Czekamy na autobus.</span></li>
+        <li><span lang="es">El abuelo se está riendo.</span><span>Dziadek się śmieje.</span></li>
+      </ul>
+
+      <h3 id="gerundio-zycie">Z życia: Telefon w złym momencie</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">Hola, ¿qué estás haciendo?</span><span>Cześć, co robisz?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Estoy cocinando. ¿Y tú?</span><span>Gotuję. A ty?</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Estoy volviendo a casa. Está lloviendo mucho.</span><span>Wracam do domu. Bardzo pada.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Ven a cenar, estoy haciendo sopa.</span><span>Przyjdź na kolację, robię zupę.</span></li>
+      </ul>
+
+      <h3 id="gerundio-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>soy comiendo</s> <strong>estoy comiendo</strong><span>Zawsze z <b lang="es">estar</b>.</span></li>
+        <li><s>estoy dormiendo</s> <strong>estoy durmiendo</strong><span><b lang="es">Dormir</b> ma zmianę o &gt; u.</span></li>
+        <li><s>mañana estoy trabajando (o planie)</s> <strong>mañana trabajo</strong><span>O przyszłości tak nie mówimy.</span></li>
+      </ul>
+
+      <h3 id="gerundio-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">ahora</b> teraz</li>
+        <li><b lang="es">ahora mismo</b> właśnie teraz</li>
+        <li><b lang="es">en este momento</b> w tym momencie</li>
+        <li><b lang="es">charlar</b> gawędzić</li>
+        <li><b lang="es">limpiar</b> sprzątać</li>
+        <li><b lang="es">cocinar</b> gotować</li>
+        <li><b lang="es">esperar</b> <sup title="spoza notatek">+</sup> czekać</li>
+        <li><b lang="es">descansar</b> odpoczywać</li>
+        <li><b lang="es">pasear</b> spacerować</li>
+        <li><b lang="es">planchar</b> prasować</li>
+      </ul>
+
+      <h3 id="gerundio-pytania">Sprawdź się</h3>
+      <details><summary>Gerundio od <b lang="es">leer</b></summary><p><b lang="es">leyendo</b></p></details>
+      <details><summary>Uzupełnij: Ahora ellos ___ en el jardín. (jugar)</summary><p><b lang="es">están jugando</b></p></details>
+      <details><summary>Powiedz drugim sposobem: <b lang="es">se está vistiendo</b></summary><p><b lang="es">está vistiéndose</b></p></details>
+      <details><summary>Powiedz: Właśnie jem.</summary><p><b lang="es">Estoy comiendo.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 21. Ir a + bezokolicznik: plany -->
+    <section id="ir-a">
+      <h2>21. Ir a + bezokolicznik: plany</h2>
+      <p class="skroty"><a href="#ir-a-przyklady">Przykłady</a> <a href="#ir-a-zycie">Z życia</a> <a href="#ir-a-bledy">Błędy</a> <a href="#ir-a-slownictwo">Słownictwo</a> <a href="#ir-a-pytania">Sprawdź się</a></p>
+      <p>Najprostszy sposób mówienia o przyszłości: odmienione <b lang="es">ir</b> + <b lang="es">a</b> + bezokolicznik.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>Przykład z comer</th></tr>
+        <tr><td>yo</td><td><b lang="es">voy a</b> comer</td></tr>
+        <tr><td>tú</td><td><b lang="es">vas a</b> comer</td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">va a</b> comer</td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">vamos a</b> comer</td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">vais a</b> comer</td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">van a</b> comer</td></tr>
+      </table></div>
+      <ul>
+        <li>Przeczenie: <b lang="es">no voy a salir</b>.</li>
+        <li>Zaimek na początku albo na końcu: <b lang="es">me voy a duchar</b> = <b lang="es">voy a ducharme</b>.</li>
+        <li>Podobnie przy <b lang="es">poder</b>: <b lang="es">¿Me puedes decir la verdad?</b> = <b lang="es">¿Puedes decirme la verdad?</b></li>
+        <li><b lang="es">Vamos a</b> + bezokolicznik to też zachęta: <b lang="es">¡Vamos a bailar!</b> (zatańczmy!). <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Kiedy</h3>
+      <div class="tabela"><table>
+        <tr><th>Określenie</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">mañana</b></td><td>jutro</td></tr>
+        <tr><td><b lang="es">esta tarde, esta noche</b></td><td>dziś po południu, dziś wieczorem</td></tr>
+        <tr><td><b lang="es">dentro de dos días</b></td><td>za dwa dni</td></tr>
+        <tr><td><b lang="es">la próxima semana, la semana que viene</b></td><td>w przyszłym tygodniu</td></tr>
+        <tr><td><b lang="es">el próximo mes, el mes que viene</b></td><td>w przyszłym miesiącu</td></tr>
+      </table></div>
+
+      <h3 id="ir-a-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Voy a cocinar.</span><span>Będę gotować.</span></li>
+        <li><span lang="es">¿Qué vas a hacer esta tarde?</span><span>Co będziesz robić dziś po południu?</span></li>
+        <li><span lang="es">Vamos a ver la serie.</span><span>Będziemy oglądać serial.</span></li>
+        <li><span lang="es">Mañana voy a levantarme tarde.</span> <sup title="spoza notatek">+</sup><span>Jutro wstanę późno.</span></li>
+        <li><span lang="es">Mi hermana va a estudiar en Madrid.</span> <sup title="spoza notatek">+</sup><span>Moja siostra będzie studiować w Madrycie.</span></li>
+        <li><span lang="es">No vamos a salir, está lloviendo.</span> <sup title="spoza notatek">+</sup><span>Nie wyjdziemy, pada.</span></li>
+        <li><span lang="es">¿Vais a venir a la fiesta?</span> <sup title="spoza notatek">+</sup><span>Przyjdziecie na imprezę?</span></li>
+        <li><span lang="es">La semana que viene vamos a ir de vacaciones.</span> <sup title="spoza notatek">+</sup><span>W przyszłym tygodniu jedziemy na wakacje.</span></li>
+        <li><span lang="es">Van a llegar dentro de dos días.</span> <sup title="spoza notatek">+</sup><span>Przyjadą za dwa dni.</span></li>
+        <li><span lang="es">¿Puedes decirme la verdad?</span><span>Możesz mi powiedzieć prawdę?</span></li>
+      </ul>
+
+      <h3 id="ir-a-zycie">Z życia: Plany na weekend</h3>
+      <ul class="scenka">
+        <li><strong>Pedro:</strong> <span lang="es">¿Qué vas a hacer este fin de semana?</span><span>Co będziesz robić w ten weekend?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Voy a visitar a mis abuelos. ¿Y vosotros?</span><span>Odwiedzę dziadków. A wy?</span></li>
+        <li><strong>Pedro:</strong> <span lang="es">Vamos a celebrar el cumpleaños de Ana.</span><span>Będziemy świętować urodziny Any.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">¡Qué bien! Os vais a divertir.</span><span>Super! Będziecie się dobrze bawić.</span></li>
+      </ul>
+
+      <h3 id="ir-a-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>voy comer</s> <strong>voy a comer</strong><span>Nie gub <b lang="es">a</b>.</span></li>
+        <li><s>voy a como</s> <strong>voy a comer</strong><span>Drugi czasownik zostaje w bezokoliczniku.</span></li>
+        <li><s>la próximo semana</s> <strong>la próxima semana</strong><span><b lang="es">Próximo</b> zgadza się z rzeczownikiem: <b lang="es">semana</b> jest żeńska.</span></li>
+      </ul>
+
+      <h3 id="ir-a-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">mañana</b> jutro</li>
+        <li><b lang="es">el fin de semana</b> weekend</li>
+        <li><b lang="es">la próxima semana</b> w przyszłym tygodniu</li>
+        <li><b lang="es">el mes que viene</b> w przyszłym miesiącu</li>
+        <li><b lang="es">la próxima vez</b> następnym razem</li>
+        <li><b lang="es">las vacaciones</b> wakacje</li>
+        <li><b lang="es">el viaje</b> <sup title="spoza notatek">+</sup> podróż</li>
+        <li><b lang="es">celebrar</b> świętować</li>
+        <li><b lang="es">visitar</b> <sup title="spoza notatek">+</sup> odwiedzać</li>
+        <li><b lang="es">la verdad</b> prawda</li>
+      </ul>
+
+      <h3 id="ir-a-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: Nosotros ___ bailar.</summary><p><b lang="es">vamos a</b></p></details>
+      <details><summary>Powiedz: Jutro będę pracować.</summary><p><b lang="es">Mañana voy a trabajar.</b></p></details>
+      <details><summary>Powiedz drugim sposobem: <b lang="es">nos vamos a duchar</b></summary><p><b lang="es">vamos a ducharnos</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 22. Pretérito perfecto: co się dziś wydarzyło -->
+    <section id="perfecto">
+      <h2>22. Pretérito perfecto: co się dziś wydarzyło</h2>
+      <p class="skroty"><a href="#perfecto-przyklady">Przykłady</a> <a href="#perfecto-zycie">Z życia</a> <a href="#perfecto-bledy">Błędy</a> <a href="#perfecto-slownictwo">Słownictwo</a> <a href="#perfecto-pytania">Sprawdź się</a></p>
+      <p>Ten czas opisuje przeszłość „otwartą”: okres jeszcze trwa (dziś, w tym tygodniu, w tym roku) albo skutek jest ważny teraz.</p>
+      <div class="tabela"><table>
+        <tr><th>Osoba</th><th>haber</th><th>+ imiesłów</th></tr>
+        <tr><td>yo</td><td><b lang="es">he</b></td><td>comido</td></tr>
+        <tr><td>tú</td><td><b lang="es">has</b></td><td>comido</td></tr>
+        <tr><td>él, ella, usted</td><td><b lang="es">ha</b></td><td>comido</td></tr>
+        <tr><td>nosotros/as</td><td><b lang="es">hemos</b></td><td>comido</td></tr>
+        <tr><td>vosotros/as</td><td><b lang="es">habéis</b></td><td>comido</td></tr>
+        <tr><td>ellos/as, ustedes</td><td><b lang="es">han</b></td><td>comido</td></tr>
+      </table></div>
+      <ul>
+        <li>Imiesłów: -ar &gt; <b lang="es">-ado</b> (<b lang="es">bailado</b>), -er i -ir &gt; <b lang="es">-ido</b> (<b lang="es">comido, vivido</b>).</li>
+        <li>Z akcentem: <b lang="es">leer &gt; leído</b>, <b lang="es">caer &gt; caído</b>.</li>
+        <li>Imiesłów się tu nie odmienia i nic nie stoi między nim a <b lang="es">haber</b>.</li>
+        <li>Zaimek zwrotny i <b lang="es">no</b> stoją przed <b lang="es">haber</b>: <b lang="es">no me he duchado</b>.</li>
+      </ul>
+      <h3>Nieregularne imiesłowy</h3>
+      <div class="tabela"><table>
+        <tr><th>Czasownik</th><th>Imiesłów</th></tr>
+        <tr><td><b lang="es">hacer</b> (robić)</td><td><b lang="es">hecho</b></td></tr>
+        <tr><td><b lang="es">decir</b> (powiedzieć)</td><td><b lang="es">dicho</b></td></tr>
+        <tr><td><b lang="es">ver</b> (widzieć)</td><td><b lang="es">visto</b></td></tr>
+        <tr><td><b lang="es">escribir</b> (pisać)</td><td><b lang="es">escrito</b></td></tr>
+        <tr><td><b lang="es">poner</b> (kłaść)</td><td><b lang="es">puesto</b></td></tr>
+        <tr><td><b lang="es">volver</b> (wracać)</td><td><b lang="es">vuelto</b></td></tr>
+        <tr><td><b lang="es">abrir</b> (otwierać)</td><td><b lang="es">abierto</b></td></tr>
+        <tr><td><b lang="es">romper</b> (łamać, psuć)</td><td><b lang="es">roto</b></td></tr>
+        <tr><td><b lang="es">morir</b> (umierać)</td><td><b lang="es">muerto</b></td></tr>
+        <tr><td><b lang="es">resolver</b> (rozwiązywać)</td><td><b lang="es">resuelto</b></td></tr>
+      </table></div>
+      <h3>Słowa, które zapraszają ten czas</h3>
+      <ul>
+        <li><b lang="es">hoy, esta mañana, esta semana, este año, este verano</b></li>
+        <li><b lang="es">ya</b> (już), <b lang="es">todavía no</b> (jeszcze nie), <b lang="es">alguna vez</b> (kiedykolwiek), <b lang="es">nunca</b> (nigdy), <b lang="es">siempre</b> (zawsze)</li>
+        <li><b lang="es">hace un rato</b> (przed chwilą), <b lang="es">hace unos segundos</b> (kilka sekund temu)</li>
+        <li>Przy zamkniętej przeszłości, np. <b lang="es">ayer</b> (wczoraj), w Hiszpanii używa się innego czasu: <b lang="es">ayer comí paella</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="perfecto-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Hoy he comido paella.</span> <sup title="spoza notatek">+</sup><span>Dziś jadłem paellę.</span></li>
+        <li><span lang="es">¿Has visto mis llaves?</span> <sup title="spoza notatek">+</sup><span>Widziałeś moje klucze?</span></li>
+        <li><span lang="es">Todavía no he desayunado.</span> <sup title="spoza notatek">+</sup><span>Jeszcze nie jadłem śniadania.</span></li>
+        <li><span lang="es">Nunca he comido caracoles.</span><span>Nigdy nie jadłem ślimaków.</span></li>
+        <li><span lang="es">¿Has estado alguna vez en España?</span> <sup title="spoza notatek">+</sup><span>Byłeś kiedykolwiek w Hiszpanii?</span></li>
+        <li><span lang="es">Esta semana hemos trabajado mucho.</span> <sup title="spoza notatek">+</sup><span>W tym tygodniu dużo pracowaliśmy.</span></li>
+        <li><span lang="es">El niño ha roto el vaso.</span> <sup title="spoza notatek">+</sup><span>Chłopiec stłukł szklankę.</span></li>
+        <li><span lang="es">Mis padres ya han vuelto.</span> <sup title="spoza notatek">+</sup><span>Moi rodzice już wrócili.</span></li>
+        <li><span lang="es">Nadie ha llamado.</span><span>Nikt nie dzwonił.</span></li>
+        <li><span lang="es">¿Qué has hecho hoy?</span> <sup title="spoza notatek">+</sup><span>Co dziś robiłeś?</span></li>
+        <li><span lang="es">Me he duchado hace un rato.</span> <sup title="spoza notatek">+</sup><span>Przed chwilą wziąłem prysznic.</span></li>
+      </ul>
+
+      <h3 id="perfecto-zycie">Z życia: Po pracy</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Qué tal el día?</span><span>Jak minął dzień?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Mal. He perdido el autobús y he llegado tarde.</span><span>Źle. Uciekł mi autobus i się spóźniłem.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¿Has comido algo?</span><span>Jadłeś coś?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, todavía no he comido nada.</span><span>Nie, jeszcze nic nie jadłem.</span></li>
+      </ul>
+
+      <h3 id="perfecto-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>he hacido</s> <strong>he hecho</strong><span><b lang="es">Hacer</b> ma nieregularny imiesłów.</span></li>
+        <li><s>Ana ha comida</s> <strong>Ana ha comido</strong><span>Po <b lang="es">haber</b> imiesłów się nie zmienia.</span></li>
+        <li><s>he me duchado</s> <strong>me he duchado</strong><span>Zaimek stoi przed <b lang="es">haber</b>.</span></li>
+        <li><s>he ya comido</s> <strong>ya he comido</strong><span>Między <b lang="es">haber</b> a imiesłowem nic nie stoi.</span></li>
+      </ul>
+
+      <h3 id="perfecto-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">hoy</b> dzisiaj</li>
+        <li><b lang="es">esta mañana</b> dziś rano</li>
+        <li><b lang="es">esta semana</b> w tym tygodniu</li>
+        <li><b lang="es">este año</b> w tym roku</li>
+        <li><b lang="es">ya</b> już</li>
+        <li><b lang="es">todavía no</b> jeszcze nie</li>
+        <li><b lang="es">alguna vez</b> kiedykolwiek</li>
+        <li><b lang="es">hace un rato</b> przed chwilą</li>
+        <li><b lang="es">romper</b> łamać, psuć</li>
+        <li><b lang="es">abrir</b> otwierać</li>
+        <li><b lang="es">resolver</b> rozwiązywać</li>
+        <li><b lang="es">morir</b> umierać</li>
+      </ul>
+
+      <h3 id="perfecto-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: ¿Vosotros ___ el museo? (ver)</summary><p><b lang="es">habéis visto</b></p></details>
+      <details><summary>Imiesłów od <b lang="es">poner</b></summary><p><b lang="es">puesto</b></p></details>
+      <details><summary>Powiedz: Jeszcze nie wróciłem.</summary><p><b lang="es">Todavía no he vuelto.</b></p></details>
+      <details><summary>Uzupełnij: Hoy Ana ___ tarde. (levantarse)</summary><p><b lang="es">se ha levantado</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <h2 class="czesc">Budowanie zdań na co dzień</h2>
+
+    <!-- 23. Gustar i podobne czasowniki -->
+    <section id="gustar">
+      <h2>23. Gustar i podobne czasowniki</h2>
+      <p class="skroty"><a href="#gustar-przyklady">Przykłady</a> <a href="#gustar-zycie">Z życia</a> <a href="#gustar-bledy">Błędy</a> <a href="#gustar-slownictwo">Słownictwo</a> <a href="#gustar-pytania">Sprawdź się</a></p>
+      <p>Po polsku „lubię kawę”, a po hiszpańsku „kawa mi się podoba”. Czasownik zgadza się z rzeczą, a nie z osobą.</p>
+      <div class="tabela"><table>
+        <tr><th>Komu</th><th>Zaimek</th><th>Forma</th></tr>
+        <tr><td><b lang="es">(a mí)</b></td><td><b lang="es">me</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+        <tr><td><b lang="es">(a ti)</b></td><td><b lang="es">te</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+        <tr><td><b lang="es">(a él, ella, usted)</b></td><td><b lang="es">le</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+        <tr><td><b lang="es">(a nosotros/as)</b></td><td><b lang="es">nos</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+        <tr><td><b lang="es">(a vosotros/as)</b></td><td><b lang="es">os</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+        <tr><td><b lang="es">(a ellos/as, ustedes)</b></td><td><b lang="es">les</b></td><td><b lang="es">gusta</b> / <b lang="es">gustan</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Gusta</b>: przed bezokolicznikiem i liczbą pojedynczą. <b lang="es">Me gusta cocinar.</b></li>
+        <li><b lang="es">Gustan</b>: przed liczbą mnogą. <b lang="es">Me gustan las vacaciones.</b></li>
+        <li>Przeczenie: <b lang="es">no me gusta</b>. W ogóle nie: <b lang="es">no me gusta nada</b>.</li>
+        <li>Mocniej: <b lang="es">me gusta mucho</b>, <b lang="es">me gusta muchísimo</b>.</li>
+        <li>Część <b lang="es">a mí, a ti</b> dodajemy dla podkreślenia albo jasności.</li>
+      </ul>
+      <h3>Tak samo działają</h3>
+      <div class="tabela"><table>
+        <tr><th>Czasownik</th><th>Formy</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">encantar</b></td><td>encanta, encantan</td><td>uwielbiać</td></tr>
+        <tr><td><b lang="es">fascinar</b></td><td>fascina, fascinan</td><td>fascynować</td></tr>
+        <tr><td><b lang="es">interesar</b></td><td>interesa, interesan</td><td>interesować</td></tr>
+        <tr><td><b lang="es">apetecer</b></td><td>apetece, apetecen</td><td>mieć ochotę</td></tr>
+        <tr><td><b lang="es">doler</b></td><td>duele, duelen</td><td>boleć</td></tr>
+        <tr><td><b lang="es">aburrir</b></td><td>aburre, aburren</td><td>nudzić</td></tr>
+        <tr><td><b lang="es">molestar</b></td><td>molesta, molestan</td><td>przeszkadzać</td></tr>
+        <tr><td><b lang="es">preocupar</b></td><td>preocupa, preocupan</td><td>martwić</td></tr>
+        <tr><td><b lang="es">parecer</b></td><td>parece, parecen</td><td>wydawać się</td></tr>
+        <tr><td><b lang="es">faltar</b></td><td>falta, faltan</td><td>brakować</td></tr>
+        <tr><td><b lang="es">pasar</b></td><td>pasa, pasan</td><td>dziać się</td></tr>
+        <tr><td><b lang="es">quedar</b></td><td>queda, quedan</td><td>leżeć (o ubraniu)</td></tr>
+      </table></div>
+      <h3>Ja też, ja nie</h3>
+      <ul>
+        <li><b lang="es">A mí también</b> (mnie też), <b lang="es">a mí tampoco</b> (mnie też nie), <b lang="es">a mí sí</b> (a mnie tak), <b lang="es">a mí no</b> (a mnie nie). <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="gustar-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">A mí me gusta la fruta.</span><span>Lubię owoce.</span></li>
+        <li><span lang="es">No me gustan nada los coches.</span><span>W ogóle nie lubię samochodów.</span></li>
+        <li><span lang="es">A mí me encantan los atardeceres.</span><span>Uwielbiam zachody słońca.</span></li>
+        <li><span lang="es">A nosotros nos duele la cabeza.</span><span>Boli nas głowa.</span></li>
+        <li><span lang="es">Me duelen los oídos.</span><span>Bolą mnie uszy.</span></li>
+        <li><span lang="es">¿Te apetece ir al cine?</span><span>Masz ochotę iść do kina?</span></li>
+        <li><span lang="es">A ella le molesta el ruido.</span><span>Jej przeszkadza hałas.</span></li>
+        <li><span lang="es">¿Qué te parece?</span><span>Co o tym sądzisz?</span></li>
+        <li><span lang="es">¿Qué te pasa?</span><span>Co ci jest?</span></li>
+        <li><span lang="es">A mis padres les gusta pasear.</span> <sup title="spoza notatek">+</sup><span>Moi rodzice lubią spacerować.</span></li>
+        <li><span lang="es">Me preocupan sus notas.</span><span>Martwią mnie jego oceny.</span></li>
+      </ul>
+
+      <h3 id="gustar-zycie">Z życia: Co robimy wieczorem?</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Te apetece ver una película?</span><span>Masz ochotę obejrzeć film?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Sí, me encantan las películas españolas.</span><span>Tak, uwielbiam hiszpańskie filmy.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">A mí también. ¿Qué te parece esta?</span><span>Ja też. Co sądzisz o tym?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, esa me aburre.</span><span>Nie, ten mnie nudzi.</span></li>
+      </ul>
+
+      <h3 id="gustar-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>yo gusto el café</s> <strong>me gusta el café</strong><span>Kawa „podoba się mnie”.</span></li>
+        <li><s>me gusta los perros</s> <strong>me gustan los perros</strong><span>Perros to liczba mnoga.</span></li>
+        <li><s>Ana le gusta bailar</s> <strong>a Ana le gusta bailar</strong><span>Przed osobą stoi <b lang="es">a</b>.</span></li>
+        <li><s>me encanta mucho</s> <strong>me encanta</strong><span><b lang="es">Encantar</b> jest już najmocniejsze.</span></li>
+      </ul>
+
+      <h3 id="gustar-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el atardecer</b> zachód słońca</li>
+        <li><b lang="es">el amanecer</b> wschód słońca</li>
+        <li><b lang="es">el ruido</b> hałas</li>
+        <li><b lang="es">montar en bici</b> jeździć na rowerze</li>
+        <li><b lang="es">la película</b> film</li>
+        <li><b lang="es">la cabeza</b> głowa</li>
+        <li><b lang="es">la muela</b> ząb trzonowy</li>
+        <li><b lang="es">la garganta</b> gardło</li>
+        <li><b lang="es">la espalda</b> <sup title="spoza notatek">+</sup> plecy</li>
+        <li><b lang="es">tomar unas copas</b> wypić drinki</li>
+        <li><b lang="es">hacer crucigramas</b> rozwiązywać krzyżówki</li>
+        <li><b lang="es">coleccionar sellos</b> zbierać znaczki</li>
+      </ul>
+
+      <h3 id="gustar-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: A Juan ___ los animales. (gustar)</summary><p><b lang="es">le gustan</b></p></details>
+      <details><summary>Powiedz: Boli mnie gardło.</summary><p><b lang="es">Me duele la garganta.</b></p></details>
+      <details><summary>Uzupełnij: ¿A vosotros ___ salir? (apetecer)</summary><p><b lang="es">os apetece</b></p></details>
+      <details><summary>Ktoś mówi <b lang="es">No me gusta el queso</b>. Ty też nie lubisz:</summary><p><b lang="es">A mí tampoco.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 24. Muy czy mucho? -->
+    <section id="muy-mucho">
+      <h2>24. Muy czy mucho?</h2>
+      <p class="skroty"><a href="#muy-mucho-przyklady">Przykłady</a> <a href="#muy-mucho-zycie">Z życia</a> <a href="#muy-mucho-bledy">Błędy</a> <a href="#muy-mucho-slownictwo">Słownictwo</a> <a href="#muy-mucho-pytania">Sprawdź się</a></p>
+      <p>Oba mogą znaczyć „bardzo”, ale mają różne miejsca w zdaniu.</p>
+      <div class="tabela"><table>
+        <tr><th>Słowo</th><th>Przed czym</th><th>Przykład</th></tr>
+        <tr><td><b lang="es">muy</b></td><td>przymiotnik, przysłówek</td><td><b lang="es">muy guapo, muy bien</b></td></tr>
+        <tr><td><b lang="es">mucho, mucha, muchos, muchas</b></td><td>rzeczownik</td><td><b lang="es">mucha gente</b></td></tr>
+        <tr><td><b lang="es">mucho</b> (nieodmienne)</td><td>po czasowniku</td><td><b lang="es">estudio mucho</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Poco</b> działa tak samo: <b lang="es">poca gente</b> (mało ludzi), <b lang="es">como poco</b> (mało jem).</li>
+        <li><b lang="es">Un poco</b> znaczy „trochę”, a <b lang="es">muy poco</b> „bardzo mało”.</li>
+        <li><b lang="es">Un montón de</b> to potoczne „mnóstwo”.</li>
+        <li>Końcówka <b lang="es">-ísimo</b>: <b lang="es">muchísimo</b>, <b lang="es">guapísimo</b>.</li>
+        <li>Po hiszpańsku nie mówi się <b lang="es">muy mucho</b>. Zamiast tego: <b lang="es">muchísimo</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="muy-mucho-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Hay mucha gente.</span><span>Jest dużo ludzi.</span></li>
+        <li><span lang="es">Estudio mucho.</span><span>Dużo się uczę.</span></li>
+        <li><span lang="es">Me gusta mucho escuchar la radio.</span><span>Bardzo lubię słuchać radia.</span></li>
+        <li><span lang="es">Tu hermano es muy inteligente.</span> <sup title="spoza notatek">+</sup><span>Twój brat jest bardzo inteligentny.</span></li>
+        <li><span lang="es">Hablas muy bien.</span> <sup title="spoza notatek">+</sup><span>Mówisz bardzo dobrze.</span></li>
+        <li><span lang="es">Tengo muchos amigos.</span> <sup title="spoza notatek">+</sup><span>Mam dużo przyjaciół.</span></li>
+        <li><span lang="es">Tengo poco tiempo.</span> <sup title="spoza notatek">+</sup><span>Mam mało czasu.</span></li>
+        <li><span lang="es">Estoy un poco cansado.</span> <sup title="spoza notatek">+</sup><span>Jestem trochę zmęczony.</span></li>
+        <li><span lang="es">Hoy hace mucho calor.</span> <sup title="spoza notatek">+</sup><span>Dziś jest bardzo gorąco.</span></li>
+        <li><span lang="es">Tengo un montón de trabajo.</span> <sup title="spoza notatek">+</sup><span>Mam mnóstwo pracy.</span></li>
+      </ul>
+
+      <h3 id="muy-mucho-zycie">Z życia: Nowe mieszkanie</h3>
+      <ul class="scenka">
+        <li><strong>Ana:</strong> <span lang="es">¿Te gusta tu piso nuevo?</span><span>Podoba ci się twoje nowe mieszkanie?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Sí, mucho. Es muy tranquilo.</span><span>Tak, bardzo. Jest bardzo spokojne.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">¿Hay muchas tiendas cerca?</span><span>Jest blisko dużo sklepów?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Pocas, pero hay un mercado muy bueno.</span><span>Mało, ale jest bardzo dobry targ.</span></li>
+      </ul>
+
+      <h3 id="muy-mucho-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>muy gente</s> <strong>mucha gente</strong><span>Przed rzeczownikiem <b lang="es">mucho</b>.</span></li>
+        <li><s>es mucho guapo</s> <strong>es muy guapo</strong><span>Przed przymiotnikiem <b lang="es">muy</b>.</span></li>
+        <li><s>trabajo muy</s> <strong>trabajo mucho</strong><span>Po czasowniku <b lang="es">mucho</b>.</span></li>
+        <li><s>tengo muy hambre</s> <strong>tengo mucha hambre</strong><span><b lang="es">Hambre</b> to rzeczownik rodzaju żeńskiego.</span></li>
+      </ul>
+
+      <h3 id="muy-mucho-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">muy</b> bardzo</li>
+        <li><b lang="es">mucho</b> dużo, bardzo</li>
+        <li><b lang="es">poco</b> mało</li>
+        <li><b lang="es">un poco</b> trochę</li>
+        <li><b lang="es">un montón de</b> mnóstwo</li>
+        <li><b lang="es">muchísimo</b> ogromnie dużo</li>
+        <li><b lang="es">amable</b> miły</li>
+        <li><b lang="es">inteligente</b> inteligentny</li>
+        <li><b lang="es">tarde</b> późno</li>
+        <li><b lang="es">hace mucho</b> dawno temu</li>
+      </ul>
+
+      <h3 id="muy-mucho-pytania">Sprawdź się</h3>
+      <details><summary>Muy czy mucho: La sopa está ___ caliente.</summary><p><b lang="es">muy</b></p></details>
+      <details><summary>Uzupełnij: Tengo ___ sed.</summary><p><b lang="es">mucha</b></p></details>
+      <details><summary>Uzupełnij: Mi padre trabaja ___.</summary><p><b lang="es">mucho</b></p></details>
+      <details><summary>Powiedz: mało ludzi</summary><p><b lang="es">poca gente</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 25. Przeczenia i „też” -->
+    <section id="przeczenia">
+      <h2>25. Przeczenia i „też”</h2>
+      <p class="skroty"><a href="#przeczenia-przyklady">Przykłady</a> <a href="#przeczenia-zycie">Z życia</a> <a href="#przeczenia-bledy">Błędy</a> <a href="#przeczenia-slownictwo">Słownictwo</a> <a href="#przeczenia-pytania">Sprawdź się</a></p>
+      <p>Zwykłe przeczenie to <b lang="es">no</b> przed czasownikiem. Jeśli słowo przeczące stoi po czasowniku, <b lang="es">no</b> musi zostać. Jeśli stoi przed, <b lang="es">no</b> znika.</p>
+      <div class="tabela"><table>
+        <tr><th>Po czasowniku, z no</th><th>Przed czasownikiem, bez no</th></tr>
+        <tr><td><b lang="es">No hago los deberes nunca.</b></td><td><b lang="es">Nunca hago los deberes.</b></td></tr>
+        <tr><td><b lang="es">No ha llamado nadie.</b></td><td><b lang="es">Nadie ha llamado.</b></td></tr>
+        <tr><td><b lang="es">No quiero ir tampoco.</b></td><td><b lang="es">Tampoco quiero ir.</b></td></tr>
+      </table></div>
+      <div class="tabela"><table>
+        <tr><th>Twierdząco</th><th>Przecząco</th></tr>
+        <tr><td><b lang="es">algo</b> (coś)</td><td><b lang="es">nada</b> (nic)</td></tr>
+        <tr><td><b lang="es">alguien</b> (ktoś)</td><td><b lang="es">nadie</b> (nikt)</td></tr>
+        <tr><td><b lang="es">siempre</b> (zawsze)</td><td><b lang="es">nunca</b> (nigdy)</td></tr>
+        <tr><td><b lang="es">también</b> (też)</td><td><b lang="es">tampoco</b> (też nie)</td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Todo el mundo</b> (wszyscy) ma czasownik w liczbie pojedynczej: <b lang="es">todo el mundo está aquí</b>.</li>
+        <li><b lang="es">Ya no</b> znaczy „już nie”: <b lang="es">ya no trabajo aquí</b>. <small class="spoza">spoza notatek</small></li>
+        <li><b lang="es">Ni... ni...</b> znaczy „ani... ani...”: <b lang="es">no como ni carne ni pescado</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="przeczenia-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">No quiero nada.</span><span>Nic nie chcę.</span></li>
+        <li><span lang="es">Nunca hago los deberes.</span><span>Nigdy nie odrabiam zadań domowych.</span></li>
+        <li><span lang="es">Nadie ha llamado.</span><span>Nikt nie dzwonił.</span></li>
+        <li><span lang="es">No hay nadie en casa.</span> <sup title="spoza notatek">+</sup><span>W domu nikogo nie ma.</span></li>
+        <li><span lang="es">¿Quieres algo?</span> <sup title="spoza notatek">+</sup><span>Chcesz coś?</span></li>
+        <li><span lang="es">¿Hay alguien en el baño?</span> <sup title="spoza notatek">+</sup><span>Czy ktoś jest w łazience?</span></li>
+        <li><span lang="es">Yo también quiero ir al cine.</span><span>Ja też chcę iść do kina.</span></li>
+        <li><span lang="es">Yo tampoco quiero ir al cine.</span><span>Ja też nie chcę iść do kina.</span></li>
+        <li><span lang="es">Aquí no se puede aparcar.</span> <sup title="spoza notatek">+</sup><span>Tu nie można parkować.</span></li>
+        <li><span lang="es">Ya no tengo hambre.</span> <sup title="spoza notatek">+</sup><span>Już nie jestem głodny.</span></li>
+      </ul>
+
+      <h3 id="przeczenia-zycie">Z życia: Zamawiasz i kończysz zamówienie</h3>
+      <ul class="scenka">
+        <li><strong>Camarera:</strong> <span lang="es">¿Algo más?</span><span>Coś jeszcze?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, nada más, gracias.</span><span>Nie, nic więcej, dziękuję.</span></li>
+        <li><strong>Camarera:</strong> <span lang="es">¿Tampoco quieren café?</span><span>Kawy też państwo nie chcą?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No, nunca tomo café por la noche.</span><span>Nie, nigdy nie piję kawy wieczorem.</span></li>
+      </ul>
+
+      <h3 id="przeczenia-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>nunca no como carne</s> <strong>nunca como carne</strong><span><b lang="es">Nunca</b> na początku wyklucza <b lang="es">no</b>.</span></li>
+        <li><s>quiero nada</s> <strong>no quiero nada</strong><span><b lang="es">Nada</b> po czasowniku wymaga <b lang="es">no</b>.</span></li>
+        <li><s>yo también no quiero</s> <strong>yo tampoco quiero</strong><span>„Też nie” to <b lang="es">tampoco</b>.</span></li>
+      </ul>
+
+      <h3 id="przeczenia-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">algo</b> coś</li>
+        <li><b lang="es">nada</b> nic</li>
+        <li><b lang="es">alguien</b> ktoś</li>
+        <li><b lang="es">nadie</b> nikt</li>
+        <li><b lang="es">siempre</b> zawsze</li>
+        <li><b lang="es">nunca</b> nigdy</li>
+        <li><b lang="es">también</b> też</li>
+        <li><b lang="es">tampoco</b> też nie</li>
+        <li><b lang="es">todo el mundo</b> wszyscy</li>
+        <li><b lang="es">nada más</b> nic więcej</li>
+        <li><b lang="es">no se puede</b> nie można</li>
+      </ul>
+
+      <h3 id="przeczenia-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz dwoma sposobami: Nikt nie je.</summary><p><b lang="es">Nadie come. / No come nadie.</b></p></details>
+      <details><summary>Uzupełnij: No veo ___. (nic)</summary><p><b lang="es">nada</b></p></details>
+      <details><summary>Ktoś mówi <b lang="es">No quiero bailar</b>. Ty też nie:</summary><p><b lang="es">Yo tampoco.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 26. Algún i ningún: jakiś i żaden -->
+    <section id="algun-ningun">
+      <h2>26. Algún i ningún: jakiś i żaden</h2>
+      <p class="skroty"><a href="#algun-ningun-przyklady">Przykłady</a> <a href="#algun-ningun-zycie">Z życia</a> <a href="#algun-ningun-bledy">Błędy</a> <a href="#algun-ningun-slownictwo">Słownictwo</a> <a href="#algun-ningun-pytania">Sprawdź się</a></p>
+      <p>Te słowa dopasowują się do rzeczownika. Przed rzeczownikiem męskim w liczbie pojedynczej skracają się i dostają akcent.</p>
+      <div class="tabela"><table>
+        <tr><th></th><th>męski</th><th>żeński</th></tr>
+        <tr><td>jakiś</td><td><b lang="es">algún</b> libro</td><td><b lang="es">alguna</b> casa</td></tr>
+        <tr><td>niektóre</td><td><b lang="es">algunos</b> libros</td><td><b lang="es">algunas</b> casas</td></tr>
+        <tr><td>żaden</td><td><b lang="es">ningún</b> libro</td><td><b lang="es">ninguna</b> casa</td></tr>
+        <tr><td>samodzielnie</td><td><b lang="es">alguno, ninguno</b></td><td><b lang="es">alguna, ninguna</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Ninguno</b> używamy prawie zawsze w liczbie pojedynczej.</li>
+        <li>Po czasowniku wymaga <b lang="es">no</b>: <b lang="es">no tengo ningún problema</b>.</li>
+        <li>O osobach ogólnie: <b lang="es">alguien, nadie</b>. O kimś z grupy: <b lang="es">alguno, ninguno de ellos</b>.</li>
+        <li>Podobnie skracają się <b lang="es">uno, bueno, malo, primero</b>: <b lang="es">un buen día</b>, <b lang="es">hace mal tiempo</b>, <b lang="es">el primer día</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="algun-ningun-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Quieres algún libro?</span><span>Chcesz jakąś książkę?</span></li>
+        <li><span lang="es">No, no quiero ningún libro.</span><span>Nie, nie chcę żadnej książki.</span></li>
+        <li><span lang="es">¿Quieres alguno?</span><span>Chcesz jakiś?</span></li>
+        <li><span lang="es">No, no quiero ninguno.</span><span>Nie, nie chcę żadnego.</span></li>
+        <li><span lang="es">¿Tienes alguna pregunta?</span> <sup title="spoza notatek">+</sup><span>Masz jakieś pytanie?</span></li>
+        <li><span lang="es">No tengo ninguna idea.</span> <sup title="spoza notatek">+</sup><span>Nie mam żadnego pomysłu.</span></li>
+        <li><span lang="es">Algunos días trabajo en casa.</span> <sup title="spoza notatek">+</sup><span>W niektóre dni pracuję w domu.</span></li>
+        <li><span lang="es">No hay ningún problema.</span> <sup title="spoza notatek">+</sup><span>Nie ma żadnego problemu.</span></li>
+        <li><span lang="es">Ninguna de mis amigas fuma.</span> <sup title="spoza notatek">+</sup><span>Żadna z moich przyjaciółek nie pali.</span></li>
+        <li><span lang="es">He visto algún anuncio en la calle.</span> <sup title="spoza notatek">+</sup><span>Widziałem na ulicy jakieś ogłoszenie.</span></li>
+      </ul>
+
+      <h3 id="algun-ningun-zycie">Z życia: W sklepie z ubraniami</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">¿Tiene alguna camisa blanca?</span><span>Ma pani jakąś białą koszulę?</span></li>
+        <li><strong>Dependienta:</strong> <span lang="es">Sí, tengo algunas aquí.</span><span>Tak, mam tu kilka.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">No me gusta ninguna, lo siento.</span><span>Żadna mi się nie podoba, przykro mi.</span></li>
+        <li><strong>Dependienta:</strong> <span lang="es">No hay ningún problema.</span><span>Nie ma problemu.</span></li>
+      </ul>
+
+      <h3 id="algun-ningun-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>alguno libro</s> <strong>algún libro</strong><span>Przed męskim rzeczownikiem forma się skraca.</span></li>
+        <li><s>no tengo ningunos amigos</s> <strong>no tengo ningún amigo</strong><span>„Żaden” stoi w liczbie pojedynczej.</span></li>
+        <li><s>tengo ningún coche</s> <strong>no tengo ningún coche</strong><span>Po czasowniku potrzebne jest też <b lang="es">no</b>.</span></li>
+      </ul>
+
+      <h3 id="algun-ningun-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">algún</b> jakiś</li>
+        <li><b lang="es">alguna</b> jakaś</li>
+        <li><b lang="es">algunos</b> niektórzy, niektóre</li>
+        <li><b lang="es">ningún</b> żaden</li>
+        <li><b lang="es">ninguna</b> żadna</li>
+        <li><b lang="es">el anuncio</b> ogłoszenie, reklama</li>
+        <li><b lang="es">la pregunta</b> <sup title="spoza notatek">+</sup> pytanie</li>
+        <li><b lang="es">la respuesta</b> <sup title="spoza notatek">+</sup> odpowiedź</li>
+        <li><b lang="es">la tienda de ropa</b> sklep z ubraniami</li>
+        <li><b lang="es">el dependiente</b> sprzedawca</li>
+      </ul>
+
+      <h3 id="algun-ningun-pytania">Sprawdź się</h3>
+      <details><summary>Uzupełnij: No hay ___ silla.</summary><p><b lang="es">ninguna</b></p></details>
+      <details><summary>Uzupełnij: ¿Hay ___ hotel por aquí?</summary><p><b lang="es">algún</b></p></details>
+      <details><summary>Powiedz: Nie mam żadnej. (koszuli)</summary><p><b lang="es">No tengo ninguna.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 27. Pytania -->
+    <section id="pytania">
+      <h2>27. Pytania</h2>
+      <p class="skroty"><a href="#pytania-przyklady">Przykłady</a> <a href="#pytania-zycie">Z życia</a> <a href="#pytania-bledy">Błędy</a> <a href="#pytania-slownictwo">Słownictwo</a> <a href="#pytania-pytania">Sprawdź się</a></p>
+      <p>Na początku i na końcu stawiamy znaki: <b lang="es">¿...?</b> Słowa pytające zawsze mają akcent graficzny.</p>
+      <div class="tabela"><table>
+        <tr><th>Słowo</th><th>Znaczenie</th><th>Przykład</th></tr>
+        <tr><td><b lang="es">¿qué?</b></td><td>co? jaki?</td><td><b lang="es">¿Qué haces?</b></td></tr>
+        <tr><td><b lang="es">¿quién? ¿quiénes?</b></td><td>kto?</td><td><b lang="es">¿Quién es?</b></td></tr>
+        <tr><td><b lang="es">¿a quién?</b></td><td>kogo? komu?</td><td><b lang="es">¿A quién buscas?</b></td></tr>
+        <tr><td><b lang="es">¿de quién?</b></td><td>czyj?</td><td><b lang="es">¿De quién es?</b></td></tr>
+        <tr><td><b lang="es">¿cómo?</b></td><td>jak? jaki?</td><td><b lang="es">¿Cómo estás?</b></td></tr>
+        <tr><td><b lang="es">¿dónde?</b></td><td>gdzie?</td><td><b lang="es">¿Dónde vives?</b></td></tr>
+        <tr><td><b lang="es">¿adónde?</b></td><td>dokąd?</td><td><b lang="es">¿Adónde vas?</b></td></tr>
+        <tr><td><b lang="es">¿de dónde?</b></td><td>skąd?</td><td><b lang="es">¿De dónde eres?</b></td></tr>
+        <tr><td><b lang="es">¿cuándo?</b></td><td>kiedy?</td><td><b lang="es">¿Cuándo vienes?</b></td></tr>
+        <tr><td><b lang="es">¿cuánto/a/os/as?</b></td><td>ile?</td><td><b lang="es">¿Cuántos años tienes?</b></td></tr>
+        <tr><td><b lang="es">¿por qué?</b></td><td>dlaczego?</td><td><b lang="es">¿Por qué lloras?</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Pytanie tak/nie powstaje samą intonacją: <b lang="es">Hablas inglés</b> &gt; <b lang="es">¿Hablas inglés?</b> Polskiego „czy” nie tłumaczymy.</li>
+        <li>Przyimek stoi na początku: <b lang="es">¿Con quién vives?</b> <small class="spoza">spoza notatek</small></li>
+        <li><b lang="es">¿Por qué?</b> (dlaczego?) to dwa słowa z akcentem, <b lang="es">porque</b> (ponieważ) to jedno słowo.</li>
+        <li><b lang="es">¿Cuál? ¿Cuáles?</b> znaczy „który?” z możliwych: <b lang="es">¿Cuál prefieres?</b> <small class="spoza">spoza notatek</small></li>
+      </ul>
+      <h3>Grzeczne prośby</h3>
+      <div class="tabela"><table>
+        <tr><th>Zwrot</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">me gustaría, quisiera</b></td><td>chciałbym, chciałabym</td></tr>
+        <tr><td><b lang="es">¿puedo...?</b></td><td>czy mogę?</td></tr>
+        <tr><td><b lang="es">¿se puede...?</b></td><td>czy można?</td></tr>
+        <tr><td><b lang="es">¿me pones...?</b></td><td>podasz mi? (w barze)</td></tr>
+      </table></div>
+
+      <h3 id="pytania-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Dónde está el aseo?</span><span>Gdzie jest toaleta?</span></li>
+        <li><span lang="es">¿Cuánto cuesta?</span><span>Ile kosztuje?</span></li>
+        <li><span lang="es">¿A qué hora es el desayuno?</span><span>O której jest śniadanie?</span></li>
+        <li><span lang="es">¿Puedo pagar con tarjeta?</span><span>Czy mogę zapłacić kartą?</span></li>
+        <li><span lang="es">¿Puedes hablar más despacio?</span><span>Możesz mówić wolniej?</span></li>
+        <li><span lang="es">¿A quién buscas?</span> <sup title="spoza notatek">+</sup><span>Kogo szukasz?</span></li>
+        <li><span lang="es">¿Con quién vives?</span> <sup title="spoza notatek">+</sup><span>Z kim mieszkasz?</span></li>
+        <li><span lang="es">¿Por qué no comes? Porque no tengo hambre.</span> <sup title="spoza notatek">+</sup><span>Dlaczego nie jesz? Bo nie jestem głodny.</span></li>
+        <li><span lang="es">Me gustaría reservar una habitación.</span> <sup title="spoza notatek">+</sup><span>Chciałbym zarezerwować pokój.</span></li>
+        <li><span lang="es">¿Cuál es tu número de teléfono?</span> <sup title="spoza notatek">+</sup><span>Jaki jest twój numer telefonu?</span></li>
+      </ul>
+
+      <h3 id="pytania-zycie">Z życia: Na dworcu</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">Quiero dos billetes de ida y vuelta a Toledo.</span><span>Poproszę dwa bilety w obie strony do Toledo.</span></li>
+        <li><strong>Empleado:</strong> <span lang="es">¿Para cuándo?</span><span>Na kiedy?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Para mañana. ¿Cuánto cuestan?</span><span>Na jutro. Ile kosztują?</span></li>
+        <li><strong>Empleado:</strong> <span lang="es">Veinte euros. ¿En efectivo o con tarjeta?</span><span>Dwadzieścia euro. Gotówką czy kartą?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Con tarjeta. ¿De qué andén sale el tren?</span><span>Kartą. Z którego peronu odjeżdża pociąg?</span></li>
+      </ul>
+
+      <h3 id="pytania-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>que haces?</s> <strong>¿Qué haces?</strong><span>Akcent i odwrócony znak na początku.</span></li>
+        <li><s>¿porque no vienes?</s> <strong>¿por qué no vienes?</strong><span>W pytaniu piszemy osobno i z akcentem.</span></li>
+        <li><s>¿quién vives con?</s> <strong>¿con quién vives?</strong><span>Przyimek stoi na początku.</span></li>
+      </ul>
+
+      <h3 id="pytania-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el billete</b> bilet, banknot</li>
+        <li><b lang="es">de ida y vuelta</b> w dwie strony</li>
+        <li><b lang="es">el andén</b> peron</li>
+        <li><b lang="es">la vía</b> tor</li>
+        <li><b lang="es">la cuenta</b> rachunek</li>
+        <li><b lang="es">en efectivo</b> gotówką</li>
+        <li><b lang="es">la tarjeta</b> <sup title="spoza notatek">+</sup> karta</li>
+        <li><b lang="es">más despacio</b> wolniej</li>
+        <li><b lang="es">más alto</b> głośniej</li>
+        <li><b lang="es">la reserva</b> <sup title="spoza notatek">+</sup> rezerwacja</li>
+        <li><b lang="es">el aseo</b> toaleta</li>
+        <li><b lang="es">porque</b> ponieważ</li>
+      </ul>
+
+      <h3 id="pytania-pytania">Sprawdź się</h3>
+      <details><summary>Zapytaj o powód: Dlaczego jesteś smutna?</summary><p><b lang="es">¿Por qué estás triste?</b></p></details>
+      <details><summary>Uzupełnij: ¿___ personas hay? (ile)</summary><p><b lang="es">Cuántas</b></p></details>
+      <details><summary>Zapytaj: Dokąd idziesz?</summary><p><b lang="es">¿Adónde vas?</b></p></details>
+      <details><summary>Poproś grzecznie o stolik.</summary><p><b lang="es">Me gustaría una mesa, por favor.</b> albo <b lang="es">Quisiera una mesa, por favor.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 28. Jak często? -->
+    <section id="czestotliwosc">
+      <h2>28. Jak często?</h2>
+      <p class="skroty"><a href="#czestotliwosc-przyklady">Przykłady</a> <a href="#czestotliwosc-zycie">Z życia</a> <a href="#czestotliwosc-bledy">Błędy</a> <a href="#czestotliwosc-slownictwo">Słownictwo</a> <a href="#czestotliwosc-pytania">Sprawdź się</a></p>
+      <p>Pytamy <b lang="es">¿Con qué frecuencia?</b> albo <b lang="es">¿Cada cuánto tiempo?</b> Odpowiedzi tworzą skalę od „zawsze” do „nigdy”.</p>
+      <div class="tabela"><table>
+        <tr><th>Wyrażenie</th><th>Znaczenie</th></tr>
+        <tr><td><b lang="es">siempre</b></td><td>zawsze</td></tr>
+        <tr><td><b lang="es">casi siempre</b></td><td>prawie zawsze</td></tr>
+        <tr><td><b lang="es">a menudo, muchas veces</b></td><td>często</td></tr>
+        <tr><td><b lang="es">a veces</b></td><td>czasami</td></tr>
+        <tr><td><b lang="es">pocas veces</b></td><td>rzadko</td></tr>
+        <tr><td><b lang="es">casi nunca</b></td><td>prawie nigdy</td></tr>
+        <tr><td><b lang="es">nunca</b></td><td>nigdy</td></tr>
+      </table></div>
+      <h3>Regularnie</h3>
+      <div class="tabela"><table>
+        <tr><th>Wzór</th><th>Przykład</th></tr>
+        <tr><td><b lang="es">cada</b> + l. poj.</td><td><b lang="es">cada día, cada lunes, cada semana</b></td></tr>
+        <tr><td><b lang="es">todos los, todas las</b></td><td><b lang="es">todos los días</b></td></tr>
+        <tr><td>liczba + <b lang="es">veces a/al</b></td><td><b lang="es">dos veces a la semana, diez veces al mes</b></td></tr>
+        <tr><td><b lang="es">los</b> + dzień</td><td><b lang="es">los lunes</b> (w poniedziałki)</td></tr>
+        <tr><td><b lang="es">de... a...</b></td><td><b lang="es">de lunes a viernes</b></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Una vez</b> to „raz”, a <b lang="es">dos veces</b> to „dwa razy”.</li>
+        <li><b lang="es">A diario</b> znaczy „codziennie”.</li>
+      </ul>
+
+      <h3 id="czestotliwosc-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">Siempre desayuno en casa.</span> <sup title="spoza notatek">+</sup><span>Zawsze jem śniadanie w domu.</span></li>
+        <li><span lang="es">A veces como en un restaurante.</span> <sup title="spoza notatek">+</sup><span>Czasami jem w restauracji.</span></li>
+        <li><span lang="es">Casi nunca veo la tele.</span> <sup title="spoza notatek">+</sup><span>Prawie nigdy nie oglądam telewizji.</span></li>
+        <li><span lang="es">Voy al gimnasio tres veces a la semana.</span> <sup title="spoza notatek">+</sup><span>Chodzę na siłownię trzy razy w tygodniu.</span></li>
+        <li><span lang="es">Trabajo de lunes a viernes.</span> <sup title="spoza notatek">+</sup><span>Pracuję od poniedziałku do piątku.</span></li>
+        <li><span lang="es">Los fines de semana no cocino.</span><span>W weekendy nie gotuję.</span></li>
+        <li><span lang="es">Saco al perro todos los días.</span> <sup title="spoza notatek">+</sup><span>Codziennie wyprowadzam psa.</span></li>
+        <li><span lang="es">Cada lunes tengo clase de español.</span> <sup title="spoza notatek">+</sup><span>W każdy poniedziałek mam lekcję hiszpańskiego.</span></li>
+        <li><span lang="es">¿Con qué frecuencia haces deporte?</span> <sup title="spoza notatek">+</sup><span>Jak często uprawiasz sport?</span></li>
+        <li><span lang="es">Limpio el baño una vez a la semana.</span> <sup title="spoza notatek">+</sup><span>Sprzątam łazienkę raz w tygodniu.</span></li>
+      </ul>
+
+      <h3 id="czestotliwosc-zycie">Z życia: U lekarza</h3>
+      <ul class="scenka">
+        <li><strong>Médica:</strong> <span lang="es">¿Hace deporte?</span><span>Uprawia pan sport?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Sí, dos veces a la semana.</span><span>Tak, dwa razy w tygodniu.</span></li>
+        <li><strong>Médica:</strong> <span lang="es">¿Y duerme bien?</span><span>A dobrze pan śpi?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Casi siempre, pero a veces me acuesto tarde.</span><span>Prawie zawsze, ale czasem kładę się późno.</span></li>
+      </ul>
+
+      <h3 id="czestotliwosc-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>cada días</s> <strong>cada día</strong><span>Po <b lang="es">cada</b> liczba pojedyncza.</span></li>
+        <li><s>todos días</s> <strong>todos los días</strong><span>Potrzebne jest <b lang="es">los</b>.</span></li>
+        <li><s>dos veces en semana</s> <strong>dos veces a la semana</strong><span>„W tygodniu” to tutaj <b lang="es">a la semana</b>.</span></li>
+      </ul>
+
+      <h3 id="czestotliwosc-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">siempre</b> zawsze</li>
+        <li><b lang="es">a menudo</b> często</li>
+        <li><b lang="es">a veces</b> czasami</li>
+        <li><b lang="es">una vez</b> raz</li>
+        <li><b lang="es">a diario</b> codziennie</li>
+        <li><b lang="es">la rutina diaria</b> rutyna dnia</li>
+        <li><b lang="es">hacer deporte</b> uprawiać sport</li>
+        <li><b lang="es">sacar al perro</b> wyprowadzać psa</li>
+        <li><b lang="es">fregar los platos</b> myć naczynia</li>
+        <li><b lang="es">hacer la compra</b> robić zakupy</li>
+        <li><b lang="es">hacer la cama</b> ścielić łóżko</li>
+        <li><b lang="es">sacar la basura</b> wynosić śmieci</li>
+      </ul>
+
+      <h3 id="czestotliwosc-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz: dziesięć razy w miesiącu</summary><p><b lang="es">diez veces al mes</b></p></details>
+      <details><summary>Ułóż od najczęstszego: nunca, a veces, siempre</summary><p><b lang="es">siempre, a veces, nunca</b></p></details>
+      <details><summary>Uzupełnij: ___ los domingos como con mis abuelos.</summary><p><b lang="es">Todos</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 29. Liczby, godziny i daty -->
+    <section id="godziny">
+      <h2>29. Liczby, godziny i daty</h2>
+      <p class="skroty"><a href="#godziny-przyklady">Przykłady</a> <a href="#godziny-zycie">Z życia</a> <a href="#godziny-bledy">Błędy</a> <a href="#godziny-slownictwo">Słownictwo</a> <a href="#godziny-pytania">Sprawdź się</a></p>
+      <p>O godzinę pytamy <b lang="es">¿Qué hora es?</b>, a o porę wydarzenia <b lang="es">¿A qué hora?</b></p>
+      <div class="tabela"><table>
+        <tr><th>Liczby</th><th>Uwagi</th></tr>
+        <tr><td>0-15</td><td><b lang="es">cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince</b></td></tr>
+        <tr><td>16-19</td><td><b lang="es">dieciséis, diecisiete, dieciocho, diecinueve</b></td></tr>
+        <tr><td>20-29</td><td>jedno słowo: <b lang="es">veinte, veintiuno, veintidós... veintinueve</b></td></tr>
+        <tr><td>30-90</td><td><b lang="es">treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa</b></td></tr>
+        <tr><td>między 31 a 99</td><td>z <b lang="es">y</b>, osobno: <b lang="es">treinta y uno, cuarenta y cinco</b></td></tr>
+        <tr><td>100</td><td><b lang="es">cien</b></td></tr>
+      </table></div>
+      <h3>Która godzina</h3>
+      <div class="tabela"><table>
+        <tr><th>Zegar</th><th>Po hiszpańsku</th></tr>
+        <tr><td>1.00</td><td><b lang="es">es la una</b></td></tr>
+        <tr><td>8.00</td><td><b lang="es">son las ocho en punto</b></td></tr>
+        <tr><td>8.15</td><td><b lang="es">son las ocho y cuarto</b></td></tr>
+        <tr><td>8.30</td><td><b lang="es">son las ocho y media</b></td></tr>
+        <tr><td>5.20</td><td><b lang="es">son las cinco y veinte</b></td></tr>
+        <tr><td>12.45</td><td><b lang="es">es la una menos cuarto</b></td></tr>
+        <tr><td>19.55</td><td><b lang="es">son las ocho menos cinco</b></td></tr>
+      </table></div>
+      <ul>
+        <li>Do pół godziny dodajemy minuty (<b lang="es">y</b>), potem odejmujemy od następnej (<b lang="es">menos</b>).</li>
+        <li>Z godziną: <b lang="es">a las ocho de la mañana</b>. Bez godziny: <b lang="es">por la mañana</b>.</li>
+        <li>Od do: <b lang="es">de 8 a 15</b> albo <b lang="es">desde las 8 hasta las 15</b>.</li>
+      </ul>
+      <h3>Dni i daty</h3>
+      <ul>
+        <li><b lang="es">El lunes</b> to ten jeden poniedziałek, <b lang="es">los lunes</b> to każdy poniedziałek. Nie mówimy <b lang="es">en el lunes</b>.</li>
+        <li>Data: <b lang="es">el</b> + liczba + <b lang="es">de</b> + miesiąc. <b lang="es">El 5 de mayo.</b></li>
+        <li>Dni i miesiące piszemy małą literą. Pierwszy dzień miesiąca to <b lang="es">el uno</b> albo <b lang="es">el primero</b>. <small class="spoza">spoza notatek</small></li>
+        <li>Miesiące: <b lang="es">enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre</b>. <small class="spoza">spoza notatek</small></li>
+      </ul>
+
+      <h3 id="godziny-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Qué hora es?</span><span>Która jest godzina?</span></li>
+        <li><span lang="es">Son las tres y media.</span><span>Jest wpół do czwartej.</span></li>
+        <li><span lang="es">Desayuno a las ocho.</span> <sup title="spoza notatek">+</sup><span>Jem śniadanie o ósmej.</span></li>
+        <li><span lang="es">Trabajo desde las 8 hasta las 15.</span><span>Pracuję od 8 do 15.</span></li>
+        <li><span lang="es">El lunes tengo examen.</span><span>W poniedziałek mam sprawdzian.</span></li>
+        <li><span lang="es">Los lunes tengo trabajo.</span><span>W poniedziałki mam pracę.</span></li>
+        <li><span lang="es">Por la tarde voy al parque.</span> <sup title="spoza notatek">+</sup><span>Po południu idę do parku.</span></li>
+        <li><span lang="es">El tren sale a las siete menos diez.</span> <sup title="spoza notatek">+</sup><span>Pociąg odjeżdża za dziesięć siódma.</span></li>
+        <li><span lang="es">¿Cuándo es tu cumpleaños?</span><span>Kiedy masz urodziny?</span></li>
+        <li><span lang="es">Mi cumpleaños es el 5 de mayo.</span> <sup title="spoza notatek">+</sup><span>Mam urodziny 5 maja.</span></li>
+      </ul>
+
+      <h3 id="godziny-zycie">Z życia: Umawiasz wizytę</h3>
+      <ul class="scenka">
+        <li><strong>Recepcionista:</strong> <span lang="es">¿Le viene bien el jueves?</span><span>Pasuje panu czwartek?</span></li>
+        <li><strong>Tú:</strong> <span lang="es">¿A qué hora?</span><span>O której?</span></li>
+        <li><strong>Recepcionista:</strong> <span lang="es">A las diez y cuarto de la mañana.</span><span>Kwadrans po dziesiątej rano.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Trabajo por la mañana. ¿Puede ser por la tarde?</span><span>Rano pracuję. Może być po południu?</span></li>
+        <li><strong>Recepcionista:</strong> <span lang="es">Sí, a las cinco en punto.</span><span>Tak, punktualnie o piątej.</span></li>
+      </ul>
+
+      <h3 id="godziny-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>son la una</s> <strong>es la una</strong><span>Przy pierwszej liczba pojedyncza.</span></li>
+        <li><s>son las ocho y media (o 7.30)</s> <strong>son las siete y media</strong><span>Hiszpan mówi „siódma i pół”, a nie „wpół do ósmej”.</span></li>
+        <li><s>en el lunes</s> <strong>el lunes</strong><span>Dzień tygodnia bez <b lang="es">en</b>.</span></li>
+        <li><s>a las ocho por la mañana</s> <strong>a las ocho de la mañana</strong><span>Po godzinie stoi <b lang="es">de la</b>.</span></li>
+      </ul>
+
+      <h3 id="godziny-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">la hora</b> godzina</li>
+        <li><b lang="es">en punto</b> punktualnie</li>
+        <li><b lang="es">el día</b> dzień</li>
+        <li><b lang="es">la semana</b> tydzień</li>
+        <li><b lang="es">el lunes</b> poniedziałek</li>
+        <li><b lang="es">el martes</b> wtorek</li>
+        <li><b lang="es">el miércoles</b> środa</li>
+        <li><b lang="es">el jueves</b> czwartek</li>
+        <li><b lang="es">el viernes</b> piątek</li>
+        <li><b lang="es">el sábado</b> sobota</li>
+        <li><b lang="es">el domingo</b> niedziela</li>
+        <li><b lang="es">llegar tarde</b> spóźniać się</li>
+        <li><b lang="es">la cita</b> umówione spotkanie, randka</li>
+        <li><b lang="es">el cumpleaños</b> urodziny</li>
+      </ul>
+
+      <h3 id="godziny-pytania">Sprawdź się</h3>
+      <details><summary>Powiedz godzinę 9.30</summary><p><b lang="es">Son las nueve y media.</b></p></details>
+      <details><summary>Powiedz godzinę 18.40</summary><p><b lang="es">Son las siete menos veinte.</b></p></details>
+      <details><summary>Napisz słownie: 27 i 72</summary><p><b lang="es">veintisiete, setenta y dos</b></p></details>
+      <details><summary>Powiedz: w piątki wieczorem</summary><p><b lang="es">los viernes por la noche</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+
+    <!-- 30. Pogoda -->
+    <section id="pogoda">
+      <h2>30. Pogoda</h2>
+      <p class="skroty"><a href="#pogoda-przyklady">Przykłady</a> <a href="#pogoda-zycie">Z życia</a> <a href="#pogoda-bledy">Błędy</a> <a href="#pogoda-slownictwo">Słownictwo</a> <a href="#pogoda-pytania">Sprawdź się</a></p>
+      <p>Pogoda łączy się z trzema czasownikami: <b lang="es">hace</b>, <b lang="es">hay</b> i <b lang="es">está</b>. Trzeba pamiętać, które słowo lubi który.</p>
+      <div class="tabela"><table>
+        <tr><th>hace</th><th>hay</th><th>está</th></tr>
+        <tr><td><b lang="es">buen tiempo</b> (ładnie)</td><td><b lang="es">tormenta</b> (burza)</td><td><b lang="es">nublado</b> (pochmurno)</td></tr>
+        <tr><td><b lang="es">mal tiempo</b> (brzydko)</td><td><b lang="es">niebla</b> (mgła)</td><td><b lang="es">soleado</b> (słonecznie)</td></tr>
+        <tr><td><b lang="es">calor</b> (gorąco)</td><td><b lang="es">nubes</b> (chmury)</td><td><b lang="es">despejado</b> (bezchmurnie)</td></tr>
+        <tr><td><b lang="es">frío</b> (zimno)</td><td><b lang="es">arcoíris</b> (tęcza)</td><td><b lang="es">lloviendo</b> (pada deszcz)</td></tr>
+        <tr><td><b lang="es">viento</b> (wietrznie)</td><td><b lang="es">sol</b> (słońce)</td><td><b lang="es">nevando</b> (pada śnieg)</td></tr>
+        <tr><td><b lang="es">sol</b> (słonecznie)</td><td></td><td></td></tr>
+      </table></div>
+      <ul>
+        <li><b lang="es">Llover</b> (o &gt; ue): <b lang="es">llueve</b>. <b lang="es">Nevar</b> (e &gt; ie): <b lang="es">nieva</b>. <b lang="es">Granizar</b>: <b lang="es">graniza</b>. Używamy tylko 3. osoby.</li>
+        <li><b lang="es">Llueve mucho en otoño</b> to zwyczaj, <b lang="es">está lloviendo</b> dzieje się teraz.</li>
+        <li>Temperatura: <b lang="es">hace quince grados</b> albo <b lang="es">estamos a quince grados</b>. Poniżej zera: <b lang="es">dos grados bajo cero</b>.</li>
+        <li>Pora roku: <b lang="es">es otoño</b> albo <b lang="es">estamos en otoño</b>.</li>
+        <li>„Jest mi zimno” to <b lang="es">tengo frío</b>, a „jest zimno” na dworze to <b lang="es">hace frío</b>.</li>
+      </ul>
+
+      <h3 id="pogoda-przyklady">Przykłady</h3>
+      <ul class="przyklady">
+        <li><span lang="es">¿Qué tiempo hace?</span><span>Jaka jest pogoda?</span></li>
+        <li><span lang="es">Hoy hace buen tiempo.</span> <sup title="spoza notatek">+</sup><span>Dziś jest ładna pogoda.</span></li>
+        <li><span lang="es">Hace mucho viento.</span> <sup title="spoza notatek">+</sup><span>Mocno wieje.</span></li>
+        <li><span lang="es">Hay niebla en el campo.</span> <sup title="spoza notatek">+</sup><span>Na wsi jest mgła.</span></li>
+        <li><span lang="es">Está nublado, pero no llueve.</span> <sup title="spoza notatek">+</sup><span>Jest pochmurno, ale nie pada.</span></li>
+        <li><span lang="es">En invierno nieva mucho.</span> <sup title="spoza notatek">+</sup><span>Zimą pada dużo śniegu.</span></li>
+        <li><span lang="es">¿Qué temperatura hace?</span><span>Jaka jest temperatura?</span></li>
+        <li><span lang="es">Estamos a dos grados bajo cero.</span> <sup title="spoza notatek">+</sup><span>Są dwa stopnie poniżej zera.</span></li>
+        <li><span lang="es">Cuando llueve, me quedo en casa.</span> <sup title="spoza notatek">+</sup><span>Kiedy pada, zostaję w domu.</span></li>
+        <li><span lang="es">Mañana va a hacer calor.</span> <sup title="spoza notatek">+</sup><span>Jutro będzie gorąco.</span></li>
+      </ul>
+
+      <h3 id="pogoda-zycie">Z życia: Przed wyjściem</h3>
+      <ul class="scenka">
+        <li><strong>Tú:</strong> <span lang="es">¿Qué tiempo hace hoy?</span><span>Jaka jest dziś pogoda?</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Hace frío y está lloviendo.</span><span>Jest zimno i pada.</span></li>
+        <li><strong>Tú:</strong> <span lang="es">Entonces me pongo la chaqueta y las botas.</span><span>W takim razie zakładam kurtkę i kozaki.</span></li>
+        <li><strong>Ana:</strong> <span lang="es">Y un gorro. Por la tarde va a nevar.</span><span>I czapkę. Po południu będzie padał śnieg.</span></li>
+      </ul>
+
+      <h3 id="pogoda-bledy">Typowe błędy</h3>
+      <ul class="bledy">
+        <li><s>es frío hoy</s> <strong>hoy hace frío</strong><span>O pogodzie mówimy z <b lang="es">hace</b>.</span></li>
+        <li><s>hace nublado</s> <strong>está nublado</strong><span><b lang="es">Nublado, soleado, despejado</b> idą z <b lang="es">está</b>.</span></li>
+        <li><s>hace muy calor</s> <strong>hace mucho calor</strong><span><b lang="es">Calor</b> to rzeczownik, więc <b lang="es">mucho</b>.</span></li>
+      </ul>
+
+      <h3 id="pogoda-slownictwo">Słownictwo</h3>
+      <ul class="slowka">
+        <li><b lang="es">el tiempo</b> pogoda, czas</li>
+        <li><b lang="es">la lluvia</b> deszcz</li>
+        <li><b lang="es">la nieve</b> śnieg</li>
+        <li><b lang="es">el granizo</b> grad</li>
+        <li><b lang="es">la nube</b> <sup title="spoza notatek">+</sup> chmura</li>
+        <li><b lang="es">la niebla</b> <sup title="spoza notatek">+</sup> mgła</li>
+        <li><b lang="es">la tormenta</b> <sup title="spoza notatek">+</sup> burza</li>
+        <li><b lang="es">el trueno</b> grzmot</li>
+        <li><b lang="es">el rayo</b> piorun</li>
+        <li><b lang="es">el charco</b> kałuża</li>
+        <li><b lang="es">la primavera</b> wiosna</li>
+        <li><b lang="es">el verano</b> lato</li>
+        <li><b lang="es">el otoño</b> jesień</li>
+        <li><b lang="es">el invierno</b> zima</li>
+        <li><b lang="es">la ropa abrigada</b> ciepłe ubrania</li>
+      </ul>
+
+      <h3 id="pogoda-pytania">Sprawdź się</h3>
+      <details><summary>Hace, hay czy está: ___ tormenta.</summary><p><b lang="es">Hay</b></p></details>
+      <details><summary>Hace, hay czy está: ___ soleado.</summary><p><b lang="es">Está</b></p></details>
+      <details><summary>Powiedz: Zimno mi, bo pada śnieg.</summary><p><b lang="es">Tengo frío porque está nevando.</b></p></details>
+      <details><summary>Powiedz: Jest dwadzieścia stopni.</summary><p><b lang="es">Hace veinte grados.</b> albo <b lang="es">Estamos a veinte grados.</b></p></details>
+
+      <p class="do-gory"><a href="#spis">↑ Spis treści</a></p>
+    </section>
+    </div>
+  </main>
+
+  <script src="gramatyka.js"></script>
+</body>
+</html>
