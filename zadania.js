@@ -104,4 +104,34 @@ const ZADANIA = [
   { id: "wybor-futuro-ducharse", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "Nosotros ___ vamos a duchar.", pl: "Weźmiemy prysznic.", odpowiedzi: ["nos", "os", "se", "me"], wyjasnienie: "Zaimek dla nosotros: nos.", akcentWazny: true },
   { id: "wybor-hora-una", rodzaj: "wybor", dzial: "Godzina", tresc: "___ la una y cuarto.", pl: "Jest kwadrans po pierwszej.", odpowiedzi: ["es", "son", "está", "hay"], wyjasnienie: "Przy pierwszej mówimy es la una, przy pozostałych son las.", akcentWazny: true },
   { id: "wybor-hora-menos", rodzaj: "wybor", dzial: "Godzina", tresc: "Son las ocho ___ cinco. (19.55)", pl: "Jest za pięć ósma.", odpowiedzi: ["menos", "y", "media", "en"], wyjasnienie: "Menos odejmuje minuty od pełnej godziny.", akcentWazny: true },
+
+  // Zaimki dzierżawcze
+  { id: "luka-dzierz-hermanos", rodzaj: "luka", dzial: "Zaimki dzierżawcze", tresc: "___ hermanos viven en Madrid. (nosotros)", pl: "Nasi bracia mieszkają w Madrycie.", odpowiedzi: ["nuestros"], wyjasnienie: "Hermanos: rodzaj męski, liczba mnoga.", akcentWazny: true },
+  { id: "wybor-dzierz-padres", rodzaj: "wybor", dzial: "Zaimki dzierżawcze", tresc: "Yo vivo con ___ padres.", pl: "Mieszkam z moimi rodzicami.", odpowiedzi: ["mis", "mi", "míos", "mías"], wyjasnienie: "Przed rzeczownikiem w liczbie mnogiej: mis.", akcentWazny: true },
+  { id: "luka-dzierz-prima", rodzaj: "luka", dzial: "Zaimki dzierżawcze", tresc: "¿Cómo se llama ___ prima? (vosotros)", pl: "Jak ma na imię wasza kuzynka?", odpowiedzi: ["vuestra"], wyjasnienie: "Prima: rodzaj żeński, liczba pojedyncza.", akcentWazny: true },
+  { id: "wybor-dzierz-mio", rodzaj: "wybor", dzial: "Zaimki dzierżawcze", tresc: "Este coche es ___.", pl: "Ten samochód jest mój.", odpowiedzi: ["mío", "mi", "mía", "míos"], wyjasnienie: "Bez rzeczownika po zaimku używamy formy mío, a coche jest rodzaju męskiego.", akcentWazny: true },
+  { id: "luka-dzierz-tuya", rodzaj: "luka", dzial: "Zaimki dzierżawcze", tresc: "¿Esta chaqueta es ___? (tú)", pl: "Czy ta kurtka jest twoja?", odpowiedzi: ["tuya"], wyjasnienie: "Bez rzeczownika po zaimku: tuyo, tuya. Chaqueta jest rodzaju żeńskiego.", akcentWazny: true },
+  { id: "wybor-dzierz-su", rodzaj: "wybor", dzial: "Zaimki dzierżawcze", tresc: "Ana vive con ___ abuelos.", pl: "Ana mieszka ze swoimi dziadkami.", odpowiedzi: ["sus", "su", "suyos", "tus"], wyjasnienie: "Su dopasowuje się do rzeczownika: abuelos to liczba mnoga.", akcentWazny: true },
+
+  // Del i al
+  { id: "luka-del-gato", rodzaj: "luka", dzial: "Del i al", tresc: "Las bolas están alrededor ___ gato. (de + el)", pl: "Piłki są dookoła kota.", odpowiedzi: ["del"], wyjasnienie: "De + el = del.", akcentWazny: true },
+  { id: "wybor-al-museo", rodzaj: "wybor", dzial: "Del i al", tresc: "El gato está junto ___ museo.", pl: "Kot jest obok muzeum.", odpowiedzi: ["al", "a el", "del", "a la"], wyjasnienie: "A + el = al.", akcentWazny: true },
+  { id: "wybor-de-la-mesa", rodzaj: "wybor", dzial: "Del i al", tresc: "La caja está encima ___ mesa.", pl: "Pudełko jest na stole.", odpowiedzi: ["de la", "del", "al", "de el"], wyjasnienie: "De + la się nie skraca.", akcentWazny: true },
+
+  // Bezokolicznik po czasowniku
+  { id: "luka-soler-desayunar", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "Yo ___ desayunar a las ocho. (soler)", pl: "Zwykle jem śniadanie o ósmej.", odpowiedzi: ["suelo"], wyjasnienie: "Soler: zmiana o > ue, potem bezokolicznik.", akcentWazny: true },
+  { id: "wybor-empezar-a", rodzaj: "wybor", dzial: "Konstrukcje z czasownikiem", tresc: "Empiezo ___ trabajar a las ocho.", pl: "Zaczynam pracować o ósmej.", odpowiedzi: ["a", "de", "en", "con"], wyjasnienie: "Empezar a + bezokolicznik.", akcentWazny: true },
+  { id: "wybor-terminar-de", rodzaj: "wybor", dzial: "Konstrukcje z czasownikiem", tresc: "Termino ___ trabajar a las tres.", pl: "Kończę pracować o trzeciej.", odpowiedzi: ["de", "a", "en", "con"], wyjasnienie: "Terminar de + bezokolicznik.", akcentWazny: true },
+  { id: "wybor-tardar-en", rodzaj: "wybor", dzial: "Konstrukcje z czasownikiem", tresc: "Tardo diez minutos ___ llegar al trabajo.", pl: "Dotarcie do pracy zajmuje mi dziesięć minut.", odpowiedzi: ["en", "a", "de", "por"], wyjasnienie: "Tardar + czas + en + bezokolicznik.", akcentWazny: true },
+  { id: "wybor-antes-de", rodzaj: "wybor", dzial: "Konstrukcje z czasownikiem", tresc: "Me ducho antes de ___.", pl: "Biorę prysznic przed śniadaniem.", odpowiedzi: ["desayunar", "desayuno", "desayunando", "desayunado"], wyjasnienie: "Po antes de i después de stoi bezokolicznik.", akcentWazny: true },
+
+  // Quedar i quedarse, encontrar i encontrarse
+  { id: "wybor-quedarse-casa", rodzaj: "wybor", dzial: "Quedar i quedarse", tresc: "Hoy ___ en casa.", pl: "Dziś zostaję w domu.", odpowiedzi: ["me quedo", "quedo", "me queda", "se queda"], wyjasnienie: "Quedarse en = zostawać w.", akcentWazny: true },
+  { id: "wybor-quedar-amigos", rodzaj: "wybor", dzial: "Quedar i quedarse", tresc: "El sábado ___ con mis amigos.", pl: "W sobotę spotykam się z przyjaciółmi.", odpowiedzi: ["quedo", "me quedo", "me queda", "queda"], wyjasnienie: "Quedar con = umawiać się, spotykać się z.", akcentWazny: true },
+  { id: "wybor-quedar-camiseta", rodzaj: "wybor", dzial: "Quedar i quedarse", tresc: "Esta camiseta ___ bien.", pl: "Ta koszulka dobrze na mnie leży.", odpowiedzi: ["me queda", "me quedo", "quedo", "me quedan"], wyjasnienie: "O ubraniu odmieniamy jak gustar: me queda, me quedan.", akcentWazny: true },
+
+  // Gerundio, przyszłość i czasowniki zwrotne
+  { id: "luka-gerundio-oir", rodzaj: "luka", dzial: "Gerundio", tresc: "Estoy ___ un ruido. (oír)", pl: "Właśnie słyszę jakiś hałas.", odpowiedzi: ["oyendo"], wyjasnienie: "Nieregularne gerundio: oír > oyendo.", akcentWazny: true },
+  { id: "wybor-futuro-ducharme", rodzaj: "wybor", dzial: "Czas przyszły", tresc: "Yo voy a ___.", pl: "Wezmę prysznic.", odpowiedzi: ["ducharme", "ducharse", "me ducho", "ducharte"], wyjasnienie: "Zaimek na końcu bezokolicznika pasuje do osoby: yo > ducharme.", akcentWazny: true },
+  { id: "luka-sentirse-siente", rodzaj: "luka", dzial: "Czas teraźniejszy", tresc: "¿Cómo se ___ tu abuela hoy? (sentirse)", pl: "Jak się dziś czuje twoja babcia?", odpowiedzi: ["siente"], wyjasnienie: "Sentirse: se siente. Sentarse (siadać) ma se sienta.", akcentWazny: true },
 ];
